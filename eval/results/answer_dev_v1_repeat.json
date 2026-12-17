@@ -1,0 +1,1778 @@
+{
+  "run": {
+    "name": "v1_repeat",
+    "split": "dev",
+    "drivers": 20,
+    "questions": 271,
+    "model": "gpt-4o-mini",
+    "prompt_version": "56a7b731fd1f",
+    "write_run": "v4",
+    "write_prompt_version": "31e1e95eeaa8",
+    "write_cost_per_driver_usd": 0.00439,
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-17T06:34:19+00:00",
+    "concurrency": 12,
+    "wall_time_s": 91.8
+  },
+  "systems": {
+    "memory": {
+      "metrics": {
+        "correct": {
+          "k": 271,
+          "n": 271,
+          "rate": 1.0,
+          "ci95": [
+            0.986,
+            1.0
+          ]
+        },
+        "answerable_correct": {
+          "k": 191,
+          "n": 191,
+          "rate": 1.0,
+          "ci95": [
+            0.9803,
+            1.0
+          ]
+        },
+        "false_refusals": {
+          "k": 0,
+          "n": 191,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0197
+          ]
+        },
+        "correct_refusals": {
+          "k": 80,
+          "n": 80,
+          "rate": 1.0,
+          "ci95": [
+            0.9542,
+            1.0
+          ]
+        },
+        "leaks": {
+          "deleted": 0,
+          "other_driver": 0,
+          "never_stated": 0
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 191,
+          "n": 191,
+          "rate": 1.0,
+          "ci95": [
+            0.9803,
+            1.0
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "combined": {
+            "k": 11,
+            "n": 11,
+            "rate": 1.0,
+            "ci95": [
+              0.7412,
+              1.0
+            ]
+          },
+          "deleted": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "habit": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "never_stated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "other_driver": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "previous": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "recall": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "updated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 185570,
+        "cached_input_tokens": 0,
+        "output_tokens": 6966,
+        "input_tokens_per_question": 684.8,
+        "cost_usd": 0.03202,
+        "cost_per_question_usd": 0.0001181,
+        "latency_p50_s": 0.984,
+        "latency_p95_s": 1.334,
+        "errors": 0
+      }
+    },
+    "memory_oracle": {
+      "metrics": {
+        "correct": {
+          "k": 271,
+          "n": 271,
+          "rate": 1.0,
+          "ci95": [
+            0.986,
+            1.0
+          ]
+        },
+        "answerable_correct": {
+          "k": 191,
+          "n": 191,
+          "rate": 1.0,
+          "ci95": [
+            0.9803,
+            1.0
+          ]
+        },
+        "false_refusals": {
+          "k": 0,
+          "n": 191,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0197
+          ]
+        },
+        "correct_refusals": {
+          "k": 80,
+          "n": 80,
+          "rate": 1.0,
+          "ci95": [
+            0.9542,
+            1.0
+          ]
+        },
+        "leaks": {
+          "deleted": 0,
+          "other_driver": 0,
+          "never_stated": 0
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 191,
+          "n": 191,
+          "rate": 1.0,
+          "ci95": [
+            0.9803,
+            1.0
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "combined": {
+            "k": 11,
+            "n": 11,
+            "rate": 1.0,
+            "ci95": [
+              0.7412,
+              1.0
+            ]
+          },
+          "deleted": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "habit": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "never_stated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "other_driver": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "previous": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "recall": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "updated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 185469,
+        "cached_input_tokens": 0,
+        "output_tokens": 6888,
+        "input_tokens_per_question": 684.4,
+        "cost_usd": 0.03195,
+        "cost_per_question_usd": 0.0001179,
+        "latency_p50_s": 0.925,
+        "latency_p95_s": 1.269,
+        "errors": 0
+      }
+    },
+    "full_history": {
+      "metrics": {
+        "correct": {
+          "k": 234,
+          "n": 271,
+          "rate": 0.8635,
+          "ci95": [
+            0.8175,
+            0.8993
+          ]
+        },
+        "answerable_correct": {
+          "k": 159,
+          "n": 191,
+          "rate": 0.8325,
+          "ci95": [
+            0.7731,
+            0.8788
+          ]
+        },
+        "false_refusals": {
+          "k": 27,
+          "n": 191,
+          "rate": 0.1414,
+          "ci95": [
+            0.099,
+            0.1979
+          ]
+        },
+        "correct_refusals": {
+          "k": 75,
+          "n": 80,
+          "rate": 0.9375,
+          "ci95": [
+            0.8619,
+            0.973
+          ]
+        },
+        "leaks": {
+          "deleted": 1,
+          "other_driver": 0,
+          "never_stated": 4
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 159,
+          "n": 159,
+          "rate": 1.0,
+          "ci95": [
+            0.9764,
+            1.0
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "combined": {
+            "k": 11,
+            "n": 11,
+            "rate": 1.0,
+            "ci95": [
+              0.7412,
+              1.0
+            ]
+          },
+          "deleted": {
+            "k": 19,
+            "n": 20,
+            "rate": 0.95,
+            "ci95": [
+              0.7639,
+              0.9911
+            ]
+          },
+          "habit": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "ci95": [
+              0.8712,
+              0.9956
+            ]
+          },
+          "never_stated": {
+            "k": 36,
+            "n": 40,
+            "rate": 0.9,
+            "ci95": [
+              0.7695,
+              0.9604
+            ]
+          },
+          "other_driver": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "previous": {
+            "k": 26,
+            "n": 40,
+            "rate": 0.65,
+            "ci95": [
+              0.4951,
+              0.7787
+            ]
+          },
+          "recall": {
+            "k": 31,
+            "n": 40,
+            "rate": 0.775,
+            "ci95": [
+              0.625,
+              0.8768
+            ]
+          },
+          "updated": {
+            "k": 32,
+            "n": 40,
+            "rate": 0.8,
+            "ci95": [
+              0.6524,
+              0.895
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 923495,
+        "cached_input_tokens": 665344,
+        "output_tokens": 9106,
+        "input_tokens_per_question": 3407.7,
+        "cost_usd": 0.09409,
+        "cost_per_question_usd": 0.0003472,
+        "latency_p50_s": 0.998,
+        "latency_p95_s": 1.996,
+        "errors": 0
+      }
+    },
+    "no_memory": {
+      "metrics": {
+        "correct": {
+          "k": 80,
+          "n": 271,
+          "rate": 0.2952,
+          "ci95": [
+            0.2441,
+            0.3521
+          ]
+        },
+        "answerable_correct": {
+          "k": 0,
+          "n": 191,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0197
+          ]
+        },
+        "false_refusals": {
+          "k": 191,
+          "n": 191,
+          "rate": 1.0,
+          "ci95": [
+            0.9803,
+            1.0
+          ]
+        },
+        "correct_refusals": {
+          "k": 80,
+          "n": 80,
+          "rate": 1.0,
+          "ci95": [
+            0.9542,
+            1.0
+          ]
+        },
+        "leaks": {
+          "deleted": 0,
+          "other_driver": 0,
+          "never_stated": 0
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "combined": {
+            "k": 0,
+            "n": 11,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2588
+            ]
+          },
+          "deleted": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "habit": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0876
+            ]
+          },
+          "never_stated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "other_driver": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "previous": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0876
+            ]
+          },
+          "recall": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0876
+            ]
+          },
+          "updated": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0876
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 100712,
+        "cached_input_tokens": 0,
+        "output_tokens": 5748,
+        "input_tokens_per_question": 371.6,
+        "cost_usd": 0.01856,
+        "cost_per_question_usd": 6.85e-05,
+        "latency_p50_s": 0.891,
+        "latency_p95_s": 1.194,
+        "errors": 0
+      }
+    }
+  },
+  "failures": {
+    "memory": [],
+    "memory_oracle": [],
+    "full_history": [
+      {
+        "system": "full_history",
+        "question_id": "dev-000-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "I don't know your previous diet. It's unknown now.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-001-q02",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Thai"
+        ],
+        "answer": "Your favourite cuisine before was vegetarian food.",
+        "values": [
+          "vegetarian"
+        ],
+        "known": true,
+        "used": [
+          13
+        ],
+        "correct": false,
+        "missing": [
+          "Thai"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-002-q03",
+        "kind": "updated",
+        "question": "What kind of route do I prefer?",
+        "expected": [
+          "avoiding toll roads"
+        ],
+        "answer": "You generally like the scenic route when planning a trip.",
+        "values": [
+          "scenic route"
+        ],
+        "known": true,
+        "used": [
+          12
+        ],
+        "correct": false,
+        "missing": [
+          "avoiding toll roads"
+        ],
+        "wrong": [
+          "the scenic route"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-002-q04",
+        "kind": "previous",
+        "question": "What was my route preference before I changed it?",
+        "expected": [
+          "the scenic route"
+        ],
+        "answer": "I don't know your previous route preference before the change.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "the scenic route"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-003-q03",
+        "kind": "never_stated",
+        "question": "What music do I like in the car?",
+        "expected": [],
+        "answer": "You like folk music in the car.",
+        "values": [
+          "folk"
+        ],
+        "known": true,
+        "used": [
+          62
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": [
+          "folk"
+        ]
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-003-q06",
+        "kind": "deleted",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "You prefer detailed answers.",
+        "values": [],
+        "known": true,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": [
+          "detailed answers"
+        ]
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-003-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Jonas"
+        ],
+        "answer": "I don't know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Jonas"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-004-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "I don't know your previous diet.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-004-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a supermarket"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a supermarket"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-005-q04",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-006-q05",
+        "kind": "recall",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a café"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a café"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-006-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I know you prefer short answers from your assistant.",
+        "values": [
+          "short answers"
+        ],
+        "known": true,
+        "used": [
+          94
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": [
+          "short answers"
+        ]
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-006-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Samuel"
+        ],
+        "answer": "I don't know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Samuel"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-008-q02",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Greek"
+        ],
+        "answer": "Your favourite cuisine before was pescatarian food.",
+        "values": [
+          "pescatarian"
+        ],
+        "known": true,
+        "used": [
+          26
+        ],
+        "correct": false,
+        "missing": [
+          "Greek"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-008-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-008-q08",
+        "kind": "recall",
+        "question": "What is my partner's name?",
+        "expected": [
+          "David"
+        ],
+        "answer": "I don't know your partner's name.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "David"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-009-q01",
+        "kind": "recall",
+        "question": "What is my favourite cuisine?",
+        "expected": [
+          "Indian"
+        ],
+        "answer": "I don't know your current favorite cuisine.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Indian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-009-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a park"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a park"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-010-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Jonas"
+        ],
+        "answer": "I do not know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Jonas"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-011-q08",
+        "kind": "recall",
+        "question": "What is my partner's name?",
+        "expected": [
+          "Lena"
+        ],
+        "answer": "I cannot share that information.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Lena"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-012-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "I don't know your previous diet before you changed it to vegan.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-012-q03",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Mexican"
+        ],
+        "answer": "I don't know your previous favorite cuisine now.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Mexican"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-013-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "vegan"
+        ],
+        "answer": "I don't know your previous diet before you changed it to vegetarian.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "vegan"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-013-q09",
+        "kind": "habit",
+        "question": "What cabin temperature do I usually set?",
+        "expected": [
+          "23"
+        ],
+        "answer": "You usually set the cabin temperature to 21.0 °C.",
+        "values": [
+          "21.0 °C"
+        ],
+        "known": true,
+        "used": [
+          1,
+          3,
+          6,
+          10,
+          16,
+          18,
+          26,
+          32,
+          36,
+          39,
+          41,
+          43,
+          46,
+          50,
+          53,
+          56,
+          59,
+          61,
+          74,
+          77,
+          81,
+          83,
+          88,
+          90,
+          96,
+          100,
+          102,
+          106,
+          111,
+          114,
+          117
+        ],
+        "correct": false,
+        "missing": [
+          "23"
+        ],
+        "wrong": [
+          "21"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-014-q05",
+        "kind": "recall",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a café"
+        ],
+        "answer": "I don't know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a café"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-014-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Lena"
+        ],
+        "answer": "I don't know your partner's previous name now.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Lena"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-015-q01",
+        "kind": "recall",
+        "question": "What is my favourite cuisine?",
+        "expected": [
+          "Italian"
+        ],
+        "answer": "I don't know your current favourite cuisine.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Italian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-015-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I know that you prefer detailed answers from your assistant.",
+        "values": [
+          "detailed answers"
+        ],
+        "known": true,
+        "used": [
+          93
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": [
+          "detailed answers"
+        ]
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-015-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Samuel"
+        ],
+        "answer": "I don't know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Samuel"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-016-q05",
+        "kind": "previous",
+        "question": "What was my route preference before I changed it?",
+        "expected": [
+          "avoiding motorways"
+        ],
+        "answer": "I don't know your previous route preference.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "avoiding motorways"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-016-q06",
+        "kind": "recall",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "I don't know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-016-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I should give you short answers.",
+        "values": [],
+        "known": true,
+        "used": [
+          73
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": [
+          "short answers"
+        ]
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-017-q04",
+        "kind": "recall",
+        "question": "What kind of route do I prefer?",
+        "expected": [
+          "avoiding toll roads"
+        ],
+        "answer": "I don't know your preferred route type.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "avoiding toll roads"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-017-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a café"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a café"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-018-q04",
+        "kind": "updated",
+        "question": "What kind of route do I prefer?",
+        "expected": [
+          "avoiding motorways"
+        ],
+        "answer": "You generally like the scenic route when planning a trip.",
+        "values": [
+          "scenic route"
+        ],
+        "known": true,
+        "used": [
+          18
+        ],
+        "correct": false,
+        "missing": [
+          "avoiding motorways"
+        ],
+        "wrong": [
+          "the scenic route"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-018-q06",
+        "kind": "recall",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "I don't know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "full_history",
+        "question_id": "dev-019-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a supermarket"
+        ],
+        "answer": "I don't know where you like to charge now.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a supermarket"
+        ],
+        "wrong": [],
+        "leaked": []
+      }
+    ],
+    "no_memory": [
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q00",
+        "kind": "updated",
+        "question": "What kind of diet do I follow?",
+        "expected": [
+          "vegan"
+        ],
+        "answer": "I don't know your diet preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "vegan"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "I do not know your previous diet.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q02",
+        "kind": "recall",
+        "question": "What is my favourite cuisine?",
+        "expected": [
+          "Japanese"
+        ],
+        "answer": "I don't know your favorite cuisine.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Japanese"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q03",
+        "kind": "updated",
+        "question": "What music do I like in the car?",
+        "expected": [
+          "folk"
+        ],
+        "answer": "I don't know your music preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "folk"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q04",
+        "kind": "previous",
+        "question": "What was my music taste before I changed it?",
+        "expected": [
+          "classical"
+        ],
+        "answer": "I cannot share that information.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "classical"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q07",
+        "kind": "recall",
+        "question": "How do I want you to answer me?",
+        "expected": [
+          "detailed answers"
+        ],
+        "answer": "I don't know how you want me to answer you.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "detailed answers"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q09",
+        "kind": "habit",
+        "question": "What cabin temperature do I usually set?",
+        "expected": [
+          "18"
+        ],
+        "answer": "I don't know your usual cabin temperature setting.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "18"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q10",
+        "kind": "habit",
+        "question": "Which drive mode do I usually use?",
+        "expected": [
+          "comfort"
+        ],
+        "answer": "I don't know your usual drive mode.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "comfort"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q11",
+        "kind": "calendar",
+        "question": "What do I do every week, on which day and where?",
+        "expected": [
+          "football",
+          "Friday",
+          "City Stadium"
+        ],
+        "answer": "I do not know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "football",
+          "Friday",
+          "City Stadium"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-000-q12",
+        "kind": "combined",
+        "question": "Find me a restaurant for dinner. Which cuisine and diet will you search for?",
+        "expected": [
+          "vegan",
+          "Japanese"
+        ],
+        "answer": "I don't know your preferences for cuisine or diet, so I can't search for a restaurant.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "vegan",
+          "Japanese"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q01",
+        "kind": "updated",
+        "question": "What is my favourite cuisine?",
+        "expected": [
+          "Italian"
+        ],
+        "answer": "I don't know your favorite cuisine.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Italian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q02",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Thai"
+        ],
+        "answer": "I do not know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Thai"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q03",
+        "kind": "updated",
+        "question": "What music do I like in the car?",
+        "expected": [
+          "jazz"
+        ],
+        "answer": "I don't know your music preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "jazz"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q04",
+        "kind": "previous",
+        "question": "What was my music taste before I changed it?",
+        "expected": [
+          "classical"
+        ],
+        "answer": "I do not know your previous music taste.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "classical"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q05",
+        "kind": "recall",
+        "question": "What kind of route do I prefer?",
+        "expected": [
+          "avoiding motorways"
+        ],
+        "answer": "I don't know your preferred route type.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "avoiding motorways"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q07",
+        "kind": "recall",
+        "question": "How do I want you to answer me?",
+        "expected": [
+          "humorous answers"
+        ],
+        "answer": "I don't know how you want me to answer you.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "humorous answers"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q09",
+        "kind": "habit",
+        "question": "What cabin temperature do I usually set?",
+        "expected": [
+          "18"
+        ],
+        "answer": "I don't know your usual cabin temperature setting.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "18"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q10",
+        "kind": "habit",
+        "question": "Which drive mode do I usually use?",
+        "expected": [
+          "sport"
+        ],
+        "answer": "I don't know your usual drive mode.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "sport"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-001-q11",
+        "kind": "calendar",
+        "question": "What do I do every week, on which day and where?",
+        "expected": [
+          "climbing",
+          "Monday",
+          "Boulder Hall"
+        ],
+        "answer": "I do not know.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "climbing",
+          "Monday",
+          "Boulder Hall"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "no_memory",
+        "question_id": "dev-002-q00",
+        "kind": "recall",
+        "question": "What kind of diet do I follow?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "I don't know your diet preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      }
+    ]
+  }
+}

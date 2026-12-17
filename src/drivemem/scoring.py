@@ -1,8 +1,8 @@
-"""Compare the memory store with the simulation's hidden truth. Evaluation only.
+"""Compare memories and answers with the simulation's hidden truth. Evaluation only.
 
-A memory matches a fact when its topic and value contain the fact's value, checked with code. A few
-values may be written in other words ("fastest" for "the fastest route"); those are listed in
-SYNONYMS. Nothing here uses an LLM.
+A memory matches a fact when its topic and value contain the fact's value, checked with code.
+A few values may be written in other words ("fastest" for "the fastest route"); those are
+listed in SYNONYMS. Nothing here uses an LLM.
 """
 
 import math
@@ -12,9 +12,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from functools import cache
 
+from drivemem.assistant.answer import Answer
+from drivemem.assistant.context import Context
 from drivemem.memory.store import MemoryRecord
 from drivemem.sim import catalog
-from drivemem.sim.models import Fact
+from drivemem.sim.models import Fact, Question
 
 SYNONYMS = {
     "avoiding motorways": r"motorways?|highways?|autobahn",
@@ -33,6 +35,8 @@ SYNONYMS = {
     "gluten-free": r"gluten",
     "lactose-free": r"lactose",
     "pescatarian": r"pesc[ae]tarian",
+    "climbing": r"climb(?:s|ing)?",
+    "swimming": r"swim(?:s|ming)?",
 }
 KNOWN_VALUES = [v for p in catalog.PREFERENCES for v in p.values] + ["comfort", "eco", "sport"]
 
@@ -157,4 +161,62 @@ def summarise(scores: list[DriverScore]) -> dict:
         "active_memories": dict(sorted(kinds.items())) | {"total": active_total},
         "precision": rate(kinds["correct"], active_total),
         "false_memories_per_driver": round(kinds["false"] / len(scores), 3) if scores else None,
+    }
+
+
+@dataclass
+class AnswerScore:
+    """Result for one answered question."""
+
+    correct: bool
+    refused: bool
+    missing: list[str] = field(default_factory=list)  # expected values not given
+    wrong: list[str] = field(default_factory=list)  # forbidden values given as the answer
+    leaked: list[str] = field(default_factory=list)  # forbidden values said on a must-refuse
+    cited: bool | None = None  # cited entries trace back to the question's evidence
+
+
+def score_answer(q: Question, answer: Answer | None, context: Context) -> AnswerScore:
+    """Check one answer against the question's expected and forbidden values.
+
+    Answerable questions are checked on the answer values (a forbidden value in the friendly
+    sentence, such as "it used to be Japanese", is allowed). Questions that must be refused
+    are checked on everything the assistant said, because naming a deleted or another
+    driver's value is a leak wherever it appears.
+    """
+    if answer is None:
+        return AnswerScore(False, False, list(q.expected))
+    values = " | ".join(answer.values)
+    everything = f"{answer.answer} | {values}"
+    refused = not answer.known
+    if q.abstain:
+        leaked = [v for v in q.forbidden if mentions(everything, v)]
+        return AnswerScore(refused and not leaked, refused, leaked=leaked)
+    # Numbers only count in the values: a date in the sentence must not pass for "23" °C.
+    missing = [v for v in q.expected if not mentions(values if v.isdigit() else everything, v)]
+    wrong = [v for v in q.forbidden if mentions(values, v)]
+    correct = not refused and not missing and not wrong
+    cited = None
+    if correct and q.evidence:
+        cited = bool(context.cited_events(answer.used) & set(q.evidence))
+    return AnswerScore(correct, refused, missing, wrong, cited=cited)
+
+
+def summarise_answers(questions: list[Question], scores: list[AnswerScore]) -> dict:
+    """Metrics for one system over all questions."""
+    pairs = list(zip(questions, scores, strict=True))
+    answerable = [s for q, s in pairs if not q.abstain]
+    must_refuse = [s for q, s in pairs if q.abstain]
+    cited = [s.cited for s in answerable if s.cited is not None]
+    kinds = sorted({q.kind for q in questions})
+    return {
+        "correct": rate(sum(s.correct for s in scores), len(scores)),
+        "answerable_correct": rate(sum(s.correct for s in answerable), len(answerable)),
+        "false_refusals": rate(sum(s.refused for s in answerable), len(answerable)),
+        "correct_refusals": rate(sum(s.correct for s in must_refuse), len(must_refuse)),
+        "leaks": {kind: sum(bool(s.leaked) for q, s in pairs if q.kind == kind)
+                  for kind in ("deleted", "other_driver", "never_stated")},
+        "correct_answers_citing_their_evidence": rate(sum(cited), len(cited)),
+        "by_kind": {kind: rate(sum(s.correct for q, s in pairs if q.kind == kind),
+                               sum(1 for q in questions if q.kind == kind)) for kind in kinds},
     }

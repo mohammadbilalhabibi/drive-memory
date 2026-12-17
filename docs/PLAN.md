@@ -40,7 +40,7 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 |---|---|---|
 | 1 ✅ | Simulated drivers and questions | Same seed gives identical data; tests prove answers match events |
 | 2 ✅ | Memory store and writing pipeline | Facts are added, updated, deleted; habits found; measured on dev drivers |
-| 3 | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
+| 3 ✅ | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
 | 4 | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
 | 5 | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
 | 6 | AWS | Bedrock model, S3 event storage, EC2 host, least-privilege IAM, Terraform, CI |
@@ -66,6 +66,17 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   one-time wishes, same topic for an update, one current memory per topic.
 - Every prompt change is measured on all dev drivers; a change can make one metric worse.
 - The test drivers are not used until the final measurement.
+
+## Learned in stage 3
+
+- Answers carry structured values and cited entries, so code can score them and trace each
+  answer to its events; the friendly sentence is never scored on its own.
+- The dev questions separate memory from the baselines but are too easy to show where memory
+  fails (memory and perfect memory both score 100%). Harder evidence must come from the test
+  drivers and LongMemEval in stage 7.
+- All memories of a driver fit in the prompt today (about 700 tokens). Retrieval (choosing
+  which memories to show) is only needed when memories grow, for example on LongMemEval;
+  build it then, and measure it.
 
 ## Known gaps
 

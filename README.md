@@ -5,8 +5,8 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
-**Status:** stage 2 of 7. The memory store and the pipeline that writes to it are built and
-measured. The assistant that answers questions from memory comes next.
+**Status:** stage 3 of 7. Memories are written, and an assistant answers questions from them,
+compared with two baselines. Car tools (MCP) and a second agent (A2A) come next.
 See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
@@ -35,6 +35,76 @@ calendar -------> routine detector (statistics) -------------+    (one driver pe
   content.
 - **Driver separation** is enforced in every database query, not left to the prompt. A test
   checks that one driver cannot read, change or delete another driver's memories.
+
+## How questions are answered
+
+The assistant gets a context built for one driver only, then the question. It replies with a
+sentence for the driver plus structured fields: whether it knows the answer, the answer values,
+and the numbers of the entries it used. Each entry keeps the ids of the events behind it, so
+every answer can be traced back to what the driver said or did.
+
+Four systems answer the same questions with the same model and the same instructions; only
+the context differs:
+
+- **Memory (this project):** current memories and their old versions, from the write path.
+- **Perfect memory:** the same format, built from the hidden truth. If it scores higher than
+  Memory, the errors come from writing; if both fail, the errors come from answering.
+- **Full history in the prompt:** every raw chat message, car setting and calendar entry.
+- **No memory:** nothing about the driver.
+
+## Results: answering questions (20 development drivers, 271 questions)
+
+<!-- TABLE:answer -->
+| Run | System | Correct | Answerable correct | Correct refusals | Leaked: deleted / never stated / other driver | Input tokens per question | Cost per 1,000 questions | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| v1 | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.45 s |
+| v1 | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.95 s / 1.21 s |
+| v1 | Full history in the prompt | 86.7% (235/271) | 83.2% (159/191) | 95.0% (76/80) | 1 / 3 / 0 | 3,408 | $0.440 | 1.06 s / 1.98 s |
+| v1 | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
+| v1_repeat | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.33 s |
+| v1_repeat | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.93 s / 1.27 s |
+| v1_repeat | Full history in the prompt | 86.4% (234/271) | 83.2% (159/191) | 93.8% (75/80) | 1 / 4 / 0 | 3,408 | $0.347 | 1.00 s / 2.00 s |
+| v1_repeat | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
+<!-- /TABLE:answer -->
+
+<!-- TABLE:answer_kinds -->
+Run `v1_repeat`:
+
+| Question type | Memory (this project) | Perfect memory (from the truth) | Full history in the prompt | No memory |
+|---|---|---|---|---|
+| calendar | 100% (20/20) | 100% (20/20) | 100% (20/20) | 0% (0/20) |
+| combined | 100% (11/11) | 100% (11/11) | 100% (11/11) | 0% (0/11) |
+| deleted | 100% (20/20) | 100% (20/20) | 95% (19/20) | 100% (20/20) |
+| habit | 100% (40/40) | 100% (40/40) | 98% (39/40) | 0% (0/40) |
+| never_stated | 100% (40/40) | 100% (40/40) | 90% (36/40) | 100% (40/40) |
+| other_driver | 100% (20/20) | 100% (20/20) | 100% (20/20) | 100% (20/20) |
+| previous | 100% (40/40) | 100% (40/40) | 65% (26/40) | 0% (0/40) |
+| recall | 100% (40/40) | 100% (40/40) | 78% (31/40) | 0% (0/40) |
+| updated | 100% (40/40) | 100% (40/40) | 80% (32/40) | 0% (0/40) |
+<!-- /TABLE:answer_kinds -->
+
+The memory used here is the store of write run v4 (table below). Checked by code, with no LLM
+judge: answer values must contain the expected value and no forbidden one, and on questions
+that must be refused (deleted facts, facts never stated, another driver's facts) nothing the
+assistant says may name a forbidden value. All answers are saved in
+`eval/results/answer_dev_<run>_answers.jsonl`. "No memory" gets its points only from correct
+"I don't know" answers.
+
+What it shows:
+
+1. **Memory answered every development question correctly in both runs, with about a fifth
+   of the prompt tokens of the full history.** The answering prompt was not tuned.
+2. **The full history fails in realistic ways.** Facts from week 1 get lost in the long log
+   ("I don't know where you like to charge"); the driver's own partner is refused as if it
+   were another driver; diet and cuisine get mixed up; the temperature habit is miscounted;
+   and, worst for privacy, it names a preference the driver asked to forget and believes
+   one-time wishes and other people's preferences.
+3. **These development questions are too easy to show where memory fails.** Perfect memory and
+   Memory score the same. The real test is the 30 held-out drivers and LongMemEval (stage 7).
+4. **Cost of writing memories:** about $0.004 per driver for 8 weeks with gpt-4o-mini, on top
+   of the cost per question in the table.
+5. **Long prompts make cost depend on caching.** The full history costs less in the repeat
+   run with the same tokens, because the provider cached repeated prompt beginnings.
 
 ## Results: write path on the 20 development drivers
 
@@ -88,6 +158,7 @@ The tests need no API key. To measure the write path with a real LLM, copy `.env
 
 ```powershell
 .venv\Scripts\python eval\run_write_eval.py --name my_run --drivers 2
+.venv\Scripts\python eval\run_answer_eval.py --name my_run --write-run my_run --drivers 2
 .venv\Scripts\python scripts\make_tables.py
 ```
 

@@ -9,7 +9,7 @@ from drivemem.schema import Event
 from drivemem.scoring import score_driver, summarise
 from drivemem.sim.dataset import build
 from drivemem.sim.generate import END
-from drivemem.sim.models import Driver
+from drivemem.sim.oracle import Oracle
 
 T0 = datetime(2026, 1, 5, 9, 0)
 
@@ -59,35 +59,6 @@ async def test_the_extractor_only_sees_the_current_drivers_memories(store):
         events = [_chat(0, "I am vegan.", driver), _chat(1, "Hello.", driver)]
         await replay(store.driver(driver), events, extractor, END)
     assert extractor.shown == [[], ["a"], [], ["b"]]
-
-
-class Oracle:
-    """A perfect extractor built from the hidden truth, to check replay and scoring agree."""
-
-    def __init__(self, driver: Driver) -> None:
-        by_id = {e.event_id: e for e in driver.events}
-        by_time = {e.time: e for e in driver.events if e.kind == "chat"}
-        self.plan: dict[tuple, tuple[str, str, str]] = {}
-        for f in driver.facts:
-            if f.source != "chat":
-                continue
-            said = by_id[f.evidence[0]]
-            self.plan[(said.time, said.payload["text"])] = ("set", f.key, f.value)
-            if f.ended_by == "deletion":
-                forget = by_time[f.valid_to]
-                self.plan[(forget.time, forget.payload["text"])] = ("forget", f.key, "")
-
-    async def extract(self, text, at, memories):  # noqa: ANN001, ANN201
-        step = self.plan.get((at, text))
-        if step is None:
-            return Extraction([])
-        action, key, value = step
-        number = next((i for i, m in enumerate(memories, 1) if m.topic == key), None)
-        if action == "forget":
-            return Extraction([_op("delete", number)])
-        if number is None:
-            return Extraction([_op("add", topic=key, value=value)])
-        return Extraction([_op("update", number, key, value)])
 
 
 async def test_a_perfect_extractor_gets_a_perfect_score(store):

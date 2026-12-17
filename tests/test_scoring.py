@@ -21,6 +21,8 @@ def test_value_matching():
     assert not mentions("parking garage", "near a park")
     assert not mentions("vegetarian", "vegan")
     assert mentions("Hip-hop", "hip hop")
+    assert mentions("You climb every Monday", "climbing")
+    assert not mentions("climber", "climbing")
 
 
 def _memory(i: int, topic: str, value: str, closed: bool = False) -> MemoryRecord:

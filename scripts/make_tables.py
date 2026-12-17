@@ -12,10 +12,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 RESULTS = ROOT / "eval" / "results"
+SYSTEM_NAMES = {
+    "memory": "Memory (this project)",
+    "memory_oracle": "Perfect memory (from the truth)",
+    "full_history": "Full history in the prompt",
+    "no_memory": "No memory",
+}
 
 
 def _pct(x: dict) -> str:
     return f"{x['rate'] * 100:.1f}% ({x['k']}/{x['n']})"
+
+
+def _load(pattern: str) -> list[dict]:
+    return [json.loads(p.read_text("utf-8")) for p in sorted(RESULTS.glob(pattern))]
 
 
 def write_table() -> str:
@@ -26,8 +36,7 @@ def write_table() -> str:
         "| Latency p50 / p95 |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for path in sorted(RESULTS.glob("write_dev_*.json")):
-        r = json.loads(path.read_text("utf-8"))
+    for r in _load("write_dev_*.json"):
         m, llm = r["metrics"], r["llm"]
         rows.append(
             f"| {r['run']['name']} | {_pct(m['current_facts_found'])} "
@@ -40,13 +49,65 @@ def write_table() -> str:
     return "\n".join(rows)
 
 
+def answer_table() -> str:
+    """One row per dev run and system of the answer evaluation."""
+    rows = [
+        "| Run | System | Correct | Answerable correct | Correct refusals "
+        "| Leaked: deleted / never stated / other driver | Input tokens per question "
+        "| Cost per 1,000 questions | Latency p50 / p95 |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in _load("answer_dev_*.json"):
+        for system, data in r["systems"].items():
+            m, llm, leaks = data["metrics"], data["llm"], data["metrics"]["leaks"]
+            rows.append(
+                f"| {r['run']['name']} | {SYSTEM_NAMES.get(system, system)} "
+                f"| {_pct(m['correct'])} | {_pct(m['answerable_correct'])} "
+                f"| {_pct(m['correct_refusals'])} "
+                f"| {leaks['deleted']} / {leaks['never_stated']} / {leaks['other_driver']} "
+                f"| {llm['input_tokens_per_question']:,.0f} "
+                f"| ${llm['cost_per_question_usd'] * 1000:.3f} "
+                f"| {llm['latency_p50_s']:.2f} s / {llm['latency_p95_s']:.2f} s |"
+            )
+    return "\n".join(rows)
+
+
+def kind_table() -> str:
+    """Share of correct answers per question type, for the newest dev run."""
+    runs = _load("answer_dev_*.json")
+    if not runs:
+        return "(no answer results yet)"
+    r = runs[-1]
+    systems = list(r["systems"])
+    kinds = list(next(iter(r["systems"].values()))["metrics"]["by_kind"])
+    rows = [
+        f"Run `{r['run']['name']}`:",
+        "",
+        "| Question type | " + " | ".join(SYSTEM_NAMES.get(s, s) for s in systems) + " |",
+        "|---|" + "---|" * len(systems),
+    ]
+    for kind in kinds:
+        cells = []
+        for s in systems:
+            x = r["systems"][s]["metrics"]["by_kind"][kind]
+            cells.append(f"{x['rate'] * 100:.0f}% ({x['k']}/{x['n']})")
+        rows.append(f"| {kind} | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
+
+
+TABLES = {"write": write_table, "answer": answer_table, "answer_kinds": kind_table}
+
+
 def render(text: str) -> str:
-    """README text with the table between its markers replaced."""
-    start, end = "<!-- TABLE:write -->", "<!-- /TABLE:write -->"
-    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
-    if not pattern.search(text):
-        raise SystemExit(f"markers {start} ... {end} not found in README.md")
-    return pattern.sub(lambda _: f"{start}\n{write_table()}\n{end}", text)
+    """README text with every table between its markers replaced."""
+    for name, build in TABLES.items():
+        start, end = f"<!-- TABLE:{name} -->", f"<!-- /TABLE:{name} -->"
+        pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+        if not pattern.search(text):
+            raise SystemExit(f"markers {start} ... {end} not found in README.md")
+        table = build()
+        text = pattern.sub(lambda _, t=table, s=start, e=end: f"{s}\n{t}\n{e}", text)
+    return text
 
 
 if __name__ == "__main__":
