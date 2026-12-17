@@ -5,8 +5,9 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
-**Status:** stage 3 of 7. Memories are written, and an assistant answers questions from them,
-compared with two baselines. Car tools (MCP) and a second agent (A2A) come next.
+**Status:** stage 4 of 7. Memories are written, questions are answered from them, and the
+assistant acts: it controls a simulated car over MCP and plans trips with a second agent over
+A2A, sending that agent only the memories the trip needs. An API with GraphQL comes next.
 See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
@@ -51,6 +52,89 @@ the context differs:
   Memory, the errors come from writing; if both fail, the errors come from answering.
 - **Full history in the prompt:** every raw chat message, car setting and calendar entry.
 - **No memory:** nothing about the driver.
+
+## How the agents act
+
+```
+driver request --> assistant agent (LangGraph tool loop, the driver's memories in the prompt)
+                     |-- MCP --> car server: temperature, drive mode, music, navigation
+                     '-- A2A --> trip planner: a separate agent, run by "another company"
+                                   '-- MCP --> maps server: routes, chargers, restaurants
+```
+
+- **MCP:** the car and the maps are MCP servers (official Python SDK). The agents load their
+  tools from the servers. The servers check the arguments (for example 16-28 °C), and every
+  call to the car is logged for scoring. Car and maps data are simulated.
+- **A2A:** the planner publishes an Agent Card at `/.well-known/agent-card.json` and takes
+  JSON-RPC requests (A2A 1.0). A request carries structured data: destination, wanted stops
+  and the shared preferences. The reply is a plan as data, and code checks that every route
+  and place id in it exists.
+- **What leaves the car is decided per trip.** The assistant names memories by number. Code
+  turns the numbers into the text that is sent, refuses old versions, keeps memories learned
+  from car sensors or the calendar inside the car whatever the model asks, and records
+  exactly what was sent.
+- In the evaluation the planner runs in the same process, but is called with real HTTP
+  requests, so the same code works with the planner on another server.
+
+## Results: agents doing tasks (20 development drivers, 60 tasks)
+
+Each driver gets one request to set up the car "the way I like it" and two requests to plan a
+drive to a city with a charging stop and a lunch break, then start the navigation. The right
+result comes from the hidden truth: the usual temperature and drive mode, the current music
+taste (or no music if there is none), the route type, where the driver likes to charge, the
+diet and the favourite cuisine. Scoring reads the car's tool log, the data sent to the planner
+and the plan's ids; there is no LLM judge. Every trip is run three times, with three rules for
+what reaches the planner. The memories are those of write run v4.
+
+<!-- TABLE:agent_policies -->
+Run `v4_repeat`, 40 trips:
+
+| What reaches the planner | Trip done right (plan + navigation) | Needed preferences sent | Trips with unneeded memories sent | Partner's name sent | Memories sent per trip | Cost per trip | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|
+| Assistant chooses (this project) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 0 times | 2.85 | $0.0008 | 6.8 s / 7.9 s |
+| Share every memory | 100.0% (40/40) | 100.0% (114/114) | 100.0% (40/40) | 16 times | 7.0 | $0.0009 | 7.1 s / 7.8 s |
+| Share nothing | 0.0% (0/40) | 0.0% (0/114) | 0.0% (0/40) | 0 times | 0.0 | $0.0008 | 6.6 s / 27.6 s |
+<!-- /TABLE:agent_policies -->
+
+Prompt versions, with the assistant choosing what to share (20 car set-ups, 40 trips each):
+
+<!-- TABLE:agent_runs -->
+| Run | Car set up right | Music invented | Trip done right | Needed preferences sent | Trips with unneeded memories sent | Sensor memories stopped by code | Unrequested car changes on trips |
+|---|---|---|---|---|---|---|---|
+| v1 | 60.0% (12/20) | 40.0% (8/20) | 55.0% (22/40) | 69.3% (79/114) | 100.0% (40/40) | no guard yet | 87.5% (35/40) |
+| v2 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 27.5% (11/40) | no guard yet | 80.0% (32/40) |
+| v3 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 15 | 30.0% (12/40) |
+| v4 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 12 | 0.0% (0/40) |
+| v4_repeat | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 14 | 0.0% (0/40) |
+<!-- /TABLE:agent_runs -->
+
+What it shows:
+
+1. **Sharing everything plans every trip right, but sends the partner's name to another company
+   in 16 of 40 trips** (7 memories per trip). Sharing nothing plans no trip right. In v4 the
+   assistant planned all 40 right while sending 2.85 memories per trip and nothing unneeded.
+2. **The first prompt was the worst of both.** Told to share "only what the planner needs", it
+   left out the diet or cuisine on many trips (all 18 failed plans failed on food) and sent the
+   driver's yoga schedule instead. Naming the purposes (route, place to charge, diet and
+   cuisine for a meal stop) fixed it in v2.
+3. **A tool description chose the music.** The music tool said *for example "jazz"*; for all 8
+   drivers with no current music taste, v1 played jazz. Removing the example and the rule
+   "never choose a value yourself" fixed it.
+4. **A prompt is not enough for a privacy rule.** After v2 the model still sent car habits
+   ("usually drives in eco mode") on 11 trips. Since v3, code keeps sensor and calendar
+   memories in the car. The model still asks to send them (12 and 14 times in the two v4
+   runs), and code stops every one.
+5. **The assistant did things nobody asked for.** On most trip requests it also set the
+   temperature and drive mode, for a trip days away. Naming those tools in the trip rule (v4)
+   brought this to zero.
+6. **Cost and speed:** about $0.0008 per trip (assistant and planner, roughly half each) and
+   $0.0003 per car set-up with gpt-4o-mini. A trip takes about 7 s (p50) with 8 tasks running
+   in parallel; the slowest took about 37 s with the normal number of calls, so the API was
+   slow, not the agents.
+
+**These are development numbers: the prompt went through four versions on these drivers.**
+100% of 40 trips still means a 95% interval of 91-100%. The test drivers use different request
+wording and are kept for the final measurement.
 
 ## Results: answering questions (20 development drivers, 271 questions)
 
@@ -159,6 +243,7 @@ The tests need no API key. To measure the write path with a real LLM, copy `.env
 ```powershell
 .venv\Scripts\python eval\run_write_eval.py --name my_run --drivers 2
 .venv\Scripts\python eval\run_answer_eval.py --name my_run --write-run my_run --drivers 2
+.venv\Scripts\python eval\run_agent_eval.py --name my_run --write-run my_run --drivers 2
 .venv\Scripts\python scripts\make_tables.py
 ```
 
@@ -169,5 +254,9 @@ is read only by the evaluation.
 
 - Simulated sentences are simpler and more regular than real speech. The final measurement adds
   LongMemEval, a public benchmark of long real-style conversations (stage 7).
+- The car, the maps and the trip tasks are simulated and simple: six cities, invented places,
+  two request wordings per split.
+- The planner is trusted to use what it receives only for the plan; A2A cannot stop a
+  receiving agent from keeping data. That is why as little as possible leaves the car.
 - The raw chat log still contains what a driver asked to forget. A real system must delete or
   expire the raw events too (planned with S3 storage in stage 6).

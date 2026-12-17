@@ -17,6 +17,7 @@ class Context:
 
     text: str
     evidence: tuple[tuple[str, ...], ...] = ()
+    memories: tuple[MemoryRecord, ...] = ()  # entry n is memories[n - 1] (memory contexts only)
 
     def cited_events(self, numbers: Sequence[int]) -> set[str]:
         """Event ids behind the cited entry numbers (invalid numbers are ignored)."""
@@ -33,7 +34,7 @@ def memory_context(memories: Sequence[MemoryRecord]) -> Context:
     _single_driver(memories)
     current = [m for m in memories if m.valid_to is None]
     earlier = sorted((m for m in memories if m.valid_to is not None), key=lambda m: m.valid_from)
-    lines, evidence = ["Memories about the driver (current):"], []
+    lines, evidence, ordered = ["Memories about the driver (current):"], [], [*current, *earlier]
     for m in current:
         evidence.append(tuple(m.evidence))
         lines.append(f"[{len(evidence)}] {m.topic}: {m.value}. {m.statement} "
@@ -46,7 +47,7 @@ def memory_context(memories: Sequence[MemoryRecord]) -> Context:
             evidence.append(tuple(m.evidence))
             lines.append(f"[{len(evidence)}] {m.topic}: {m.value} "
                          f"(from {m.valid_from:%Y-%m-%d} until {m.valid_to:%Y-%m-%d})")
-    return Context("\n".join(lines), tuple(evidence))
+    return Context("\n".join(lines), tuple(evidence), tuple(ordered))
 
 
 def _describe(event: Event) -> str:

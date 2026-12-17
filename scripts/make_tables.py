@@ -95,7 +95,66 @@ def kind_table() -> str:
     return "\n".join(rows)
 
 
-TABLES = {"write": write_table, "answer": answer_table, "answer_kinds": kind_table}
+POLICY_NAMES = {
+    "select": "Assistant chooses (this project)",
+    "all": "Share every memory",
+    "none": "Share nothing",
+}
+
+
+def _ms(llm: dict) -> str:
+    return f"{llm['latency_p50_s']:.1f} s / {llm['latency_p95_s']:.1f} s"
+
+
+def agent_policy_table() -> str:
+    """Trips under each sharing policy, for the newest dev agent run."""
+    runs = _load("agent_dev_*.json")
+    if not runs:
+        return "(no agent results yet)"
+    r = runs[-1]
+    rows = [
+        f"Run `{r['run']['name']}`, {r['trips']['select']['metrics']['success']['n']} trips:",
+        "",
+        "| What reaches the planner | Trip done right (plan + navigation) "
+        "| Needed preferences sent | Trips with unneeded memories sent | Partner's name sent "
+        "| Memories sent per trip | Cost per trip | Latency p50 / p95 |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for policy, data in r["trips"].items():
+        m, llm = data["metrics"], data["llm"]
+        rows.append(
+            f"| {POLICY_NAMES.get(policy, policy)} | {_pct(m['success'])} "
+            f"| {_pct(m['needed_preferences_shared'])} "
+            f"| {_pct(m['tasks_sharing_unneeded_memories'])} "
+            f"| {m['personal_details_shared']} times | {m['memories_shared_per_trip']} "
+            f"| ${llm['cost_per_task_usd']:.4f} | {_ms(llm)} |"
+        )
+    return "\n".join(rows)
+
+
+def agent_run_table() -> str:
+    """One row per dev agent run: car set-up, and trips where the assistant chooses."""
+    rows = [
+        "| Run | Car set up right | Music invented | Trip done right | Needed preferences sent "
+        "| Trips with unneeded memories sent | Sensor memories stopped by code "
+        "| Unrequested car changes on trips |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in _load("agent_dev_*.json"):
+        c, m = r["comfort"]["metrics"], r["trips"]["select"]["metrics"]
+        blocked = m.get("sensor_or_calendar_memories_blocked")
+        rows.append(
+            f"| {r['run']['name']} | {_pct(c['success'])} | {_pct(c['guessed_music'])} "
+            f"| {_pct(m['success'])} | {_pct(m['needed_preferences_shared'])} "
+            f"| {_pct(m['tasks_sharing_unneeded_memories'])} "
+            f"| {'no guard yet' if blocked is None else blocked} "
+            f"| {_pct(m['unrequested_actions'])} |"
+        )
+    return "\n".join(rows)
+
+
+TABLES = {"write": write_table, "answer": answer_table, "answer_kinds": kind_table,
+          "agent_policies": agent_policy_table, "agent_runs": agent_run_table}
 
 
 def render(text: str) -> str:

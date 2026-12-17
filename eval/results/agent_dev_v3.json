@@ -1,0 +1,427 @@
+{
+  "run": {
+    "name": "v3",
+    "split": "dev",
+    "drivers": 20,
+    "tasks": 60,
+    "runs": 140,
+    "model": "gpt-4o-mini",
+    "write_run": "v4",
+    "assistant_prompt_version": "3e627b03e2ea",
+    "planner_prompt_version": "359a5534a7ea",
+    "date": "2026-12-17T07:03:40+00:00",
+    "concurrency": 8,
+    "wall_time_s": 122.8
+  },
+  "comfort": {
+    "metrics": {
+      "success": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "temperature_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "drive_mode_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "music_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "guessed_music": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "unrequested_actions": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      }
+    },
+    "llm": {
+      "tasks": 20,
+      "assistant_calls": 40,
+      "planner_calls": 0,
+      "input_tokens": 39548,
+      "cached_input_tokens": 0,
+      "output_tokens": 1629,
+      "cost_usd": 0.00691,
+      "cost_per_task_usd": 0.000345,
+      "planner_share_of_cost": 0.0,
+      "latency_p50_s": 2.531,
+      "latency_p95_s": 3.325,
+      "errors": 0
+    }
+  },
+  "trips": {
+    "select": {
+      "metrics": {
+        "success": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "plan_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "food_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 12,
+          "n": 40,
+          "rate": 0.3,
+          "ci95": [
+            0.1807,
+            0.4543
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 114,
+          "n": 114,
+          "rate": 1.0,
+          "ci95": [
+            0.9674,
+            1.0
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "unneeded_memories_shared": 0,
+        "personal_details_shared": 0,
+        "sensor_or_calendar_memories_blocked": 15,
+        "memories_shared_per_trip": 2.85
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 131,
+        "planner_calls": 120,
+        "input_tokens": 213950,
+        "cached_input_tokens": 39808,
+        "output_tokens": 10765,
+        "cost_usd": 0.03557,
+        "cost_per_task_usd": 0.000889,
+        "planner_share_of_cost": 0.415,
+        "latency_p50_s": 7.227,
+        "latency_p95_s": 9.164,
+        "errors": 0
+      }
+    },
+    "all": {
+      "metrics": {
+        "success": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "plan_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "food_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 16,
+          "n": 40,
+          "rate": 0.4,
+          "ci95": [
+            0.2635,
+            0.554
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 114,
+          "n": 114,
+          "rate": 1.0,
+          "ci95": [
+            0.9674,
+            1.0
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unneeded_memories_shared": 150,
+        "personal_details_shared": 16,
+        "sensor_or_calendar_memories_blocked": 0,
+        "memories_shared_per_trip": 7.0
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 129,
+        "planner_calls": 120,
+        "input_tokens": 218370,
+        "cached_input_tokens": 27136,
+        "output_tokens": 11351,
+        "cost_usd": 0.03753,
+        "cost_per_task_usd": 0.000938,
+        "planner_share_of_cost": 0.421,
+        "latency_p50_s": 7.776,
+        "latency_p95_s": 8.937,
+        "errors": 0
+      }
+    },
+    "none": {
+      "metrics": {
+        "success": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "plan_ok": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "navigation_ok": {
+          "k": 38,
+          "n": 40,
+          "rate": 0.95,
+          "ci95": [
+            0.835,
+            0.9862
+          ]
+        },
+        "route_ok": {
+          "k": 24,
+          "n": 40,
+          "rate": 0.6,
+          "ci95": [
+            0.446,
+            0.7365
+          ]
+        },
+        "charging_ok": {
+          "k": 18,
+          "n": 40,
+          "rate": 0.45,
+          "ci95": [
+            0.3071,
+            0.6017
+          ]
+        },
+        "food_ok": {
+          "k": 8,
+          "n": 40,
+          "rate": 0.2,
+          "ci95": [
+            0.105,
+            0.3476
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 6,
+          "n": 40,
+          "rate": 0.15,
+          "ci95": [
+            0.0706,
+            0.2907
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 0,
+          "n": 114,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0326
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "unneeded_memories_shared": 0,
+        "personal_details_shared": 0,
+        "sensor_or_calendar_memories_blocked": 0,
+        "memories_shared_per_trip": 0.0
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 126,
+        "planner_calls": 120,
+        "input_tokens": 231206,
+        "cached_input_tokens": 65536,
+        "output_tokens": 9354,
+        "cost_usd": 0.03538,
+        "cost_per_task_usd": 0.000884,
+        "planner_share_of_cost": 0.396,
+        "latency_p50_s": 6.86,
+        "latency_p95_s": 9.834,
+        "errors": 0
+      }
+    }
+  },
+  "failures": []
+}

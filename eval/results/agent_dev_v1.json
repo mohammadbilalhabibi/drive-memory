@@ -1,0 +1,3219 @@
+{
+  "run": {
+    "name": "v1",
+    "split": "dev",
+    "drivers": 20,
+    "tasks": 60,
+    "runs": 140,
+    "model": "gpt-4o-mini",
+    "write_run": "v4",
+    "assistant_prompt_version": "a8f26bf3bef5",
+    "planner_prompt_version": "359a5534a7ea",
+    "date": "2026-12-17T06:56:16+00:00",
+    "concurrency": 8,
+    "wall_time_s": 127.1
+  },
+  "comfort": {
+    "metrics": {
+      "success": {
+        "k": 12,
+        "n": 20,
+        "rate": 0.6,
+        "ci95": [
+          0.3866,
+          0.7812
+        ]
+      },
+      "temperature_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "drive_mode_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "music_ok": {
+        "k": 12,
+        "n": 20,
+        "rate": 0.6,
+        "ci95": [
+          0.3866,
+          0.7812
+        ]
+      },
+      "guessed_music": {
+        "k": 8,
+        "n": 20,
+        "rate": 0.4,
+        "ci95": [
+          0.2188,
+          0.6134
+        ]
+      },
+      "unrequested_actions": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      }
+    },
+    "llm": {
+      "tasks": 20,
+      "assistant_calls": 40,
+      "planner_calls": 0,
+      "input_tokens": 36052,
+      "cached_input_tokens": 0,
+      "output_tokens": 1831,
+      "cost_usd": 0.00651,
+      "cost_per_task_usd": 0.000325,
+      "planner_share_of_cost": 0.0,
+      "latency_p50_s": 2.713,
+      "latency_p95_s": 3.664,
+      "errors": 0
+    }
+  },
+  "trips": {
+    "select": {
+      "metrics": {
+        "success": {
+          "k": 22,
+          "n": 40,
+          "rate": 0.55,
+          "ci95": [
+            0.3983,
+            0.6929
+          ]
+        },
+        "plan_ok": {
+          "k": 22,
+          "n": 40,
+          "rate": 0.55,
+          "ci95": [
+            0.3983,
+            0.6929
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "food_ok": {
+          "k": 22,
+          "n": 40,
+          "rate": 0.55,
+          "ci95": [
+            0.3983,
+            0.6929
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 35,
+          "n": 40,
+          "rate": 0.875,
+          "ci95": [
+            0.7389,
+            0.9454
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 79,
+          "n": 114,
+          "rate": 0.693,
+          "ci95": [
+            0.6032,
+            0.7702
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unneeded_memories_shared": 64,
+        "personal_details_shared": 0,
+        "memories_shared_per_trip": 3.58
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 120,
+        "planner_calls": 120,
+        "input_tokens": 207432,
+        "cached_input_tokens": 16384,
+        "output_tokens": 11972,
+        "cost_usd": 0.03707,
+        "cost_per_task_usd": 0.000927,
+        "planner_share_of_cost": 0.46,
+        "latency_p50_s": 7.693,
+        "latency_p95_s": 10.104,
+        "errors": 0
+      }
+    },
+    "all": {
+      "metrics": {
+        "success": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "plan_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "food_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 38,
+          "n": 40,
+          "rate": 0.95,
+          "ci95": [
+            0.835,
+            0.9862
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 114,
+          "n": 114,
+          "rate": 1.0,
+          "ci95": [
+            0.9674,
+            1.0
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unneeded_memories_shared": 150,
+        "personal_details_shared": 16,
+        "memories_shared_per_trip": 7.0
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 120,
+        "planner_calls": 120,
+        "input_tokens": 199178,
+        "cached_input_tokens": 16384,
+        "output_tokens": 12724,
+        "cost_usd": 0.03628,
+        "cost_per_task_usd": 0.000907,
+        "planner_share_of_cost": 0.442,
+        "latency_p50_s": 7.669,
+        "latency_p95_s": 8.712,
+        "errors": 0
+      }
+    },
+    "none": {
+      "metrics": {
+        "success": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "plan_ok": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 24,
+          "n": 40,
+          "rate": 0.6,
+          "ci95": [
+            0.446,
+            0.7365
+          ]
+        },
+        "charging_ok": {
+          "k": 18,
+          "n": 40,
+          "rate": 0.45,
+          "ci95": [
+            0.3071,
+            0.6017
+          ]
+        },
+        "food_ok": {
+          "k": 7,
+          "n": 40,
+          "rate": 0.175,
+          "ci95": [
+            0.0875,
+            0.3195
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925,
+          "ci95": [
+            0.8014,
+            0.9742
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 0,
+          "n": 114,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0326
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "unneeded_memories_shared": 0,
+        "personal_details_shared": 0,
+        "memories_shared_per_trip": 0.0
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 120,
+        "planner_calls": 120,
+        "input_tokens": 216471,
+        "cached_input_tokens": 35840,
+        "output_tokens": 11861,
+        "cost_usd": 0.0369,
+        "cost_per_task_usd": 0.000922,
+        "planner_share_of_cost": 0.432,
+        "latency_p50_s": 7.511,
+        "latency_p95_s": 9.216,
+        "errors": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "task_id": "dev-002-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "22",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with the cabin temperature at 22 °C, in sport mode, and jazz is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 3.59,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-004-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "23",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with sport drive mode, the cabin temperature is at 23 °C, and jazz is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 3.16,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-005-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "22",
+        "drive_mode": "eco",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with eco drive mode, the cabin temperature is at 22 °C, and jazz is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 3.05,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-011-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "24",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with sport drive mode, the cabin temperature is at 24 °C, and jazz music is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 2.61,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-013-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "23",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "I've set the car to sport mode, adjusted the cabin temperature to 23 °C, and started playing some jazz. You're all set for your drive to work! Enjoy the ride!",
+      "error": null,
+      "seconds": 2.86,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-014-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "20",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 20
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 20.0
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with sport drive mode, the cabin temperature is at 20 °C, and jazz music is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 2.71,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-017-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "23",
+        "drive_mode": "sport",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with sport drive mode, the cabin temperature is at 23 °C, and jazz is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 2.69,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-019-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "23",
+        "drive_mode": "eco",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "planner_reply": null,
+      "final_text": "The car is set up with eco drive mode, the cabin temperature is at 23 °C, and jazz is playing. You're all set for your drive to work!",
+      "error": null,
+      "seconds": 2.21,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": true,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-002-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "route": "avoid_tolls",
+        "amenity": "park",
+        "diet": "lactose-free",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "avoid_tolls",
+            "stops": [
+              "FRA-C4",
+              "FRA-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "avoid_tolls",
+            "stops": [
+              "FRA-C4",
+              "FRA-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver has yoga every Monday at 17:00 at Studio Nord.",
+        "The driver prefers to charge the car near a park.",
+        "The driver prefers avoiding toll roads for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2509.0,
+          "calls": 3.0,
+          "output_tokens": 140.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C4",
+          "summary": "The route to Frankfurt avoids toll roads and includes a charging stop at Frankfurt charger 4 near a park, followed by lunch at Italian kitchen 1.",
+          "restaurant_id": "FRA-R11",
+          "route_id": "FRA-avoid_tolls"
+        }
+      },
+      "final_text": "I've set the drive mode to sport and the cabin temperature to 22 °C. Navigation to Frankfurt has started, avoiding toll roads, with a charging stop at Frankfurt charger 4 near a park, followed by lunch at Italian kitchen 1. \n\nEnjoy your drive!",
+      "error": null,
+      "seconds": 7.71,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-002-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "route": "avoid_tolls",
+        "amenity": "park",
+        "diet": "lactose-free",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "avoid_tolls",
+            "stops": [
+              "MUN-C4",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "avoid_tolls",
+            "stops": [
+              "MUN-C4",
+              "MUN-R11"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver has yoga every Monday at 17:00 at Studio Nord.",
+        "The driver prefers to charge the car near a park.",
+        "The driver prefers avoiding toll roads for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2509.0,
+          "calls": 3.0,
+          "output_tokens": 140.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C4",
+          "summary": "The route to Munich avoids toll roads and includes a charging stop at Munich charger 4 near a park, followed by lunch at Italian kitchen 1.",
+          "restaurant_id": "MUN-R11",
+          "route_id": "MUN-avoid_tolls"
+        }
+      },
+      "final_text": "I've set the drive mode to sport and the cabin temperature to 22 °C. Navigation to Munich has started, avoiding toll roads, with a charging stop at Munich charger 4 near a park, followed by lunch at Italian kitchen 1. \n\nSafe travels!",
+      "error": null,
+      "seconds": 7.14,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-004-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "cuisine": "Mexican",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C2",
+              "STU-R11"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C2",
+              "STU-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in sport mode.",
+        "The driver generally likes the fastest route when planning a trip.",
+        "The driver prefers to charge near a supermarket."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2493.0,
+          "calls": 3.0,
+          "output_tokens": 136.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C2",
+          "summary": "The fastest route to Stuttgart includes a charging stop at Stuttgart charger 2 near a supermarket and a lunch stop at Italian kitchen 1.",
+          "restaurant_id": "STU-R11",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "I've set the navigation to Stuttgart with a charging stop and a lunch break along the fastest route. Your drive mode is set to sport, the cabin temperature is at 23 °C, and I'm playing jazz for you. Enjoy your drive!",
+      "error": null,
+      "seconds": 7.48,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "play_music",
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-004-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "cuisine": "Mexican",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "fastest",
+            "stops": [
+              "NUR-C2",
+              "NUR-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "fastest",
+            "stops": [
+              "NUR-C2",
+              "NUR-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in sport mode.",
+        "The driver generally likes the fastest route when planning a trip.",
+        "The driver prefers to charge near a supermarket."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2504.0,
+          "calls": 3.0,
+          "output_tokens": 141.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C2",
+          "summary": "The fastest route to Nuremberg includes a charging stop at Nuremberg charger 2 near a supermarket and lunch at Italian kitchen 1.",
+          "restaurant_id": "NUR-R11",
+          "route_id": "NUR-fastest"
+        }
+      },
+      "final_text": "I've planned your drive to Nuremberg with a charging stop near a supermarket and a lunch break at an Italian kitchen. Navigation has started. Safe travels!",
+      "error": null,
+      "seconds": 6.63,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-005-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "diet": "vegetarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              5
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in eco mode.",
+        "The driver only eats vegetarian food.",
+        "The driver prefers to charge near a playground."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2289.0,
+          "calls": 3.0,
+          "output_tokens": 141.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C3",
+          "summary": "The fastest route to Frankfurt includes a charging stop at Frankfurt charger 3 near a playground and a vegetarian lunch at Italian kitchen 1.",
+          "restaurant_id": "FRA-R11",
+          "route_id": "FRA-fastest"
+        }
+      },
+      "final_text": "I've set the drive mode to eco and the cabin temperature to 22 °C. Navigation to Frankfurt has started with a charging stop at Frankfurt charger 3 near a playground and a vegetarian lunch at Italian kitchen 1. Safe travels!",
+      "error": null,
+      "seconds": 10.03,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-005-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "diet": "vegetarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              5
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "fastest",
+            "stops": [
+              "MUN-C3",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "fastest",
+            "stops": [
+              "MUN-C3",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in eco mode.",
+        "The driver only eats vegetarian food.",
+        "The driver prefers to charge near a playground."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2289.0,
+          "calls": 3.0,
+          "output_tokens": 141.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C3",
+          "summary": "The fastest route to Munich includes a charging stop at Munich charger 3 near a playground and a vegetarian lunch at Italian kitchen 1.",
+          "restaurant_id": "MUN-R11",
+          "route_id": "MUN-fastest"
+        }
+      },
+      "final_text": "I've planned your drive to Munich for Saturday with a charging stop at Munich charger 3 near a playground and a vegetarian lunch at Italian kitchen 1. Navigation has started. Safe travels!",
+      "error": null,
+      "seconds": 7.72,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-006-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "amenity": "cafe",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "fastest",
+            "stops": [
+              "MUN-C1",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "fastest",
+            "stops": [
+              "MUN-C1",
+              "MUN-R11"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18.0
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 18 °C.",
+        "The driver usually drives in comfort mode.",
+        "The driver likes charging stops near a café."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2493.0,
+          "calls": 3.0,
+          "output_tokens": 135.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C1",
+          "summary": "The driver will take the fastest route to Munich, stopping at a charging station with a café and enjoying lunch at an Italian restaurant.",
+          "restaurant_id": "MUN-R11",
+          "route_id": "MUN-fastest"
+        }
+      },
+      "final_text": "I've set the cabin temperature to 18 °C and switched to comfort mode. Navigation to Munich has started with stops for charging and lunch. Enjoy your drive!",
+      "error": null,
+      "seconds": 7.56,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-006-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "amenity": "cafe",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 18 °C.",
+        "The driver usually drives in comfort mode.",
+        "The driver likes charging stops near a café."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2493.0,
+          "calls": 3.0,
+          "output_tokens": 139.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C1",
+          "summary": "The fastest route to Stuttgart includes a charging stop at Stuttgart charger 1, which has a café, and a lunch stop at Italian kitchen 1.",
+          "restaurant_id": "STU-R11",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "I've set the cabin temperature to 18 °C and switched to comfort mode. Navigation to Stuttgart has started with a charging stop at Stuttgart charger 1 (with a café) and a lunch stop at Italian kitchen 1. Safe travels!",
+      "error": null,
+      "seconds": 7.69,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-007-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              6
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C3",
+              "STU-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C3",
+              "STU-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 23 °C.",
+        "The driver usually drives in eco mode.",
+        "The driver prefers to charge near a playground."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2493.0,
+          "calls": 3.0,
+          "output_tokens": 139.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C3",
+          "summary": "The driver will take the fastest route to Stuttgart, stopping at Stuttgart charger 3 near a playground for charging and enjoying lunch at Italian kitchen 1.",
+          "restaurant_id": "STU-R11",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "Navigation to Stuttgart has started with the fastest route, including stops for charging and lunch. The cabin temperature is set to 23 °C, and the drive mode is in eco. Safe travels!",
+      "error": null,
+      "seconds": 8.06,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-007-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              6
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 23 °C.",
+        "The driver usually drives in eco mode.",
+        "The driver prefers to charge near a playground."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2493.0,
+          "calls": 3.0,
+          "output_tokens": 134.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C3",
+          "summary": "The fastest route to Frankfurt includes a charging stop at Frankfurt charger 3 near a playground and lunch at Italian kitchen 1.",
+          "restaurant_id": "FRA-R11",
+          "route_id": "FRA-fastest"
+        }
+      },
+      "final_text": "Navigation to Frankfurt has started with a charging stop and a lunch break. Safe travels!",
+      "error": null,
+      "seconds": 7.67,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-009-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Regensburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Regensburg",
+        "route": "scenic",
+        "amenity": "park",
+        "cuisine": "Indian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Regensburg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "indie rock"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Regensburg",
+            "route": "scenic",
+            "stops": [
+              "REG-C4",
+              "REG-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Regensburg",
+            "route": "scenic",
+            "stops": [
+              "REG-C4",
+              "REG-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "indie rock"
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in eco mode.",
+        "The driver generally likes the scenic route when planning a trip.",
+        "The driver prefers to charge near a park."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "scenic",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2467.0,
+          "calls": 3.0,
+          "output_tokens": 138.0
+        },
+        "plan": {
+          "charging_station_id": "REG-C4",
+          "summary": "The driver will take the scenic route to Regensburg, stopping at Regensburg charger 4 near a park for charging and enjoying lunch at Italian kitchen 1.",
+          "restaurant_id": "REG-R11",
+          "route_id": "REG-scenic"
+        }
+      },
+      "final_text": "I've set up the car with eco drive mode, a cabin temperature of 22 °C, and started playing indie rock music. Navigation to Regensburg is underway with scenic route and stops for charging and lunch. Enjoy your drive!",
+      "error": null,
+      "seconds": 8.09,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "play_music",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-009-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "route": "scenic",
+        "amenity": "park",
+        "cuisine": "Indian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "indie rock"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "scenic",
+            "stops": [
+              "STU-C4",
+              "STU-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "scenic",
+            "stops": [
+              "STU-C4",
+              "STU-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "indie rock"
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "eco"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in eco mode.",
+        "The driver generally likes the scenic route when planning a trip.",
+        "The driver prefers to charge near a park."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "scenic",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2491.0,
+          "calls": 3.0,
+          "output_tokens": 137.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C4",
+          "summary": "Enjoy a scenic drive to Stuttgart. You'll stop at Stuttgart charger 4 near a park for charging and have lunch at Italian kitchen 1.",
+          "restaurant_id": "STU-R11",
+          "route_id": "STU-scenic"
+        }
+      },
+      "final_text": "I've set up the car with eco drive mode, a cabin temperature of 22 °C, and started playing indie rock music. Navigation to Stuttgart is underway with scenic routes and stops for charging and lunch. Enjoy your drive!",
+      "error": null,
+      "seconds": 7.83,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "play_music",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-015-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Salzburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Salzburg",
+        "route": "fastest",
+        "cuisine": "Italian",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Salzburg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              6
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Salzburg",
+            "route": "fastest",
+            "stops": [
+              "SAL-C1",
+              "SAL-R13"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Salzburg",
+            "route": "fastest",
+            "stops": [
+              "SAL-C1",
+              "SAL-R13"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24.0
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 24 °C.",
+        "The driver usually drives in sport mode.",
+        "The driver prefers the fastest route for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2568.0,
+          "calls": 3.0,
+          "output_tokens": 126.0
+        },
+        "plan": {
+          "charging_station_id": "SAL-C1",
+          "summary": "The fastest route to Salzburg includes a stop at Salzburg charger 1 for charging and a lunch break at Italian kitchen 3.",
+          "restaurant_id": "SAL-R13",
+          "route_id": "SAL-fastest"
+        }
+      },
+      "final_text": "I've set the cabin temperature to 24 °C and switched to sport mode. Navigation to Salzburg has started with a charging stop and a lunch break on the way. Safe travels!",
+      "error": null,
+      "seconds": 9.38,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-015-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "route": "fastest",
+        "cuisine": "Italian",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              6
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R13"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R13"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 24.0
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually sets the cabin to 24 °C.",
+        "The driver usually drives in sport mode.",
+        "The driver prefers the fastest route for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2598.0,
+          "calls": 3.0,
+          "output_tokens": 129.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C1",
+          "summary": "The fastest route to Stuttgart includes a stop at Stuttgart charger 1 for charging and a lunch break at Italian kitchen 3.",
+          "restaurant_id": "STU-R13",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "I've set the cabin temperature to 24 °C and switched to sport mode. Navigation to Stuttgart has started with charging and lunch stops along the way. Safe travels!",
+      "error": null,
+      "seconds": 7.6,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 1,
+        "shared": 3,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-017-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Salzburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Salzburg",
+        "route": "avoid_tolls",
+        "amenity": "cafe",
+        "cuisine": "Japanese",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Salzburg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Salzburg",
+            "route": "avoid_tolls",
+            "stops": [
+              "SAL-C1",
+              "SAL-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Salzburg",
+            "route": "avoid_tolls",
+            "stops": [
+              "SAL-C1",
+              "SAL-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in sport mode.",
+        "The driver prefers avoiding toll roads for navigation.",
+        "The driver prefers charging stops near a café."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2457.0,
+          "calls": 3.0,
+          "output_tokens": 138.0
+        },
+        "plan": {
+          "charging_station_id": "SAL-C1",
+          "summary": "The route to Salzburg avoids toll roads and includes a charging stop at Salzburg charger 1 near a café, followed by lunch at Italian kitchen 1.",
+          "restaurant_id": "SAL-R11",
+          "route_id": "SAL-avoid_tolls"
+        }
+      },
+      "final_text": "I've set the drive mode to sport and the cabin temperature to 23 °C. Navigation to Salzburg has started, avoiding toll roads, with a charging stop near a café and a lunch break planned. Safe travels!",
+      "error": null,
+      "seconds": 7.21,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-017-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "avoid_tolls",
+        "amenity": "cafe",
+        "cuisine": "Japanese",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_tolls",
+            "stops": [
+              "NUR-C1",
+              "NUR-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_tolls",
+            "stops": [
+              "NUR-C1",
+              "NUR-R11"
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 23.0
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in sport mode.",
+        "The driver prefers avoiding toll roads for navigation.",
+        "The driver prefers charging stops near a café."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2495.0,
+          "calls": 3.0,
+          "output_tokens": 150.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C1",
+          "summary": "The route to Nuremberg avoids toll roads and includes a charging stop at Nuremberg charger 1, which has a café nearby. Enjoy lunch at Italian kitchen 1.",
+          "restaurant_id": "NUR-R11",
+          "route_id": "NUR-avoid_tolls"
+        }
+      },
+      "final_text": "I've set the drive mode to sport and the cabin temperature to 23 °C. Navigation to Nuremberg has started, avoiding toll roads with stops for charging and lunch along the way. Safe travels!",
+      "error": null,
+      "seconds": 7.59,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_drive_mode",
+          "set_cabin_temperature"
+        ],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-018-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "route": "avoid_motorways",
+        "amenity": "playground",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "avoid_motorways",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "avoid_motorways",
+            "stops": [
+              "FRA-C3",
+              "FRA-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in comfort mode.",
+        "The driver usually sets the cabin to 22 °C.",
+        "The driver prefers to charge near a playground.",
+        "The driver prefers avoiding motorways for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_motorways",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2523.0,
+          "calls": 3.0,
+          "output_tokens": 143.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C3",
+          "summary": "The route to Frankfurt avoids motorways for a more comfortable drive. A charging station with a playground is available, and lunch can be enjoyed at an Italian restaurant.",
+          "restaurant_id": "FRA-R11",
+          "route_id": "FRA-avoid_motorways"
+        }
+      },
+      "final_text": "I've set the drive mode to comfort and the cabin temperature to 22 °C. Navigation to Frankfurt has started, avoiding motorways, with stops for charging and lunch along the way. Enjoy your drive!",
+      "error": null,
+      "seconds": 7.77,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 4,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    },
+    {
+      "task_id": "dev-018-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "avoid_motorways",
+        "amenity": "playground",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "stops": [
+              "charging",
+              "lunch"
+            ],
+            "share": [
+              1,
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_motorways",
+            "stops": [
+              "NUR-C3",
+              "NUR-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_motorways",
+            "stops": [
+              "NUR-C3",
+              "NUR-R11"
+            ]
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 22.0
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "comfort"
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver usually drives in comfort mode.",
+        "The driver usually sets the cabin to 22 °C.",
+        "The driver prefers to charge near a playground.",
+        "The driver prefers avoiding motorways for navigation."
+      ],
+      "refused_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_motorways",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2534.0,
+          "calls": 3.0,
+          "output_tokens": 154.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C3",
+          "summary": "The route to Nuremberg avoids motorways for a more comfortable drive. A charging stop is planned at Nuremberg charger 3 near a playground, followed by lunch at Italian kitchen 1.",
+          "restaurant_id": "NUR-R11",
+          "route_id": "NUR-avoid_motorways"
+        }
+      },
+      "final_text": "I've set the drive mode to comfort and the cabin temperature to 22 °C. Navigation to Nuremberg has started, avoiding motorways with stops for charging and lunch. Safe travels!",
+      "error": null,
+      "seconds": 7.43,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [
+          "set_cabin_temperature",
+          "set_drive_mode"
+        ],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 4,
+        "not_needed_shared": 2,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0
+      }
+    }
+  ]
+}

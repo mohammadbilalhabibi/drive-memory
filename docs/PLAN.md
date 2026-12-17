@@ -41,7 +41,7 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 | 1 ✅ | Simulated drivers and questions | Same seed gives identical data; tests prove answers match events |
 | 2 ✅ | Memory store and writing pipeline | Facts are added, updated, deleted; habits found; measured on dev drivers |
 | 3 ✅ | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
-| 4 | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
+| 4 ✅ | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
 | 5 | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
 | 6 | AWS | Bedrock model, S3 event storage, EC2 host, least-privilege IAM, Terraform, CI |
 | 7 | Final proof | Test drivers, LongMemEval, load test, attack tests, README and demo video |
@@ -54,6 +54,8 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 - Leaks between drivers: target 0
 - Attacks: text in a calendar entry that tries to plant a false memory
 - Latency (median and 95th percentile) and cost per question
+- Agent tasks: car set up right, trips planned right, needed preferences sent, unneeded or
+  personal memories sent to the other agent, actions nobody asked for, cost per task
 
 ## Technology
 
@@ -78,11 +80,28 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   which memories to show) is only needed when memories grow, for example on LongMemEval;
   build it then, and measure it.
 
+## Learned in stage 4
+
+- Sharing rules belong in code where possible. The model kept asking to send car habits to the
+  planner after being told not to; code now keeps sensor and calendar memories in the car.
+  Personal chat facts (the partner's name) still depend on the model's choice; measured at 0.
+- Tool descriptions are part of the prompt: an example value ("jazz") became the default.
+- Measure side effects, not only the requested result. Every trip plan was right while the
+  assistant changed car settings nobody asked for.
+- Three sharing policies on the same trips show the trade-off in one table: share everything
+  (right plans, private data sent), share nothing (wrong plans), let the assistant choose.
+- Next: serve the planner and the MCP servers as real network services (stage 5/6), and test
+  a planner that asks for more data than it needs (stage 7 attack tests).
+
 ## Known gaps
 
 - A deletion removes the memory, but not the raw chat message it came from (stage 6: S3).
 - PostgreSQL keeps deleted rows on disk until VACUUM; needs a plan when moving off SQLite.
 - Topic names are free text, so two different names for one subject can still slip through.
+- Which chat memories may leave the car is decided by the model (sensor and calendar memories
+  never leave). A code allow-list by topic would need fixed topic names.
+- Trip tasks are simple (two wordings per split, six cities); harder multi-step tasks would
+  show more agent errors.
 
 ## What is needed from the project owner
 
