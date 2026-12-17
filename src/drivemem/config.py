@@ -36,12 +36,21 @@ class Settings(BaseSettings):
     jwt_minutes: int = 60
     max_message_chars: int = 500
     daily_message_limit: int = 50  # chat messages per driver per day (each costs LLM calls)
+    # All drivers together: caps the model bill of a public demo per day.
+    total_daily_message_limit: int = 300
     login_max_failures: int = 5  # failed logins for one username before a pause
     login_pause_seconds: int = 300
     # Demo account made by scripts/seed_demo.py from a simulated development driver.
     demo_username: str = "demo"
     demo_password: SecretStr = SecretStr("")
     demo_driver: str = "dev-000"
+    # "Try the demo": temporary copies of simulated drivers (src/drivemem/api/guests.py).
+    guest_hours: int = 24  # a guest and all its data are erased after this time
+    guest_daily_limit: int = 100  # new guests per day, all visitors together
+    guest_per_ip_daily: int = 5  # new guests per day from one IP address
+    # Where the trip planner runs. Empty: inside the API process. In Docker Compose it is its
+    # own service, for example http://planner:8001 (the address the API uses to reach it).
+    planner_url: str = ""
 
 
 @lru_cache

@@ -5,10 +5,11 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
-**Status:** stage 5 of 7. Memories are written, questions are answered from them, and the
-assistant acts: it controls a simulated car over MCP and plans trips with a second agent over
-A2A, sending that agent only the memories the trip needs. A web page and API with login let a
-driver chat and view, correct and delete their memories (GraphQL). AWS comes next.
+**Status:** stage 6 of 7, in progress. Memories are written, questions are answered from them,
+and the assistant acts: it controls a simulated car over MCP and plans trips with a second agent
+over A2A, sending that agent only the memories the trip needs. A web page and API with login let
+a driver chat and view, correct and delete their memories (GraphQL). It runs in Docker, with
+"Try the demo" guest sessions; deployment on AWS comes next.
 See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
@@ -82,6 +83,7 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
 ```
 browser --> FastAPI
               |-- POST /api/login   password (Argon2 hash) -> signed token (JWT, 60 minutes)
+              |-- POST /api/guest   copy of a simulated driver, erased after 24 hours
               |-- POST /api/chat    store message -> write path + router -> reply
               |-- POST /graphql     view, correct, delete memories (Strawberry GraphQL)
               '-- GET  /api/car     the driver's simulated car
@@ -90,6 +92,11 @@ browser --> FastAPI
 - **One account per driver.** The driver id comes only from the signed token, and every
   database query is filtered by it. Tests check that one driver cannot read, correct or delete
   another driver's memories, or control their car.
+- **"Try the demo" needs no account.** Each visitor gets a copy of simulated development
+  driver `dev-000` (8 weeks of events and the memories write run v4 learned from them) under a
+  new driver id, so visitors never see each other's chats. After 24 hours the copy and
+  everything the visitor added are erased. At most 5 new guests per address and 100 in all
+  per day.
 - **Every chat message goes through the write path.** A small router (one cheap model call, at
   the same time as the write path) picks who replies:
   - *remember*: code writes the reply from what really changed ("I'll remember: ...",
@@ -104,7 +111,8 @@ browser --> FastAPI
   `eraseEverything` also delete the stored messages and car events the memories came from;
   `deletions` is a log that keeps no content.
 - **Protection:** 5 wrong passwords pause a username for 5 minutes; 50 chat messages per driver
-  per day (each costs model calls); messages up to 500 characters; GraphQL depth, alias and
+  and 300 for all drivers together per day (each costs model calls); messages up to 500
+  characters; GraphQL depth, alias and
   size limits, and internal errors are hidden; a strict Content-Security-Policy with no
   outside scripts; the page inserts all server text as text, never as HTML.
 
@@ -320,7 +328,21 @@ with the memories of write run v4 (no model calls):
 .venv\Scripts\python -m uvicorn drivemem.api.app:create_app --factory --port 8000
 ```
 
-Then open http://127.0.0.1:8000 and sign in with `DEMO_USERNAME` and `DEMO_PASSWORD`.
+Then open http://127.0.0.1:8000 and click "Try the demo", or sign in with `DEMO_USERNAME` and
+`DEMO_PASSWORD`.
+
+The same in Docker, as on the server: a proxy (Caddy), the API, and the trip planner as its
+own service, so the agent-to-agent call crosses a real network.
+
+```powershell
+docker compose up -d --build
+docker compose down
+```
+
+The page is then at http://localhost (set `HTTP_PORT=8080` in `.env` if port 80 is taken). With
+a domain name in `SITE_ADDRESS`, Caddy gets an HTTPS certificate by itself. Measured on the
+laptop: the page answered 21 s after start, and after a planned trip the containers used
+164 MiB (API), 144 MiB (planner) and 20 MiB (proxy).
 
 `data/sim/visible` is what the pipeline may read. `data/sim/truth` holds the correct answers and
 is read only by the evaluation.
@@ -335,5 +357,6 @@ is read only by the evaluation.
   receiving agent from keeping data. That is why as little as possible leaves the car.
 - Deleting a memory also deletes the stored messages and car events it was learned from. A
   message that only repeated it, or a question that mentioned it, stays stored.
-- The simulated car and the login pause live in the server's memory: they reset on restart and
-  do not work across several servers. The trip planner runs inside the API process.
+- The simulated car, the login pause and the guest limit per address live in the server's
+  memory: they reset on restart and do not work across several servers. Without
+  `PLANNER_URL` (local runs and tests) the trip planner runs inside the API process.

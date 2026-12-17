@@ -60,7 +60,8 @@ def op(action: str, topic: str, value: str, memory_id: int | None = None,
 @pytest.fixture
 async def api(tmp_path):
     settings = Settings(_env_file=None, database_url=f"sqlite+aiosqlite:///{tmp_path / 'a.db'}",
-                        jwt_secret="s" * 40, daily_message_limit=4, login_max_failures=3)
+                        jwt_secret="s" * 40, daily_message_limit=4, login_max_failures=3,
+                        total_daily_message_limit=9, guest_per_ip_daily=2, guest_daily_limit=3)
     brains = Brains(FakeRouter(), FakeExtractor(), FakeAnswerer(),
                     Scripted(script=agent_script), Scripted(script=lambda m: AIMessage("no")))
     app = create_app(settings, brains)
@@ -272,3 +273,102 @@ def test_login_pause_forgets_old_failures():
     assert len(throttle._failures) == 1
     throttle.failed("alice", now=1001.0)
     assert throttle.blocked("alice", now=1002.0) and not throttle.blocked("bob", now=1002.0)
+
+
+# ---- guests ("Try the demo") ----
+
+
+async def start_guest(client: httpx.AsyncClient) -> dict[str, str]:
+    response = await client.post("/api/guest")
+    assert response.status_code == 200, response.text
+    return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+
+ME = "{ me { driverId username currentMemories storedEvents guestUntil } }"
+
+
+async def test_guest_gets_own_copy_of_a_simulated_driver(api):
+    from drivemem.api.guests import load_templates
+
+    client, _, _ = api
+    template = load_templates()[0]
+    first, second = await start_guest(client), await start_guest(client)
+    me1 = (await gql(client, first, ME))["data"]["me"]
+    me2 = (await gql(client, second, ME))["data"]["me"]
+    assert me1["driverId"].startswith("guest-") and me1["driverId"] != me2["driverId"]
+    assert me1["username"] is None and me1["guestUntil"] is not None
+    assert me1["currentMemories"] == sum(m.valid_to is None for m in template.memories)
+    assert me1["storedEvents"] == len(template.events)
+
+    # A guest's changes stay in its own copy.
+    memories = (await gql(client, first, "{ memories { id topic } }"))["data"]["memories"]
+    deleted = await gql(client, first, "mutation($id: Int!) { deleteMemory(id: $id) "
+                                       "{ eventsRemoved } }", id=memories[0]["id"])
+    assert deleted["data"]["deleteMemory"]["eventsRemoved"] >= 1
+    after1 = (await gql(client, first, ME))["data"]["me"]
+    after2 = (await gql(client, second, ME))["data"]["me"]
+    assert after1["currentMemories"] == me1["currentMemories"] - 1
+    assert after2 == me2
+    # The template driver itself is never touched.
+    assert (await gql(client, second, "{ memories { id } }"))["data"]["memories"]
+
+
+async def test_guest_limits_per_address_and_per_day(api):
+    client, services, _ = api
+    await start_guest(client)
+    await start_guest(client)
+    third = await client.post("/api/guest")
+    assert third.status_code == 429 and "your network" in third.json()["detail"]
+    await services.guests.create("10.0.0.9", datetime.now(UTC).replace(tzinfo=None))
+    other = httpx.ASGITransport(app=client._transport.app, client=("10.0.0.7", 1234))
+    async with httpx.AsyncClient(transport=other, base_url="http://test") as visitor:
+        full = await visitor.post("/api/guest")
+    assert full.status_code == 429 and "full for today" in full.json()["detail"]
+
+
+async def test_ended_guest_is_erased(api):
+    client, services, _ = api
+    headers = await start_guest(client)
+    me = (await gql(client, headers, ME))["data"]["me"]
+    driver = me["driverId"]
+    services.car(driver)
+    now = datetime.now(UTC).replace(tzinfo=None)
+    assert await services.end_guests(now) == []  # not over yet
+    assert await services.end_guests(now + timedelta(hours=25)) == [driver]
+    memory = services.store.driver(driver)
+    assert await memory.everything() == [] and await memory.count_events() == 0
+    assert driver not in services.cars
+    assert await services.guests.expires_at(driver) is None
+
+
+async def test_daily_limit_for_all_drivers_together(api):
+    client, _, _ = api
+    alice, bob = await login(client, "alice"), await login(client, "bob")
+    guest = await start_guest(client)
+    codes = []
+    for headers in (alice, bob, guest):
+        for i in range(3):
+            response = await client.post("/api/chat", json={"message": f"hi {i}"},
+                                         headers=headers)
+            codes.append(response.status_code)
+    assert codes == [200] * 9  # 9 = the limit for everyone together
+    refused = await client.post("/api/chat", json={"message": "one more"}, headers=alice)
+    assert refused.status_code == 429 and "demo" in refused.json()["detail"]
+
+
+async def test_planner_as_its_own_service(tmp_path):
+    from drivemem.agents.assistant import PlannerClient
+    from drivemem.agents.planner_service import create_app as create_planner
+
+    settings = Settings(_env_file=None, planner_url="http://planner:8001/")
+    with pytest.raises(RuntimeError):
+        create_planner(Settings(_env_file=None, planner_url=""),
+                       llm=Scripted(script=lambda m: AIMessage("x")))
+    planner = create_planner(settings, llm=Scripted(script=lambda m: AIMessage("no plan")))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=planner),
+                                 base_url="http://planner:8001") as http:
+        card = await http.get("/.well-known/agent-card.json")
+        assert card.json()["supportedInterfaces"][0]["url"] == "http://planner:8001/a2a"
+        reply = await PlannerClient(http, "http://planner:8001").plan(
+            {"destination": "MUN", "stops": [], "preferences": []})
+    assert reply["plan"] is None and reply["problems"]

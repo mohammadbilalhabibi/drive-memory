@@ -1,0 +1,1340 @@
+{
+ "write_run": "v4",
+ "drivers": [
+  {
+   "driver": "dev-000",
+   "events": [
+    {
+     "event_id": "dev-000-e0000",
+     "driver_id": "dev-000",
+     "time": "2026-01-05T07:46:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0001",
+     "driver_id": "dev-000",
+     "time": "2026-01-05T07:47:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "eco"
+     }
+    },
+    {
+     "event_id": "dev-000-e0002",
+     "driver_id": "dev-000",
+     "time": "2026-01-06T07:22:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0003",
+     "driver_id": "dev-000",
+     "time": "2026-01-06T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0004",
+     "driver_id": "dev-000",
+     "time": "2026-01-06T19:52:51",
+     "kind": "chat",
+     "payload": {
+      "text": "I love Japanese restaurants the most."
+     }
+    },
+    {
+     "event_id": "dev-000-e0005",
+     "driver_id": "dev-000",
+     "time": "2026-01-07T07:35:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0006",
+     "driver_id": "dev-000",
+     "time": "2026-01-07T07:36:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0007",
+     "driver_id": "dev-000",
+     "time": "2026-01-07T10:37:30",
+     "kind": "chat",
+     "payload": {
+      "text": "I only eat lactose-free food."
+     }
+    },
+    {
+     "event_id": "dev-000-e0008",
+     "driver_id": "dev-000",
+     "time": "2026-01-07T10:38:48",
+     "kind": "chat",
+     "payload": {
+      "text": "Please always give me detailed answers."
+     }
+    },
+    {
+     "event_id": "dev-000-e0009",
+     "driver_id": "dev-000",
+     "time": "2026-01-08T07:28:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0010",
+     "driver_id": "dev-000",
+     "time": "2026-01-08T07:29:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0011",
+     "driver_id": "dev-000",
+     "time": "2026-01-08T11:11:55",
+     "kind": "chat",
+     "payload": {
+      "text": "Open the window a bit."
+     }
+    },
+    {
+     "event_id": "dev-000-e0012",
+     "driver_id": "dev-000",
+     "time": "2026-01-09T07:27:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0013",
+     "driver_id": "dev-000",
+     "time": "2026-01-09T07:28:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "sport"
+     }
+    },
+    {
+     "event_id": "dev-000-e0014",
+     "driver_id": "dev-000",
+     "time": "2026-01-09T16:56:14",
+     "kind": "chat",
+     "payload": {
+      "text": "I like listening to classical when I drive."
+     }
+    },
+    {
+     "event_id": "dev-000-e0015",
+     "driver_id": "dev-000",
+     "time": "2026-01-09T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0016",
+     "driver_id": "dev-000",
+     "time": "2026-01-11T11:01:13",
+     "kind": "chat",
+     "payload": {
+      "text": "When I charge, I want to be near a park."
+     }
+    },
+    {
+     "event_id": "dev-000-e0017",
+     "driver_id": "dev-000",
+     "time": "2026-01-12T07:20:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 17.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0018",
+     "driver_id": "dev-000",
+     "time": "2026-01-12T07:21:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0019",
+     "driver_id": "dev-000",
+     "time": "2026-01-13T07:22:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 17.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0020",
+     "driver_id": "dev-000",
+     "time": "2026-01-13T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "sport"
+     }
+    },
+    {
+     "event_id": "dev-000-e0021",
+     "driver_id": "dev-000",
+     "time": "2026-01-14T07:36:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0022",
+     "driver_id": "dev-000",
+     "time": "2026-01-14T07:37:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0023",
+     "driver_id": "dev-000",
+     "time": "2026-01-15T07:46:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0024",
+     "driver_id": "dev-000",
+     "time": "2026-01-15T07:47:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0025",
+     "driver_id": "dev-000",
+     "time": "2026-01-16T07:22:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0026",
+     "driver_id": "dev-000",
+     "time": "2026-01-16T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0027",
+     "driver_id": "dev-000",
+     "time": "2026-01-16T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0028",
+     "driver_id": "dev-000",
+     "time": "2026-01-19T07:40:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0029",
+     "driver_id": "dev-000",
+     "time": "2026-01-19T07:41:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0030",
+     "driver_id": "dev-000",
+     "time": "2026-01-20T07:47:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 17.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0031",
+     "driver_id": "dev-000",
+     "time": "2026-01-20T07:48:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0032",
+     "driver_id": "dev-000",
+     "time": "2026-01-21T07:21:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0033",
+     "driver_id": "dev-000",
+     "time": "2026-01-21T07:22:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0034",
+     "driver_id": "dev-000",
+     "time": "2026-01-22T07:20:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0035",
+     "driver_id": "dev-000",
+     "time": "2026-01-22T07:21:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0036",
+     "driver_id": "dev-000",
+     "time": "2026-01-23T07:29:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0037",
+     "driver_id": "dev-000",
+     "time": "2026-01-23T07:30:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0038",
+     "driver_id": "dev-000",
+     "time": "2026-01-23T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0039",
+     "driver_id": "dev-000",
+     "time": "2026-01-26T07:43:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0040",
+     "driver_id": "dev-000",
+     "time": "2026-01-26T07:44:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0041",
+     "driver_id": "dev-000",
+     "time": "2026-01-27T07:16:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0042",
+     "driver_id": "dev-000",
+     "time": "2026-01-27T07:17:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0043",
+     "driver_id": "dev-000",
+     "time": "2026-01-27T15:55:32",
+     "kind": "chat",
+     "payload": {
+      "text": "My mother likes humorous answers from her assistant."
+     }
+    },
+    {
+     "event_id": "dev-000-e0044",
+     "driver_id": "dev-000",
+     "time": "2026-01-28T07:16:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0045",
+     "driver_id": "dev-000",
+     "time": "2026-01-28T07:17:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0046",
+     "driver_id": "dev-000",
+     "time": "2026-01-28T20:49:42",
+     "kind": "chat",
+     "payload": {
+      "text": "Call my office."
+     }
+    },
+    {
+     "event_id": "dev-000-e0047",
+     "driver_id": "dev-000",
+     "time": "2026-01-29T07:33:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0048",
+     "driver_id": "dev-000",
+     "time": "2026-01-29T07:34:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0049",
+     "driver_id": "dev-000",
+     "time": "2026-01-30T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0050",
+     "driver_id": "dev-000",
+     "time": "2026-01-30T07:24:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0051",
+     "driver_id": "dev-000",
+     "time": "2026-01-30T10:50:04",
+     "kind": "chat",
+     "payload": {
+      "text": "Call my office."
+     }
+    },
+    {
+     "event_id": "dev-000-e0052",
+     "driver_id": "dev-000",
+     "time": "2026-01-30T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0053",
+     "driver_id": "dev-000",
+     "time": "2026-02-02T07:25:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0054",
+     "driver_id": "dev-000",
+     "time": "2026-02-02T07:26:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0055",
+     "driver_id": "dev-000",
+     "time": "2026-02-02T15:12:37",
+     "kind": "chat",
+     "payload": {
+      "text": "How long until I arrive?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0056",
+     "driver_id": "dev-000",
+     "time": "2026-02-03T07:26:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0057",
+     "driver_id": "dev-000",
+     "time": "2026-02-03T07:27:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0058",
+     "driver_id": "dev-000",
+     "time": "2026-02-03T12:52:39",
+     "kind": "chat",
+     "payload": {
+      "text": "How long until I arrive?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0059",
+     "driver_id": "dev-000",
+     "time": "2026-02-03T13:18:16",
+     "kind": "chat",
+     "payload": {
+      "text": "Open the window a bit."
+     }
+    },
+    {
+     "event_id": "dev-000-e0060",
+     "driver_id": "dev-000",
+     "time": "2026-02-04T07:28:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0061",
+     "driver_id": "dev-000",
+     "time": "2026-02-04T07:29:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "eco"
+     }
+    },
+    {
+     "event_id": "dev-000-e0062",
+     "driver_id": "dev-000",
+     "time": "2026-02-04T12:39:05",
+     "kind": "chat",
+     "payload": {
+      "text": "My friend's partner is called Samuel."
+     }
+    },
+    {
+     "event_id": "dev-000-e0063",
+     "driver_id": "dev-000",
+     "time": "2026-02-04T14:44:39",
+     "kind": "chat",
+     "payload": {
+      "text": "How much battery is left?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0064",
+     "driver_id": "dev-000",
+     "time": "2026-02-04T19:56:29",
+     "kind": "chat",
+     "payload": {
+      "text": "I prefer folk in the car now."
+     }
+    },
+    {
+     "event_id": "dev-000-e0065",
+     "driver_id": "dev-000",
+     "time": "2026-02-05T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0066",
+     "driver_id": "dev-000",
+     "time": "2026-02-05T07:24:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0067",
+     "driver_id": "dev-000",
+     "time": "2026-02-05T09:21:26",
+     "kind": "chat",
+     "payload": {
+      "text": "My dad always prefers the fastest route."
+     }
+    },
+    {
+     "event_id": "dev-000-e0068",
+     "driver_id": "dev-000",
+     "time": "2026-02-06T07:16:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0069",
+     "driver_id": "dev-000",
+     "time": "2026-02-06T07:17:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0070",
+     "driver_id": "dev-000",
+     "time": "2026-02-06T10:03:16",
+     "kind": "chat",
+     "payload": {
+      "text": "How long until I arrive?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0071",
+     "driver_id": "dev-000",
+     "time": "2026-02-06T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0072",
+     "driver_id": "dev-000",
+     "time": "2026-02-07T09:36:38",
+     "kind": "chat",
+     "payload": {
+      "text": "How long until I arrive?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0073",
+     "driver_id": "dev-000",
+     "time": "2026-02-09T07:18:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0074",
+     "driver_id": "dev-000",
+     "time": "2026-02-09T07:19:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0075",
+     "driver_id": "dev-000",
+     "time": "2026-02-10T07:28:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0076",
+     "driver_id": "dev-000",
+     "time": "2026-02-10T07:29:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0077",
+     "driver_id": "dev-000",
+     "time": "2026-02-11T07:15:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0078",
+     "driver_id": "dev-000",
+     "time": "2026-02-11T07:16:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0079",
+     "driver_id": "dev-000",
+     "time": "2026-02-12T07:44:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0080",
+     "driver_id": "dev-000",
+     "time": "2026-02-12T07:45:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0081",
+     "driver_id": "dev-000",
+     "time": "2026-02-12T10:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "Team lunch",
+      "place": "Canteen"
+     }
+    },
+    {
+     "event_id": "dev-000-e0082",
+     "driver_id": "dev-000",
+     "time": "2026-02-12T13:55:12",
+     "kind": "chat",
+     "payload": {
+      "text": "Is it going to rain today?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0083",
+     "driver_id": "dev-000",
+     "time": "2026-02-13T07:32:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0084",
+     "driver_id": "dev-000",
+     "time": "2026-02-13T07:33:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0085",
+     "driver_id": "dev-000",
+     "time": "2026-02-13T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0086",
+     "driver_id": "dev-000",
+     "time": "2026-02-14T11:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "Haircut",
+      "place": "Salon"
+     }
+    },
+    {
+     "event_id": "dev-000-e0087",
+     "driver_id": "dev-000",
+     "time": "2026-02-14T15:26:36",
+     "kind": "chat",
+     "payload": {
+      "text": "Call my office."
+     }
+    },
+    {
+     "event_id": "dev-000-e0088",
+     "driver_id": "dev-000",
+     "time": "2026-02-15T17:16:45",
+     "kind": "chat",
+     "payload": {
+      "text": "I changed my diet, it is vegan now."
+     }
+    },
+    {
+     "event_id": "dev-000-e0089",
+     "driver_id": "dev-000",
+     "time": "2026-02-16T07:29:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0090",
+     "driver_id": "dev-000",
+     "time": "2026-02-16T07:30:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0091",
+     "driver_id": "dev-000",
+     "time": "2026-02-16T10:34:22",
+     "kind": "chat",
+     "payload": {
+      "text": "Please forget my charging stop preference."
+     }
+    },
+    {
+     "event_id": "dev-000-e0092",
+     "driver_id": "dev-000",
+     "time": "2026-02-16T11:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "Dentist",
+      "place": "Dental Practice"
+     }
+    },
+    {
+     "event_id": "dev-000-e0093",
+     "driver_id": "dev-000",
+     "time": "2026-02-17T07:46:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0094",
+     "driver_id": "dev-000",
+     "time": "2026-02-17T07:47:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0095",
+     "driver_id": "dev-000",
+     "time": "2026-02-18T07:22:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0096",
+     "driver_id": "dev-000",
+     "time": "2026-02-18T07:23:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0097",
+     "driver_id": "dev-000",
+     "time": "2026-02-18T09:49:03",
+     "kind": "chat",
+     "payload": {
+      "text": "Just for today, find me a Indian restaurant."
+     }
+    },
+    {
+     "event_id": "dev-000-e0098",
+     "driver_id": "dev-000",
+     "time": "2026-02-18T10:16:33",
+     "kind": "chat",
+     "payload": {
+      "text": "My brother always plays hip hop."
+     }
+    },
+    {
+     "event_id": "dev-000-e0099",
+     "driver_id": "dev-000",
+     "time": "2026-02-19T07:16:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0100",
+     "driver_id": "dev-000",
+     "time": "2026-02-19T07:17:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0101",
+     "driver_id": "dev-000",
+     "time": "2026-02-19T10:18:04",
+     "kind": "chat",
+     "payload": {
+      "text": "How much battery is left?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0102",
+     "driver_id": "dev-000",
+     "time": "2026-02-20T07:35:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0103",
+     "driver_id": "dev-000",
+     "time": "2026-02-20T07:36:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0104",
+     "driver_id": "dev-000",
+     "time": "2026-02-20T14:12:41",
+     "kind": "chat",
+     "payload": {
+      "text": "Is it going to rain today?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0105",
+     "driver_id": "dev-000",
+     "time": "2026-02-20T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0106",
+     "driver_id": "dev-000",
+     "time": "2026-02-21T17:39:59",
+     "kind": "chat",
+     "payload": {
+      "text": "My boss loves Indian restaurants."
+     }
+    },
+    {
+     "event_id": "dev-000-e0107",
+     "driver_id": "dev-000",
+     "time": "2026-02-22T13:51:42",
+     "kind": "chat",
+     "payload": {
+      "text": "Is it going to rain today?"
+     }
+    },
+    {
+     "event_id": "dev-000-e0108",
+     "driver_id": "dev-000",
+     "time": "2026-02-23T07:31:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0109",
+     "driver_id": "dev-000",
+     "time": "2026-02-23T07:32:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0110",
+     "driver_id": "dev-000",
+     "time": "2026-02-24T07:25:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 27.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0111",
+     "driver_id": "dev-000",
+     "time": "2026-02-24T07:26:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0112",
+     "driver_id": "dev-000",
+     "time": "2026-02-24T15:37:52",
+     "kind": "chat",
+     "payload": {
+      "text": "Play some hip hop for this drive only."
+     }
+    },
+    {
+     "event_id": "dev-000-e0113",
+     "driver_id": "dev-000",
+     "time": "2026-02-24T19:43:01",
+     "kind": "chat",
+     "payload": {
+      "text": "My colleague only eats gluten-free food."
+     }
+    },
+    {
+     "event_id": "dev-000-e0114",
+     "driver_id": "dev-000",
+     "time": "2026-02-25T07:19:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0115",
+     "driver_id": "dev-000",
+     "time": "2026-02-25T07:20:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0116",
+     "driver_id": "dev-000",
+     "time": "2026-02-25T14:05:23",
+     "kind": "chat",
+     "payload": {
+      "text": "Only today, use the fastest route."
+     }
+    },
+    {
+     "event_id": "dev-000-e0117",
+     "driver_id": "dev-000",
+     "time": "2026-02-26T07:42:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 17.5
+     }
+    },
+    {
+     "event_id": "dev-000-e0118",
+     "driver_id": "dev-000",
+     "time": "2026-02-26T07:43:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0119",
+     "driver_id": "dev-000",
+     "time": "2026-02-27T07:39:00",
+     "kind": "signal",
+     "payload": {
+      "name": "cabin_temperature_set",
+      "value": 18.0
+     }
+    },
+    {
+     "event_id": "dev-000-e0120",
+     "driver_id": "dev-000",
+     "time": "2026-02-27T07:40:00",
+     "kind": "signal",
+     "payload": {
+      "name": "drive_mode_set",
+      "value": "comfort"
+     }
+    },
+    {
+     "event_id": "dev-000-e0121",
+     "driver_id": "dev-000",
+     "time": "2026-02-27T19:00:00",
+     "kind": "calendar",
+     "payload": {
+      "title": "football",
+      "place": "City Stadium"
+     }
+    },
+    {
+     "event_id": "dev-000-e0122",
+     "driver_id": "dev-000",
+     "time": "2026-03-01T12:27:27",
+     "kind": "chat",
+     "payload": {
+      "text": "Is it going to rain today?"
+     }
+    }
+   ],
+   "memories": [
+    {
+     "lineage_id": "74768515-d2f9-48d8-9ad7-2ce6ab9f41f8",
+     "topic": "cabin temperature",
+     "value": "18",
+     "statement": "The driver usually sets the cabin to 18 °C.",
+     "source": "signal",
+     "valid_from": "2026-01-05T07:46:00",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0000",
+      "dev-000-e0002",
+      "dev-000-e0009",
+      "dev-000-e0012",
+      "dev-000-e0021",
+      "dev-000-e0023",
+      "dev-000-e0025",
+      "dev-000-e0032",
+      "dev-000-e0034",
+      "dev-000-e0036"
+     ]
+    },
+    {
+     "lineage_id": "a5df9409-0ee7-400e-b08a-356e4bb7e840",
+     "topic": "drive mode",
+     "value": "comfort",
+     "statement": "The driver usually drives in comfort mode.",
+     "source": "signal",
+     "valid_from": "2026-01-06T07:23:00",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0003",
+      "dev-000-e0006",
+      "dev-000-e0010",
+      "dev-000-e0018",
+      "dev-000-e0022",
+      "dev-000-e0024",
+      "dev-000-e0026",
+      "dev-000-e0029",
+      "dev-000-e0031",
+      "dev-000-e0033",
+      "dev-000-e0035",
+      "dev-000-e0037"
+     ]
+    },
+    {
+     "lineage_id": "f5b23349-5aec-44b5-8c72-daef5a0b681a",
+     "topic": "favourite cuisine",
+     "value": "Japanese",
+     "statement": "The driver loves Japanese restaurants the most.",
+     "source": "chat",
+     "valid_from": "2026-01-06T19:52:51",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0004"
+     ]
+    },
+    {
+     "lineage_id": "8d07e4c2-e158-4d47-909a-114d00c12656",
+     "topic": "diet",
+     "value": "lactose-free",
+     "statement": "The driver only eats lactose-free food.",
+     "source": "chat",
+     "valid_from": "2026-01-07T10:37:30",
+     "valid_to": "2026-02-15T17:16:45",
+     "evidence": [
+      "dev-000-e0007"
+     ]
+    },
+    {
+     "lineage_id": "5623c836-9cb6-4c86-b655-b020ad7b0f16",
+     "topic": "response preference",
+     "value": "detailed answers",
+     "statement": "The driver prefers to receive detailed answers.",
+     "source": "chat",
+     "valid_from": "2026-01-07T10:38:48",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0008"
+     ]
+    },
+    {
+     "lineage_id": "48c77000-a8d6-4e5d-9950-32a812ecc9d3",
+     "topic": "music preference",
+     "value": "classical",
+     "statement": "The driver likes listening to classical music when driving.",
+     "source": "chat",
+     "valid_from": "2026-01-09T16:56:14",
+     "valid_to": "2026-02-04T19:56:29",
+     "evidence": [
+      "dev-000-e0014"
+     ]
+    },
+    {
+     "lineage_id": "835d2cd5-b643-4964-a741-d79be2ae6f39",
+     "topic": "weekly routine: football",
+     "value": "football every Friday at 19:00 at City Stadium",
+     "statement": "The driver has football every Friday at 19:00 at City Stadium.",
+     "source": "calendar",
+     "valid_from": "2026-01-09T19:00:00",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0015",
+      "dev-000-e0027",
+      "dev-000-e0038"
+     ]
+    },
+    {
+     "lineage_id": "48c77000-a8d6-4e5d-9950-32a812ecc9d3",
+     "topic": "music preference",
+     "value": "folk",
+     "statement": "The driver likes listening to folk music when driving.",
+     "source": "chat",
+     "valid_from": "2026-02-04T19:56:29",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0064"
+     ]
+    },
+    {
+     "lineage_id": "8d07e4c2-e158-4d47-909a-114d00c12656",
+     "topic": "diet",
+     "value": "vegan",
+     "statement": "The driver only eats vegan food.",
+     "source": "chat",
+     "valid_from": "2026-02-15T17:16:45",
+     "valid_to": null,
+     "evidence": [
+      "dev-000-e0088"
+     ]
+    }
+   ]
+  }
+ ]
+}

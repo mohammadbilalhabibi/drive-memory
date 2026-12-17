@@ -13,6 +13,7 @@ from drivemem.agents.assistant import PlannerClient
 from drivemem.agents.planner import build_planner_app
 from drivemem.api.accounts import Accounts
 from drivemem.api.auth import LoginThrottle
+from drivemem.api.guests import Guests
 from drivemem.assistant.answer import Assistant, Reply
 from drivemem.assistant.context import Context
 from drivemem.assistant.router import Router, RouterLike
@@ -61,6 +62,7 @@ class Services:
     planner_http: httpx.AsyncClient
     planner: PlannerClient
     throttle: LoginThrottle
+    guests: Guests
     cars: dict[str, CarState] = field(default_factory=dict)  # simulated car per driver
     locks: defaultdict[str, asyncio.Lock] = field(
         default_factory=lambda: defaultdict(asyncio.Lock))  # one message at a time per driver
@@ -69,6 +71,14 @@ class Services:
         """The driver's simulated car (created on first use, kept in memory)."""
         return self.cars.setdefault(driver_id, CarState())
 
+    async def end_guests(self, now: datetime) -> list[str]:
+        """Erase guests whose time is over, with their simulated cars."""
+        ended = await self.guests.remove_expired(now)
+        for driver_id in ended:
+            self.cars.pop(driver_id, None)
+            self.locks.pop(driver_id, None)
+        return ended
+
     async def close(self) -> None:
         """Close connections."""
         await self.planner_http.aclose()
@@ -76,16 +86,26 @@ class Services:
 
 
 async def start_services(settings: Settings, brains: Brains | None = None) -> Services:
-    """Open the database, create tables, and start the in-process trip planner."""
+    """Open the database, create tables, and connect to the trip planner (its own service if
+    PLANNER_URL is set, otherwise started inside this process)."""
     store = MemoryStore(settings.database_url)
     await store.create_tables()
     accounts = Accounts(store.engine)
     await accounts.create_tables()
+    guests = Guests(store, settings)
+    await guests.create_tables()
     brains = brains or make_brains(settings)
-    planner_app = build_planner_app(brains.planner_llm, PLANNER_URL)
-    http = httpx.AsyncClient(transport=httpx.ASGITransport(app=planner_app),
-                             base_url=PLANNER_URL, timeout=settings.llm_timeout * 4)
+    timeout = settings.llm_timeout * 4
+    if settings.planner_url:
+        base_url = settings.planner_url.rstrip("/")
+        http = httpx.AsyncClient(base_url=base_url, timeout=timeout)
+    else:
+        base_url = PLANNER_URL
+        planner_app = build_planner_app(brains.planner_llm, base_url)
+        http = httpx.AsyncClient(transport=httpx.ASGITransport(app=planner_app),
+                                 base_url=base_url, timeout=timeout)
     return Services(settings=settings, store=store, accounts=accounts, brains=brains,
-                    planner_http=http, planner=PlannerClient(http, PLANNER_URL),
+                    planner_http=http, planner=PlannerClient(http, base_url),
                     throttle=LoginThrottle(settings.login_max_failures,
-                                           settings.login_pause_seconds))
+                                           settings.login_pause_seconds),
+                    guests=guests)

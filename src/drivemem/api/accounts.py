@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime
 
 from pwdlib import PasswordHash
-from sqlalchemy import Date, DateTime, Integer, String, delete, select
+from sqlalchemy import Date, DateTime, Integer, String, delete, func, select
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -94,14 +94,22 @@ class Accounts:
             return await session.scalar(
                 select(AccountRow.username).where(AccountRow.driver_id == driver_id))
 
-    async def count_message(self, driver_id: str, day: date, limit: int) -> bool:
-        """Count one message; False (and nothing counted) if the daily limit is reached."""
+    async def count_message(self, driver_id: str, day: date, limit: int,
+                            total_limit: int | None = None) -> str | None:
+        """Count one message. Returns None if it was counted, otherwise why not (nothing is
+        counted then): "driver" for this driver's daily limit, "total" for the daily limit of
+        all drivers together."""
         async with self._sessions.begin() as session:
+            if total_limit is not None:
+                total = await session.scalar(select(func.coalesce(func.sum(UsageRow.messages), 0))
+                                             .where(UsageRow.day == day))
+                if total >= total_limit:
+                    return "total"
             row = await session.get(UsageRow, (driver_id, day), with_for_update=True)
             if row is None:
                 row = UsageRow(driver_id=driver_id, day=day, messages=0)
                 session.add(row)
             if row.messages >= limit:
-                return False
+                return "driver"
             row.messages += 1
-            return True
+            return None

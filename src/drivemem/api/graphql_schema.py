@@ -14,6 +14,7 @@ from strawberry.fastapi import BaseContext
 from strawberry.types import Info
 
 from drivemem.api.accounts import Accounts
+from drivemem.api.guests import Guests
 from drivemem.assistant.context import describe_event
 from drivemem.memory.store import DeletionRecord, DriverMemory, MemoryNotFound, MemoryRecord
 from drivemem.schema import LEARNED_SOURCES, Event
@@ -26,11 +27,13 @@ class UserError(Exception):
 class Context(BaseContext):
     """Per request: the logged-in driver's memory handle."""
 
-    def __init__(self, driver_id: str, memory: DriverMemory, accounts: Accounts) -> None:
+    def __init__(self, driver_id: str, memory: DriverMemory, accounts: Accounts,
+                 guests: Guests | None = None) -> None:
         super().__init__()
         self.driver_id = driver_id
         self.memory = memory
         self.accounts = accounts
+        self.guests = guests
 
 
 def _now() -> datetime:
@@ -100,6 +103,9 @@ class Me:
     username: str | None
     current_memories: int
     stored_events: int
+    guest_until: datetime | None = strawberry.field(
+        description="When this guest session ends and all its data is erased; null for an "
+                    "account.")
 
 
 @strawberry.type
@@ -109,7 +115,8 @@ class Query:
         ctx = info.context
         return Me(driver_id=ctx.driver_id, username=await ctx.accounts.username(ctx.driver_id),
                   current_memories=len(await ctx.memory.active()),
-                  stored_events=await ctx.memory.count_events())
+                  stored_events=await ctx.memory.count_events(),
+                  guest_until=await ctx.guests.expires_at(ctx.driver_id) if ctx.guests else None)
 
     @strawberry.field(description="Current memories, or all versions with includeHistory.")
     async def memories(self, info: Info[Context, None],

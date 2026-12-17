@@ -1,0 +1,7 @@
+# HTTPS in front of the API. With a domain name as SITE_ADDRESS, Caddy gets a free
+# certificate from Let's Encrypt, renews it, and redirects http to https.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy api:8000
+	header -Server
+}

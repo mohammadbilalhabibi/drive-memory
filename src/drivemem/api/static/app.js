@@ -69,20 +69,41 @@ function signOut(message = "") {
   show(false);
 }
 
+async function startSession(accessToken) {
+  token = accessToken;
+  show(true);
+  const me = (await graphql("{ me { username driverId guestUntil } }")).me;
+  if (me.guestUntil) {
+    const ends = new Date(me.guestUntil + (me.guestUntil.endsWith("Z") ? "" : "Z"));
+    $("who-name").textContent = `Guest (driver ${me.driverId}), deleted ${ends.toLocaleString()}`;
+  } else {
+    $("who-name").textContent = `${me.username} (driver ${me.driverId})`;
+  }
+  addAssistant({ reply: "Hello! I already know this driver from 8 weeks of simulated drives. Tell me something about you, ask me what I know, or ask me to do something in the car." });
+  refresh();
+}
+
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   $("login-error").textContent = "";
   try {
     const data = await api("/api/login", { username: $("username").value, password: $("password").value });
-    token = data.access_token;
     $("password").value = "";
-    show(true);
-    const me = (await graphql("{ me { username driverId } }")).me;
-    $("who-name").textContent = `${me.username} (driver ${me.driverId})`;
-    addAssistant({ reply: "Hello! Tell me something about you, ask me what I know, or ask me to do something in the car." });
-    refresh();
+    await startSession(data.access_token);
   } catch (error) {
     $("login-error").textContent = error.message;
+  }
+});
+
+$("guest").addEventListener("click", async () => {
+  $("login-error").textContent = "";
+  $("guest").disabled = true;
+  try {
+    await startSession((await api("/api/guest", {})).access_token);
+  } catch (error) {
+    $("login-error").textContent = error.message;
+  } finally {
+    $("guest").disabled = false;
   }
 });
 

@@ -14,6 +14,11 @@ type Me {
   username: String
   currentMemories: Int!
   storedEvents: Int!
+
+  """
+  When this guest session ends and all its data is erased; null for an account.
+  """
+  guestUntil: DateTime
 }
 
 """One version of a memory. Versions of one memory share lineageId."""

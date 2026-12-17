@@ -29,11 +29,12 @@ def check_secret(settings: Settings) -> bytes:
     return secret.encode()
 
 
-def create_token(driver_id: str, settings: Settings, now: datetime | None = None) -> str:
-    """A signed token for one driver, valid for `jwt_minutes`."""
+def create_token(driver_id: str, settings: Settings, now: datetime | None = None,
+                 minutes: int | None = None) -> str:
+    """A signed token for one driver, valid for `minutes` (default `jwt_minutes`)."""
     now = now or datetime.now(UTC)
     claims = {"sub": driver_id, "iss": ISSUER, "iat": now,
-              "exp": now + timedelta(minutes=settings.jwt_minutes)}
+              "exp": now + timedelta(minutes=minutes or settings.jwt_minutes)}
     return jwt.encode(claims, check_secret(settings), algorithm=ALGORITHM)
 
 

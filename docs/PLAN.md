@@ -43,7 +43,7 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 | 3 ✅ | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
 | 4 ✅ | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
 | 5 ✅ | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
-| 6 | AWS | Bedrock model, S3 event storage, EC2 host, least-privilege IAM, Terraform, CI |
+| 6 | AWS | Bedrock model chosen by measurement, HTTPS demo on EC2, least-privilege IAM, Terraform, CI |
 | 7 | Final proof | Test drivers, LongMemEval, load test, attack tests, README and demo video |
 
 ## What we measure
@@ -110,6 +110,105 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
+## Stage 6 plan: AWS (approved; steps 3 and 4 done)
+
+Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
+
+```
+browser --HTTPS--> EC2 t4g.small (Docker Compose)          GitHub Actions
+                    |-- caddy   HTTPS certificate            |-- every push: ruff, pytest,
+                    |-- api     FastAPI + SQLite (EBS)       |   terraform validate, image build
+                    '-- planner A2A trip planner             '-- deploy (by hand): OIDC role ->
+                          |                                      ECR push -> SSM restart
+                          '-- instance role --> Bedrock (eu. inference profile)
+                                            --> SSM Parameter Store (JWT secret)
+```
+
+Why this shape:
+- **One small server, not a cluster.** One process keeps the in-memory login pause and car
+  state correct, SQLite keeps `secure_delete`, and it costs about a third of a load balancer
+  plus a database. App Runner closed to new customers in April 2026; ECS needs a load
+  balancer (about $20/month) and a network database.
+- **No keys on the server or in GitHub.** The server uses an IAM role; GitHub uses short-lived
+  OIDC credentials. The only secret (the JWT key) is stored in SSM Parameter Store and is never
+  written into Terraform state.
+- **No SSH.** Port 22 stays closed; admin access goes through SSM Session Manager.
+- **The planner becomes its own container**, so the A2A call crosses a real network.
+- **A demo link that does not change.** The public address (Elastic IP) is kept outside the
+  main Terraform stack, so redeploying never changes the link. The CV links to the GitHub
+  repository; the README links to the live demo and a demo video, in case the server is down.
+- **No "S3 event storage".** Since stage 5 raw events live in the database and are deleted with
+  their memories; a second copy in S3 would be one more place to delete from. S3 holds only
+  the Terraform state.
+
+Steps (3 and 4 need no AWS account and come first, so the 6-month free plan starts only when
+the demo is nearly ready):
+1. **Account (project owner).** AWS account, MFA on the root user, an admin user through IAM
+   Identity Center, budget alerts at $5 / $15 / $30, `aws configure sso` on the laptop.
+   The AWS CLI and Terraform are installed on the laptop; only the owner handles AWS passwords.
+2. **Bedrock model, chosen by measurement (on the laptop, before any server).** Bedrock is not
+   a drop-in replacement: its OpenAI-style endpoint does not offer strict JSON output and tool
+   calls together for one model, and Amazon Nova is not on it. So: a `LLM_PROVIDER` setting and
+   a Bedrock client (langchain-aws, Converse API), then
+   - screen Nova Micro, Nova Lite, Nova 2 Lite and Claude Haiku 4.5 on the router set (178
+     messages) and 3 write-path drivers;
+   - full dev runs (write, answer, agent) for the best one or two;
+   - a README table: same pipeline, gpt-4o-mini vs the Bedrock model (correct, cost, latency).
+   If no Bedrock model is good enough at a fair price, the README says so and the server keeps
+   gpt-4o-mini with its key in SSM.
+3. ✅ **Containers.** Dockerfile (slim, non-root), Compose with caddy + api + planner. Measured
+   on the laptop: healthy after 21 s; after a planned trip 164 + 144 + 20 MiB, about 330 MiB,
+   so t4g.micro (1 GB) should fit (with a small swap file; check again under load in stage 7).
+   The planner log shows the A2A request arriving from the API container.
+4. ✅ **Safe public demo.** "Try the demo" makes a temporary guest driver copied from a
+   simulated dev driver (`src/drivemem/api/demo_drivers.json`; erased after 24 hours; 5 per
+   address and 100 in all per day), so visitors never see each other's chats. 300 messages per
+   day for everyone together keep the worst case near $0.30 a day with gpt-4o-mini (about
+   $0.001 for the most expensive message, a planned trip).
+5. **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
+   one public subnet and no NAT, security group 80/443 only, EC2 with IMDSv2 and encrypted
+   disk, ECR (scan on push, keep 5 images), CloudWatch log group (14 days), IAM:
+   - server role: call only the chosen model, read only `/drivemem/*` parameters, pull only
+     this image repository, write only its log group;
+   - GitHub role: only from the `main` branch of the project repository; push to that image
+     repository and restart that one server.
+6. **Deploy and measure.** Deploy script, seeded demo, smoke test over HTTPS; measured start
+   time, request latency and memory; `terraform destroy` tested so everything can be removed.
+7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
+8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
+   days (no estimates in result tables), "Learned in stage 6".
+
+Cost estimate (Frankfurt prices from AWS's public price files, 17 Dec 2026; AWS counts 730
+hours per month; 19% German VAT comes on top for a private account):
+
+| Item | Price | t4g.small, running all month | t4g.micro, running all month |
+|---|---|---|---|
+| Server | $0.0192 / $0.0096 per hour | $14.02 | $7.01 |
+| Public IPv4 address | $0.005 per hour | $3.65 | $3.65 |
+| Disk gp3 | $0.0952 per GB-month | $1.90 (20 GB) | $0.95 (10 GB) |
+| ECR, S3 state, logs, SSM parameters | free tier or a few cents | under $0.10 | under $0.10 |
+| **Total** | | **$19.57 (about $0.64 per day)** | **$11.61 (about $0.38 per day)** |
+
+t4g.micro has 1 GB of memory; it is chosen only if the measured memory use fits. A stopped
+server still pays for the IPv4 address and disk; `terraform destroy` brings the cost to $0.
+An own domain is optional ($3-15 per year + $0.50 per month); the free automatic address costs
+nothing.
+
+Model costs: one full dev run used about 1.0M input and 28k output tokens ($0.16 with
+gpt-4o-mini, measured). The same tokens at list prices: Nova Micro about $0.04, Nova Lite
+about $0.07, Nova 2 Lite about $0.40, Claude Haiku 4.5 about $1.20 or more (it counts more
+tokens). The whole comparison should stay under $5. Demo chats are limited by the daily cap.
+A new AWS account gets $100 in credits (up to $200 after AWS's starter tasks), a Free plan for
+6 months, and credits that expire 12 months after sign-up. Months the demo can run at no cost:
+
+| Credits | t4g.small | t4g.micro |
+|---|---|---|
+| $100 | about 5 | 6 (about 8 after upgrading to the paid plan) |
+| $200 | 6 (about 10 after upgrading) | 6 (12 after upgrading) |
+
+After the Free plan the account must be upgraded to the paid plan, or AWS closes it (90 days
+to recover). After the credits, the demo costs the monthly total above, or is destroyed.
+
 ## Known gaps
 
 - A deletion removes the memory and the messages it was learned from, but not a message that
@@ -124,6 +223,7 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
 ## What is needed from the project owner
 
 - Stage 2: an LLM API key in `.env`.
-- Stage 6: an AWS account with a payment method and a budget alert. Costs are estimated and
-  approved before anything is started.
+- Stage 6: an AWS account (MFA, admin user, budget alerts), the `aws configure sso` login on the
+  laptop, approval of the plan and costs above, a choice of domain (own domain or a free
+  automatic hostname), and later an empty GitHub repository for CI.
 - Before each commit and push: approval.

@@ -54,6 +54,11 @@ input { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; wi
 .login-card { width: min(420px, 100%); padding: 28px; display: grid; gap: 14px; }
 .login-card h1 { margin: 0; font-size: 1.4rem; }
 .login-card label { display: grid; gap: 6px; font-weight: 500; }
+.small-text { font-size: .85rem; }
+.login-card .small-text { margin-top: -6px; }
+.or { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--muted);
+  font-size: .85rem; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 
 .app-view {
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 16px;
