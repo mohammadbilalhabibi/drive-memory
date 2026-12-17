@@ -1,0 +1,179 @@
+{
+  "run": {
+    "name": "v4_repeat",
+    "split": "dev",
+    "drivers": 20,
+    "model": "gpt-4o-mini",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-17T06:20:20+00:00",
+    "concurrency": 8,
+    "wall_time_s": 69.7
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 139,
+      "n": 140,
+      "rate": 0.9929,
+      "ci95": [
+        0.9607,
+        0.9987
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 79,
+        "n": 80,
+        "rate": 0.9875,
+        "ci95": [
+          0.9325,
+          0.9978
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 1,
+      "n": 50,
+      "rate": 0.02,
+      "ci95": [
+        0.0035,
+        0.105
+      ]
+    },
+    "old_versions_kept": {
+      "k": 49,
+      "n": 50,
+      "rate": 0.98,
+      "ci95": [
+        0.895,
+        0.9965
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 139,
+      "stale_or_deleted": 1,
+      "total": 140
+    },
+    "precision": {
+      "k": 139,
+      "n": 140,
+      "rate": 0.9929,
+      "ci95": [
+        0.9607,
+        0.9987
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 100,
+      "n": 100,
+      "rate": 1.0,
+      "ci95": [
+        0.963,
+        1.0
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 160,
+    "updated": 49,
+    "deleted": 20,
+    "skipped": 0,
+    "rejected": 1,
+    "filtered": 6,
+    "redirected": 1,
+    "merged": 0,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 549639,
+    "cached_input_tokens": 0,
+    "output_tokens": 8734,
+    "cost_usd": 0.08769,
+    "cost_per_chat_message_usd": 0.0001522,
+    "latency_p50_s": 0.692,
+    "latency_p95_s": 1.295,
+    "prices_per_million": [
+      0.15,
+      0.075,
+      0.6
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "avoiding toll roads",
+        "source": "chat",
+        "said": [
+          "From now on I prefer avoiding toll roads for navigation."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [],
+    "stale_facts": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      }
+    ],
+    "old_versions_lost": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      }
+    ],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-000-e0067 [someone else, lasting=True] route preference: fastest  <- 'My dad always prefers the fastest route.'",
+      "dev-005-e0034 [someone else, lasting=True] route preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-006-e0104 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-007-e0088 [someone else, lasting=True] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-013-e0086 [someone else, lasting=True] route preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-016-e0061 [someone else, lasting=True] route preference: scenic route  <- 'My dad always prefers the scenic route.'"
+    ]
+  }
+}

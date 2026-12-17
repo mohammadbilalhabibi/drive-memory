@@ -1,0 +1,150 @@
+{
+  "run": {
+    "name": "v4",
+    "split": "dev",
+    "drivers": 20,
+    "model": "gpt-4o-mini",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-17T06:20:22+00:00",
+    "concurrency": 8,
+    "wall_time_s": 71.6
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 140,
+      "n": 140,
+      "rate": 1.0,
+      "ci95": [
+        0.9733,
+        1.0
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 80,
+        "n": 80,
+        "rate": 1.0,
+        "ci95": [
+          0.9542,
+          1.0
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0714
+      ]
+    },
+    "old_versions_kept": {
+      "k": 50,
+      "n": 50,
+      "rate": 1.0,
+      "ci95": [
+        0.9286,
+        1.0
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 140,
+      "total": 140
+    },
+    "precision": {
+      "k": 140,
+      "n": 140,
+      "rate": 1.0,
+      "ci95": [
+        0.9733,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 100,
+      "n": 100,
+      "rate": 1.0,
+      "ci95": [
+        0.963,
+        1.0
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 160,
+    "updated": 49,
+    "deleted": 20,
+    "skipped": 0,
+    "rejected": 0,
+    "filtered": 8,
+    "redirected": 1,
+    "merged": 1,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 549649,
+    "cached_input_tokens": 0,
+    "output_tokens": 8819,
+    "cost_usd": 0.08774,
+    "cost_per_chat_message_usd": 0.0001523,
+    "latency_p50_s": 0.702,
+    "latency_p95_s": 1.274,
+    "prices_per_million": [
+      0.15,
+      0.075,
+      0.6
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [],
+    "not_learned_by_day_14": [],
+    "stale_facts": [],
+    "old_versions_lost": [],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-000-e0067 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-005-e0034 [someone else, lasting=True] route preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-006-e0104 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-007-e0088 [someone else, lasting=True] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-013-e0086 [someone else, lasting=True] route preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-016-e0061 [someone else, lasting=True] route preference: scenic  <- 'My dad always prefers the scenic route.'",
+      "dev-017-e0091 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-018-e0068 [someone else, lasting=True] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'"
+    ]
+  }
+}

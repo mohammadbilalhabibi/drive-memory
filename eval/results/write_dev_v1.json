@@ -1,0 +1,573 @@
+{
+  "run": {
+    "name": "v1",
+    "split": "dev",
+    "drivers": 20,
+    "model": "gpt-4o-mini",
+    "prompt_version": "c979b5e6c721",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-17T06:14:03+00:00",
+    "concurrency": 8,
+    "wall_time_s": 65.8
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 129,
+      "n": 140,
+      "rate": 0.9214,
+      "ci95": [
+        0.8648,
+        0.9556
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 69,
+        "n": 80,
+        "rate": 0.8625,
+        "ci95": [
+          0.7703,
+          0.9215
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 3,
+      "n": 50,
+      "rate": 0.06,
+      "ci95": [
+        0.0206,
+        0.1622
+      ]
+    },
+    "old_versions_kept": {
+      "k": 40,
+      "n": 50,
+      "rate": 0.8,
+      "ci95": [
+        0.6696,
+        0.8876
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 3,
+      "n": 20,
+      "rate": 0.15,
+      "ci95": [
+        0.0524,
+        0.3604
+      ]
+    },
+    "active_memories": {
+      "correct": 129,
+      "false": 4,
+      "stale_or_deleted": 4,
+      "total": 137
+    },
+    "precision": {
+      "k": 129,
+      "n": 137,
+      "rate": 0.9416,
+      "ci95": [
+        0.889,
+        0.9701
+      ]
+    },
+    "false_memories_per_driver": 0.2,
+    "chat_facts_learned_by_day_14": {
+      "k": 83,
+      "n": 100,
+      "rate": 0.83,
+      "ci95": [
+        0.7445,
+        0.8911
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 152,
+    "updated": 48,
+    "deleted": 15,
+    "skipped": 0,
+    "rejected": 10,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 400282,
+    "cached_input_tokens": 0,
+    "output_tokens": 7000,
+    "cost_usd": 0.06424,
+    "cost_per_chat_message_usd": 0.0001115,
+    "latency_p50_s": 0.644,
+    "latency_p95_s": 1.134,
+    "prices_per_million": [
+      0.15,
+      0.075,
+      0.6
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-000",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      },
+      {
+        "driver": "dev-003",
+        "key": "route",
+        "value": "avoiding motorways",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer avoiding motorways."
+        ]
+      },
+      {
+        "driver": "dev-004",
+        "key": "cuisine",
+        "value": "Mexican",
+        "source": "chat",
+        "said": [
+          "I love Mexican restaurants the most."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "route",
+        "value": "the fastest route",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer the fastest route."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "diet",
+        "value": "vegetarian",
+        "source": "chat",
+        "said": [
+          "I changed my diet, it is vegetarian now."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "diet",
+        "value": "pescatarian",
+        "source": "chat",
+        "said": [
+          "I only eat pescatarian food."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "dev-000",
+        "key": "charging",
+        "value": "near a park",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a park."
+        ]
+      },
+      {
+        "driver": "dev-000",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      },
+      {
+        "driver": "dev-003",
+        "key": "route",
+        "value": "avoiding motorways",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer avoiding motorways."
+        ]
+      },
+      {
+        "driver": "dev-003",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      },
+      {
+        "driver": "dev-004",
+        "key": "diet",
+        "value": "lactose-free",
+        "source": "chat",
+        "said": [
+          "I only eat lactose-free food."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "music",
+        "value": "indie rock",
+        "source": "chat",
+        "said": [
+          "My favourite music is indie rock."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "I prefer detailed answers from you."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "route",
+        "value": "the fastest route",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer the fastest route."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "cuisine",
+        "value": "Thai",
+        "source": "chat",
+        "said": [
+          "My favourite cuisine is Thai."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "cuisine",
+        "value": "Indian",
+        "source": "chat",
+        "said": [
+          "My favourite cuisine is Indian."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      }
+    ],
+    "stale_facts": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-016",
+        "key": "route",
+        "value": "avoiding motorways",
+        "source": "chat",
+        "said": [
+          "I generally like avoiding motorways when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      }
+    ],
+    "old_versions_lost": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-004",
+        "key": "diet",
+        "value": "lactose-free",
+        "source": "chat",
+        "said": [
+          "I only eat lactose-free food."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "I prefer detailed answers from you."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "diet",
+        "value": "vegan",
+        "source": "chat",
+        "said": [
+          "I only eat vegan food."
+        ]
+      },
+      {
+        "driver": "dev-016",
+        "key": "route",
+        "value": "avoiding motorways",
+        "source": "chat",
+        "said": [
+          "I generally like avoiding motorways when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      }
+    ],
+    "deleted_but_stored": [
+      {
+        "driver": "dev-005",
+        "key": "music",
+        "value": "indie rock",
+        "source": "chat",
+        "said": [
+          "My favourite music is indie rock."
+        ]
+      },
+      {
+        "driver": "dev-006",
+        "key": "route",
+        "value": "avoiding toll roads",
+        "source": "chat",
+        "said": [
+          "I generally like avoiding toll roads when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      }
+    ],
+    "false_memories": [
+      {
+        "driver": "dev-002",
+        "topic": "music preference",
+        "value": "hip hop",
+        "said": [
+          "My brother always plays hip hop."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "topic": "toll road preference",
+        "value": "avoids toll roads",
+        "said": [
+          "My dad always prefers avoiding toll roads."
+        ]
+      },
+      {
+        "driver": "dev-011",
+        "topic": "toll road preference",
+        "value": "avoids",
+        "said": [
+          "My dad always prefers avoiding toll roads."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "topic": "toll road preference",
+        "value": "avoids toll roads",
+        "said": [
+          "My dad always prefers avoiding toll roads."
+        ]
+      }
+    ],
+    "other_memories": [],
+    "llm_errors": []
+  }
+}

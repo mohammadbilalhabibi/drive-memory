@@ -1,0 +1,41 @@
+{
+  "seed": 2026,
+  "drivers": {
+    "dev": 20,
+    "test": 30
+  },
+  "events": {
+    "signal": 4000,
+    "chat": 1445,
+    "calendar": 550
+  },
+  "questions": {
+    "dev": {
+      "calendar": 20,
+      "combined": 11,
+      "deleted": 20,
+      "habit": 40,
+      "never_stated": 40,
+      "other_driver": 20,
+      "previous": 40,
+      "recall": 40,
+      "updated": 40
+    },
+    "test": {
+      "calendar": 30,
+      "combined": 17,
+      "deleted": 30,
+      "habit": 60,
+      "never_stated": 60,
+      "other_driver": 30,
+      "previous": 60,
+      "recall": 60,
+      "updated": 60
+    }
+  },
+  "sha256": {
+    "visible/events.jsonl": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "truth/facts.jsonl": "e6e01c2879d4b5cfb105cc1b2ae4bf7ed0c42bb3d2b86d0adfa784a30b0b36f6",
+    "truth/questions.jsonl": "d17b3179a8e730ea7581abab2a9cd501a2415cd5ce4a13f1082047dc3f804795"
+  }
+}

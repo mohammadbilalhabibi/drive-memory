@@ -1,0 +1,262 @@
+{
+  "run": {
+    "name": "v3",
+    "split": "dev",
+    "drivers": 20,
+    "model": "gpt-4o-mini",
+    "prompt_version": "5166bfd44210",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-17T06:18:24+00:00",
+    "concurrency": 8,
+    "wall_time_s": 75.9
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 136,
+      "n": 140,
+      "rate": 0.9714,
+      "ci95": [
+        0.9288,
+        0.9888
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 76,
+        "n": 80,
+        "rate": 0.95,
+        "ci95": [
+          0.8784,
+          0.9804
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 4,
+      "n": 50,
+      "rate": 0.08,
+      "ci95": [
+        0.0315,
+        0.1884
+      ]
+    },
+    "old_versions_kept": {
+      "k": 46,
+      "n": 50,
+      "rate": 0.92,
+      "ci95": [
+        0.8116,
+        0.9685
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 136,
+      "stale_or_deleted": 4,
+      "total": 140
+    },
+    "precision": {
+      "k": 136,
+      "n": 140,
+      "rate": 0.9714,
+      "ci95": [
+        0.9288,
+        0.9888
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 99,
+      "n": 100,
+      "rate": 0.99,
+      "ci95": [
+        0.9455,
+        0.9982
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 160,
+    "updated": 45,
+    "deleted": 20,
+    "skipped": 0,
+    "rejected": 1,
+    "filtered": 12,
+    "redirected": 1,
+    "merged": 1,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 529103,
+    "cached_input_tokens": 0,
+    "output_tokens": 8862,
+    "cost_usd": 0.08468,
+    "cost_per_chat_message_usd": 0.000147,
+    "latency_p50_s": 0.723,
+    "latency_p95_s": 1.335,
+    "prices_per_million": [
+      0.15,
+      0.075,
+      0.6
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "route",
+        "value": "the fastest route",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer the fastest route."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a café now."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "dev-012",
+        "key": "route",
+        "value": "the fastest route",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer the fastest route."
+        ]
+      }
+    ],
+    "stale_facts": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "old_versions_lost": [
+      {
+        "driver": "dev-002",
+        "key": "route",
+        "value": "the scenic route",
+        "source": "chat",
+        "said": [
+          "I generally like the scenic route when you plan a trip."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": []
+  }
+}

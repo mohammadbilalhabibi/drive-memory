@@ -1,0 +1,81 @@
+# Drive Memory: plan
+
+A memory agent for an in-car assistant. It learns about a driver from chat, car signals and
+calendar entries, keeps that knowledge up to date, and uses it to help. The goal is to
+**prove by measurement** that it remembers correctly, forgets on request, and never mixes drivers.
+
+## How it works
+
+```
+chat ----------> LLM extractor ---+
+car signals ---> habit detector --+--> decide: add / update / delete / ignore --> memory store
+calendar ------> pattern finder --+                                              (with history)
+                                                                                      |
+driver's question --> assistant agent <-- find relevant memories <--------------------+
+                        |-- MCP tools: navigation, climate, media (simulated car)
+                        +-- A2A: separate trip-planner agent
+```
+
+Design choices:
+- **Habits are found with statistics, not an LLM.** This is cheaper, repeatable and testable.
+- **Old facts are closed, not overwritten.** Each memory stores when it was valid and which
+  events support it, so "what did I like before?" works and every answer can show its reason.
+- **A deletion really deletes** the content, including the text in the search index.
+- **Driver separation is enforced in the database query**, never left to the prompt.
+
+## Data
+
+1. **Simulated drivers (main).** A script invents hidden preferences, then generates the events
+   that reveal them. The hidden truth gives the correct answer to every question.
+   Traps: one-time wishes, other people's preferences, passengers changing the temperature.
+   20 development drivers for tuning, 30 test drivers with *different sentence templates*.
+2. **LongMemEval (public, MIT licence).** 500 questions over long chats, to show that the memory
+   also works on data we did not write.
+
+Known limit: simulated chats are simpler than real ones. The README must say so.
+
+## Stages
+
+| # | Stage | Done when |
+|---|---|---|
+| 1 ✅ | Simulated drivers and questions | Same seed gives identical data; tests prove answers match events |
+| 2 ✅ | Memory store and writing pipeline | Facts are added, updated, deleted; habits found; measured on dev drivers |
+| 3 | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
+| 4 | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
+| 5 | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
+| 6 | AWS | Bedrock model, S3 event storage, EC2 host, least-privilege IAM, Terraform, CI |
+| 7 | Final proof | Test drivers, LongMemEval, load test, attack tests, README and demo video |
+
+## What we measure
+
+- Correct answers per question type, with confidence intervals
+- Stale answers (old value given as current) and false memories (traps believed)
+- Deletion: deleted facts must never reappear
+- Leaks between drivers: target 0
+- Attacks: text in a calendar entry that tries to plant a false memory
+- Latency (median and 95th percentile) and cost per question
+
+## Technology
+
+Python 3.12, LangGraph, MCP SDK, A2A SDK, FastAPI, Strawberry GraphQL, PostgreSQL + pgvector,
+Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
+
+## Rules learned in stage 2
+
+- Rules that matter are enforced in code, not only asked for in the prompt: whose fact it is,
+  one-time wishes, same topic for an update, one current memory per topic.
+- Every prompt change is measured on all dev drivers; a change can make one metric worse.
+- The test drivers are not used until the final measurement.
+
+## Known gaps
+
+- A deletion removes the memory, but not the raw chat message it came from (stage 6: S3).
+- PostgreSQL keeps deleted rows on disk until VACUUM; needs a plan when moving off SQLite.
+- Topic names are free text, so two different names for one subject can still slip through.
+
+## What is needed from the project owner
+
+- Stage 2: an LLM API key in `.env`.
+- Stage 6: an AWS account with a payment method and a budget alert. Costs are estimated and
+  approved before anything is started.
+- Before each commit and push: approval.
