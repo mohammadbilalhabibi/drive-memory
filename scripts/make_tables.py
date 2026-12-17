@@ -153,8 +153,29 @@ def agent_run_table() -> str:
     return "\n".join(rows)
 
 
+def route_table() -> str:
+    """One row per dev run of the chat router."""
+    rows = [
+        "| Run | Messages routed right | remember | question | action "
+        "| Sent to the agent by mistake | Cost per 1,000 messages | Latency p50 / p95 |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in _load("route_dev_*.json"):
+        m, llm = r["metrics"], r["llm"]
+        per = m["per_route"]
+        cells = " | ".join(f"{per[x]['k']}/{per[x]['n']}"
+                           for x in ("remember", "question", "action"))
+        rows.append(
+            f"| {r['run']['name']} | {_pct(m['correct'])} | {cells} "
+            f"| {m['sent_to_agent_by_mistake']} | ${llm['cost_per_message_usd'] * 1000:.3f} "
+            f"| {_ms(llm)} |"
+        )
+    return "\n".join(rows)
+
+
 TABLES = {"write": write_table, "answer": answer_table, "answer_kinds": kind_table,
-          "agent_policies": agent_policy_table, "agent_runs": agent_run_table}
+          "agent_policies": agent_policy_table, "agent_runs": agent_run_table,
+          "route": route_table}
 
 
 def render(text: str) -> str:

@@ -30,6 +30,19 @@ class Settings(BaseSettings):
     llm_price_cached_input_per_m: float = 0.075
     llm_price_output_per_m: float = 0.60
 
+    # --- Web API ---
+    # Signs login tokens. At least 32 random characters; the API does not start without it.
+    jwt_secret: SecretStr = SecretStr("")
+    jwt_minutes: int = 60
+    max_message_chars: int = 500
+    daily_message_limit: int = 50  # chat messages per driver per day (each costs LLM calls)
+    login_max_failures: int = 5  # failed logins for one username before a pause
+    login_pause_seconds: int = 300
+    # Demo account made by scripts/seed_demo.py from a simulated development driver.
+    demo_username: str = "demo"
+    demo_password: SecretStr = SecretStr("")
+    demo_driver: str = "dev-000"
+
 
 @lru_cache
 def get_settings() -> Settings:

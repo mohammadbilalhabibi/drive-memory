@@ -5,9 +5,10 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
-**Status:** stage 4 of 7. Memories are written, questions are answered from them, and the
+**Status:** stage 5 of 7. Memories are written, questions are answered from them, and the
 assistant acts: it controls a simulated car over MCP and plans trips with a second agent over
-A2A, sending that agent only the memories the trip needs. An API with GraphQL comes next.
+A2A, sending that agent only the memories the trip needs. A web page and API with login let a
+driver chat and view, correct and delete their memories (GraphQL). AWS comes next.
 See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
@@ -75,6 +76,68 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
   exactly what was sent.
 - In the evaluation the planner runs in the same process, but is called with real HTTP
   requests, so the same code works with the planner on another server.
+
+## Web API and page
+
+```
+browser --> FastAPI
+              |-- POST /api/login   password (Argon2 hash) -> signed token (JWT, 60 minutes)
+              |-- POST /api/chat    store message -> write path + router -> reply
+              |-- POST /graphql     view, correct, delete memories (Strawberry GraphQL)
+              '-- GET  /api/car     the driver's simulated car
+```
+
+- **One account per driver.** The driver id comes only from the signed token, and every
+  database query is filtered by it. Tests check that one driver cannot read, correct or delete
+  another driver's memories, or control their car.
+- **Every chat message goes through the write path.** A small router (one cheap model call, at
+  the same time as the write path) picks who replies:
+  - *remember*: code writes the reply from what really changed ("I'll remember: ...",
+    "I did not save ..., because it is about someone else"), no generated text;
+  - *question*: the answerer of stage 3, with the memories and messages it used;
+  - *action*: the agent of stage 4.
+
+  If the router fails, the message is answered, never acted on.
+- **GraphQL** ([docs/schema.graphql](docs/schema.graphql)): `memories(includeHistory)` with the
+  events behind each version; `correctMemory` keeps the old value as history (habits learned
+  from car signals and the calendar can only be deleted); `deleteMemory` and
+  `eraseEverything` also delete the stored messages and car events the memories came from;
+  `deletions` is a log that keeps no content.
+- **Protection:** 5 wrong passwords pause a username for 5 minutes; 50 chat messages per driver
+  per day (each costs model calls); messages up to 500 characters; GraphQL depth, alias and
+  size limits, and internal errors are hidden; a strict Content-Security-Policy with no
+  outside scripts; the page inserts all server text as text, never as HTML.
+
+## Results: routing chat messages (178 distinct development messages)
+
+<!-- TABLE:route -->
+| Run | Messages routed right | remember | question | action | Sent to the agent by mistake | Cost per 1,000 messages | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|
+| v1 | 92.1% (164/178) | 102/114 | 38/39 | 24/25 | 13 | $0.035 | 0.6 s / 1.7 s |
+| v2 | 96.1% (171/178) | 107/114 | 39/39 | 25/25 | 7 | $0.043 | 0.7 s / 1.0 s |
+| v3 | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.8 s / 1.1 s |
+| v3_repeat | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.7 s / 1.0 s |
+<!-- /TABLE:route -->
+
+Each distinct message of the development drivers is routed once: preference statements,
+changes, "forget my ...", other people's preferences, one-time wishes, small talk, the
+simulated questions and the agent tasks. The right route comes from the template the simulator
+wrote the message with, not from a model.
+
+What it shows:
+
+1. **Preferences about the car looked like commands.** v1 sent 13 statements such as "From now
+   on I prefer the fastest route for navigation" to the agent. The memory was still saved,
+   because the write path runs on every message, but the driver got the agent's reply instead
+   of the confirmation, at a higher cost.
+2. **"Now" was the last problem, as in stage 2.** v3 tells the router that "I prefer X now"
+   means *from now on*, not *do it now*; that fixed the last 7.
+3. **These are development numbers after three versions.** The test drivers' messages use
+   different wording.
+
+Single requests through the API with the demo driver took about 2-3 s for a question
+($0.0003), under 1 s for a statement ($0.0002) and about 10 s for a planned trip ($0.001).
+These are examples, not a benchmark; load tests come in stage 7.
 
 ## Results: agents doing tasks (20 development drivers, 60 tasks)
 
@@ -247,6 +310,18 @@ The tests need no API key. To measure the write path with a real LLM, copy `.env
 .venv\Scripts\python scripts\make_tables.py
 ```
 
+To use the web page, add a `JWT_SECRET` (at least 32 random characters, for example from
+`python -c "import secrets; print(secrets.token_urlsafe(48))"`) and a `DEMO_PASSWORD` (at least
+12 characters) to `.env`. The demo account is a copy of simulated development driver `dev-000`
+with the memories of write run v4 (no model calls):
+
+```powershell
+.venv\Scripts\python scripts\seed_demo.py --reset
+.venv\Scripts\python -m uvicorn drivemem.api.app:create_app --factory --port 8000
+```
+
+Then open http://127.0.0.1:8000 and sign in with `DEMO_USERNAME` and `DEMO_PASSWORD`.
+
 `data/sim/visible` is what the pipeline may read. `data/sim/truth` holds the correct answers and
 is read only by the evaluation.
 
@@ -258,5 +333,7 @@ is read only by the evaluation.
   two request wordings per split.
 - The planner is trusted to use what it receives only for the plan; A2A cannot stop a
   receiving agent from keeping data. That is why as little as possible leaves the car.
-- The raw chat log still contains what a driver asked to forget. A real system must delete or
-  expire the raw events too (planned with S3 storage in stage 6).
+- Deleting a memory also deletes the stored messages and car events it was learned from. A
+  message that only repeated it, or a question that mentioned it, stays stored.
+- The simulated car and the login pause live in the server's memory: they reset on restart and
+  do not work across several servers. The trip planner runs inside the API process.

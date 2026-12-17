@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive Memory</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Drive Memory <span class="badge">simulated driver data</span></div>
+    <div class="who" id="who" hidden>
+      <span id="who-name"></span>
+      <button type="button" class="link" id="logout">Sign out</button>
+    </div>
+  </header>
+
+  <main id="login-view" class="login-view">
+    <form id="login-form" class="card login-card" autocomplete="on">
+      <h1>Sign in</h1>
+      <p class="muted">A memory agent for an in-car assistant. It remembers what the driver
+        tells it, keeps it up to date, and forgets on request.</p>
+      <label>Username <input id="username" name="username" autocomplete="username" required></label>
+      <label>Password <input id="password" name="password" type="password"
+        autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="app-view" class="app-view" hidden>
+    <section class="card chat" aria-label="Chat">
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <div class="examples" id="examples"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="message" maxlength="500" placeholder="Tell me something, ask, or ask me to do something"
+          autocomplete="off" aria-label="Message">
+        <button type="submit" class="primary" id="send">Send</button>
+      </form>
+    </section>
+
+    <section class="card side" aria-label="What the assistant knows">
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-tab="memories">Memories</button>
+        <button type="button" role="tab" class="tab" data-tab="car">Car</button>
+        <button type="button" role="tab" class="tab" data-tab="deletions">Deleted</button>
+      </nav>
+
+      <div class="panel" id="panel-memories">
+        <label class="check"><input type="checkbox" id="history"> Show old versions</label>
+        <p class="status" id="status" role="status"></p>
+        <ul class="memories" id="memories"></ul>
+        <form class="erase" id="erase-form">
+          <label>Erase every memory and every stored message and car event. Type ERASE:
+            <input id="erase-confirm" autocomplete="off"></label>
+          <button type="submit" class="danger small">Erase everything</button>
+        </form>
+      </div>
+      <div class="panel" id="panel-car" hidden>
+        <dl class="car" id="car"></dl>
+        <p class="muted small-text">A simulated car. The assistant controls it through MCP tools.</p>
+      </div>
+      <div class="panel" id="panel-deletions" hidden>
+        <ul class="deletions" id="deletions"></ul>
+        <p class="muted small-text">The log keeps when and how much was deleted, never what.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

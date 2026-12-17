@@ -27,9 +27,10 @@ from drivemem.agents.mcp_tools import load_mcp_tools
 from drivemem.assistant.context import memory_context
 from drivemem.llm import Usage
 from drivemem.memory.store import MemoryRecord
+from drivemem.schema import LEARNED_SOURCES
 
 SharingPolicy = Literal["select", "all", "none"]
-PRIVATE_SOURCES = frozenset({"signal", "calendar"})  # never sent to another company
+PRIVATE_SOURCES = LEARNED_SOURCES  # sensor and calendar memories: never sent to another company
 Stop = Literal["charging", "lunch"]
 
 ASSISTANT_PROMPT = """You are the in-car assistant of one driver. You control the car with

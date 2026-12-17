@@ -50,12 +50,15 @@ def memory_context(memories: Sequence[MemoryRecord]) -> Context:
     return Context("\n".join(lines), tuple(evidence), tuple(ordered))
 
 
-def _describe(event: Event) -> str:
+def describe_event(event: Event) -> str:
+    """One line describing an event, for prompts and for showing sources."""
     p = event.payload
     if event.kind == "chat":
         return f'driver said: "{p.get("text", "")}"'
     if event.kind == "signal":
         return f"car setting: {p.get('name', '')} = {p.get('value', '')}"
+    if event.kind == "correction":
+        return f"driver corrected: {p.get('topic', '')} = {p.get('value', '')}"
     return f"calendar: {p.get('title', '')} at {p.get('place', '')}"
 
 
@@ -64,7 +67,8 @@ def history_context(events: Sequence[Event]) -> Context:
     _single_driver(events)
     ordered = sorted(events, key=lambda e: e.time)
     lines = ["Everything the car recorded about the driver, oldest first:"]
-    lines += [f"[{i}] {e.time:%Y-%m-%d %a %H:%M} {_describe(e)}" for i, e in enumerate(ordered, 1)]
+    lines += [f"[{i}] {e.time:%Y-%m-%d %a %H:%M} {describe_event(e)}"
+              for i, e in enumerate(ordered, 1)]
     if not ordered:
         lines.append("(nothing)")
     return Context("\n".join(lines), tuple((e.event_id,) for e in ordered))

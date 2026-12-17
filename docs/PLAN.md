@@ -42,7 +42,7 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 | 2 ✅ | Memory store and writing pipeline | Facts are added, updated, deleted; habits found; measured on dev drivers |
 | 3 ✅ | Assistant and evaluation | Compared with two baselines: no memory, and full history in the prompt |
 | 4 ✅ | MCP car tools and A2A trip planner | Assistant plans a trip through the second agent using only needed memories |
-| 5 | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
+| 5 ✅ | API and web page | FastAPI chat; GraphQL to view, correct and delete memories; login per driver |
 | 6 | AWS | Bedrock model, S3 event storage, EC2 host, least-privilege IAM, Terraform, CI |
 | 7 | Final proof | Test drivers, LongMemEval, load test, attack tests, README and demo video |
 
@@ -93,9 +93,27 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
 - Next: serve the planner and the MCP servers as real network services (stage 5/6), and test
   a planner that asks for more data than it needs (stage 7 attack tests).
 
+## Learned in stage 5
+
+- A chat needs a router, and the router needs its own measurement: preferences that mention
+  the car ("from now on I prefer the fastest route") were first sent to the agent as commands.
+  Labels come from the simulator's templates; three prompt versions reached 178/178 on dev.
+- The write path runs on every message whatever the route, so a routing mistake changes the
+  reply, never what is remembered.
+- Replies that confirm memory changes are written by code from the real changes, so they
+  cannot claim something was saved when it was not.
+- Raw messages are now stored and deleted together with the memories learned from them; a test
+  checks that the deleted text is gone from the database file.
+- Browser pop-ups (confirm, alert) were replaced by in-page confirmation: clearer, and they
+  work with automated browser tests.
+- For stage 6: the daily message limit, login pause and simulated car live in one process;
+  with several servers they must move to the database or a cache. The API refuses to start
+  without a JWT secret.
+
 ## Known gaps
 
-- A deletion removes the memory, but not the raw chat message it came from (stage 6: S3).
+- A deletion removes the memory and the messages it was learned from, but not a message that
+  only repeated it or a question that mentioned it.
 - PostgreSQL keeps deleted rows on disk until VACUUM; needs a plan when moving off SQLite.
 - Topic names are free text, so two different names for one subject can still slip through.
 - Which chat memories may leave the car is decided by the model (sensor and calendar memories

@@ -12,7 +12,7 @@ from drivemem.llm import Usage
 from drivemem.memory.extractor import Extractor, Operation
 from drivemem.memory.patterns import Observation, find_habits, find_routines
 from drivemem.memory.store import DriverMemory, MemoryNotFound, MemoryRecord
-from drivemem.schema import Event
+from drivemem.schema import LEARNED_SOURCES, Event
 
 
 @dataclass
@@ -58,7 +58,8 @@ async def _add(memory: DriverMemory, op: Operation, event: Event, stats: WriteSt
     if any(_same(m.topic, op.topic) and _same(m.value, op.value) for m in current):
         stats.skipped += 1
         return
-    same_topic = [m for m in current if m.source == "chat" and _same(m.topic, op.topic)]
+    same_topic = [m for m in current
+                  if m.source not in LEARNED_SOURCES and _same(m.topic, op.topic)]
     if same_topic:  # a new value for a known topic replaces the old one (kept as history)
         await memory.update(same_topic[-1].id, value=op.value.strip(),
                             statement=op.statement.strip(), source="chat", at=event.time,

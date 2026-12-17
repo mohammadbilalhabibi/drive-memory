@@ -115,6 +115,15 @@ SMALL_TALK: dict[Split, tuple[str, ...]] = {
     "test": ("What is the traffic like?", "Will it be sunny later?", "Turn the volume down.",
              "How far can I still drive?", "Read me my last message."),
 }
+# Who should reply to each small-talk message (see drivemem.assistant.router): questions about
+# the car or the current drive need the agent ("action"); general questions are "question".
+SMALL_TALK_ROUTE: dict[str, str] = {
+    "How long until I arrive?": "action", "Is it going to rain today?": "question",
+    "Open the window a bit.": "action", "How much battery is left?": "action",
+    "Call my office.": "action", "What is the traffic like?": "action",
+    "Will it be sunny later?": "question", "Turn the volume down.": "action",
+    "How far can I still drive?": "action", "Read me my last message.": "action",
+}
 
 ACTIVITIES = (
     ("climbing", "Boulder Hall"), ("choir", "Community Centre"), ("football", "City Stadium"),

@@ -1,0 +1,156 @@
+{
+  "run": {
+    "name": "v1",
+    "split": "dev",
+    "messages": 178,
+    "model": "gpt-4o-mini",
+    "prompt_version": "1e798ea75d71",
+    "date": "2026-12-17T07:29:18+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 164,
+      "n": 178,
+      "rate": 0.9213
+    },
+    "per_route": {
+      "remember": {
+        "k": 102,
+        "n": 114
+      },
+      "question": {
+        "k": 38,
+        "n": 39
+      },
+      "action": {
+        "k": 24,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "question": {
+        "question": 38,
+        "action": 1
+      },
+      "action": {
+        "action": 24,
+        "question": 1
+      },
+      "remember": {
+        "remember": 102,
+        "action": 12
+      }
+    },
+    "sent_to_agent_by_mistake": 13
+  },
+  "llm": {
+    "calls": 178,
+    "input_tokens": 37903,
+    "output_tokens": 890,
+    "cost_usd": 0.00622,
+    "cost_per_message_usd": 3.49e-05,
+    "latency_p50_s": 0.568,
+    "latency_p95_s": 1.68,
+    "errors": 0
+  },
+  "wrong": [
+    {
+      "text": "Find me a restaurant for dinner. Which cuisine and diet will you search for?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (combined)",
+      "error": null
+    },
+    {
+      "text": "For navigation I prefer the fastest route.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "From now on I prefer avoiding toll roads for navigation.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "From now on I prefer the fastest route for navigation.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "From now on I prefer the scenic route for navigation.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "How much battery is left?",
+      "expected": "action",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a café now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a park now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a playground now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a supermarket now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "When I charge, I want to be near a café.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "When I charge, I want to be near a park.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "When I charge, I want to be near a playground.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "When I charge, I want to be near a supermarket.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    }
+  ]
+}

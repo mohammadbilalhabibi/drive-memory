@@ -1,13 +1,10 @@
 """The agent chain without a real model: MCP car and maps servers, A2A planner, scoring."""
 
-from collections.abc import Callable
 from datetime import datetime
-from typing import Any
 
 import httpx
-from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
-from langchain_core.outputs import ChatGeneration, ChatResult
+from fakes import Scripted, call, tool_results
+from langchain_core.messages import AIMessage, BaseMessage
 from mcp import Client
 
 from drivemem.agents.assistant import PlannerClient, run_assistant
@@ -21,31 +18,6 @@ from drivemem.task_scoring import classify_shared, score_comfort, score_trip
 
 NOW = datetime(2026, 3, 2, 8)
 BASE = "http://planner.test"
-
-
-class Scripted(BaseChatModel):
-    """Replies with tool calls decided by a function of the conversation so far."""
-
-    script: Callable[[list[BaseMessage]], AIMessage]
-
-    @property
-    def _llm_type(self) -> str:
-        return "scripted"
-
-    def bind_tools(self, tools: Any, **kwargs: Any) -> "Scripted":  # noqa: ARG002
-        return self
-
-    def _generate(self, messages: list[BaseMessage], stop: Any = None, run_manager: Any = None,
-                  **kwargs: Any) -> ChatResult:
-        return ChatResult(generations=[ChatGeneration(message=self.script(messages))])
-
-
-def call(name: str, args: dict, n: int = 0) -> AIMessage:
-    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": f"{name}-{n}"}])
-
-
-def tool_results(messages: list[BaseMessage]) -> list[ToolMessage]:
-    return [m for m in messages if isinstance(m, ToolMessage)]
 
 
 def planner_script(messages: list[BaseMessage]) -> AIMessage:

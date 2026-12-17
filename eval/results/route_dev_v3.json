@@ -1,0 +1,54 @@
+{
+  "run": {
+    "name": "v3",
+    "split": "dev",
+    "messages": 178,
+    "model": "gpt-4o-mini",
+    "prompt_version": "87739124e0e0",
+    "date": "2026-12-17T07:30:14+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 178,
+      "n": 178,
+      "rate": 1.0
+    },
+    "per_route": {
+      "remember": {
+        "k": 114,
+        "n": 114
+      },
+      "question": {
+        "k": 39,
+        "n": 39
+      },
+      "action": {
+        "k": 25,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "question": {
+        "question": 39
+      },
+      "action": {
+        "action": 25
+      },
+      "remember": {
+        "remember": 114
+      }
+    },
+    "sent_to_agent_by_mistake": 0
+  },
+  "llm": {
+    "calls": 178,
+    "input_tokens": 53745,
+    "output_tokens": 890,
+    "cost_usd": 0.0086,
+    "cost_per_message_usd": 4.83e-05,
+    "latency_p50_s": 0.77,
+    "latency_p95_s": 1.12,
+    "errors": 0
+  },
+  "wrong": []
+}

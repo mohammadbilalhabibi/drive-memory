@@ -1,0 +1,76 @@
+"""Date with time (isoformat)"""
+scalar DateTime
+
+"""A deletion. The deleted content itself is not kept."""
+type Deletion {
+  deletedAt: DateTime!
+  requestedBy: String!
+  memoryVersionsRemoved: Int!
+  eventsRemoved: Int!
+}
+
+type Me {
+  driverId: String!
+  username: String
+  currentMemories: Int!
+  storedEvents: Int!
+}
+
+"""One version of a memory. Versions of one memory share lineageId."""
+type Memory {
+  id: Int!
+  lineageId: String!
+  topic: String!
+  value: String!
+  statement: String!
+
+  """chat, signal, calendar or correction"""
+  source: String!
+  validFrom: DateTime!
+  validTo: DateTime
+
+  """True if this version is the current one."""
+  current: Boolean!
+
+  """
+  Can be corrected by hand (habits found from car signals and the calendar can only be deleted).
+  """
+  editable: Boolean!
+
+  """The raw events this version was learned from."""
+  sources: [SourceEvent!]!
+}
+
+type Mutation {
+  """
+  Correct the value of a current memory. The old value is kept as history.
+  """
+  correctMemory(id: Int!, value: String!): Memory!
+
+  """
+  Delete a memory, all its versions and the raw events it was learned from.
+  """
+  deleteMemory(id: Int!): Deletion!
+
+  """Delete every memory and event. confirm must be "ERASE"."""
+  eraseEverything(confirm: String!): Deletion!
+}
+
+type Query {
+  """The logged-in driver."""
+  me: Me!
+
+  """Current memories, or all versions with includeHistory."""
+  memories(includeHistory: Boolean! = false): [Memory!]!
+
+  """The deletion log, newest first."""
+  deletions: [Deletion!]!
+}
+
+"""A raw event a memory was learned from."""
+type SourceEvent {
+  id: String!
+  time: DateTime!
+  kind: String!
+  text: String!
+}
