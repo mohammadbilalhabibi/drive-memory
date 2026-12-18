@@ -1,0 +1,31 @@
+#!/bin/bash
+# First boot of the demo server (Amazon Linux 2023, arm64): Docker, a swap file, and container
+# logs sent to CloudWatch ("non-blocking": a slow log service must not stall the app). The app
+# itself is installed later by the deploy step.
+set -euo pipefail
+
+dnf install -y docker
+
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=${swap_mb}
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
+mkdir -p /etc/docker
+cat > /etc/docker/daemon.json <<'JSON'
+{
+  "log-driver": "awslogs",
+  "log-opts": {
+    "awslogs-region": "${region}",
+    "awslogs-group": "${log_group}",
+    "mode": "non-blocking",
+    "max-buffer-size": "4m",
+    "tag": "{{.Name}}"
+  }
+}
+JSON
+
+systemctl enable --now docker

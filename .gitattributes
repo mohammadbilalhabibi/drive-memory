@@ -1,0 +1,4 @@
+# Scripts that run on the Linux server keep LF line ends, also in Windows checkouts.
+*.sh text eol=lf
+*.tftpl text eol=lf
+Caddyfile text eol=lf

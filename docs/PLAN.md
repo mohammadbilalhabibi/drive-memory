@@ -177,12 +177,23 @@ the demo is nearly ready):
 5. **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
    one public subnet and no NAT, security group 80/443 only, EC2 with IMDSv2 and encrypted
    disk, ECR (scan on push, keep 5 images), CloudWatch log group (14 days), IAM:
-   - server role: call only Nova Lite (its EU inference profile and the EU models behind it), read only `/drivemem/*` parameters, pull only
-     this image repository, write only its log group;
+   - server role: call only Nova Lite (its EU inference profile and the EU models behind it),
+     read only `/drivemem/*` parameters, pull only this image repository, write only its log
+     group;
    - GitHub role: only from the `main` branch of the project repository; push to that image
      repository and restart that one server.
+   Written in `infra/` (bootstrap, base, app; see [infra/README.md](../infra/README.md)):
+   `terraform validate` passes for all three, and a read-only plan of `bootstrap` against the
+   account works with the `aws login` sign-in. Nothing applied yet. Also: unlimited CPU credits
+   switched off (no surprise charges), IMDSv2 with hop limit 2 so the containers get the
+   role's credentials, and the deploy is one fixed SSM command, so the GitHub role cannot run
+   anything else on the server.
 6. **Deploy and measure.** Deploy script, seeded demo, smoke test over HTTPS; measured start
    time, request latency and memory; `terraform destroy` tested so everything can be removed.
+   To do here: `compose.yaml` still gives the planner only OpenAI settings (it needs
+   `LLM_PROVIDER` and `AWS_REGION`, and no key); Docker Compose is not packaged for Amazon
+   Linux 2023 and is installed with a pinned version and checksum; the login secret goes into
+   SSM by hand.
 7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
    days (no estimates in result tables), "Learned in stage 6".

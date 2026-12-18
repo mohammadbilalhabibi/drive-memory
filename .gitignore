@@ -5,3 +5,10 @@ __pycache__/
 .ruff_cache/
 .env
 data/
+# Terraform: state and plans can hold account details; backend.hcl holds the bucket name
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/backend.hcl
+terraform.tfvars
