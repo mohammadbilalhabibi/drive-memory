@@ -6,6 +6,10 @@
 # demo.example.com: Caddy then gets and renews an HTTPS certificate by itself. Without it the
 # page is served over plain HTTP on HTTP_PORT, which is only for trying it on the laptop.
 # Only the proxy has ports open; the API and the planner are reachable inside this network only.
+#
+# On the AWS server the containers call Bedrock with the server's role. On the laptop they have
+# no AWS sign-in (the laptop's profile name is cleared below), so there they can call a model
+# only with LLM_PROVIDER=openai and a key.
 
 x-image: &image
   build: .
@@ -35,6 +39,7 @@ services:
     environment:
       DATABASE_URL: sqlite+aiosqlite:////data/memory.sqlite
       PLANNER_URL: http://planner:8001
+      LLM_AWS_PROFILE: ""
     volumes:
       - app_data:/data
     depends_on:
@@ -43,12 +48,14 @@ services:
 
   planner:
     <<: *image
-    # Only the model settings: the planner never sees the login secret or the database.
+    # Only the model settings: the planner never gets the login secret or the database.
     environment:
       PLANNER_URL: http://planner:8001
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
-      LLM_API_KEY: ${LLM_API_KEY:?set LLM_API_KEY in .env}
+      LLM_API_KEY: ${LLM_API_KEY:-}
     command: ["uvicorn", "drivemem.agents.planner_service:create_app", "--factory",
               "--host", "0.0.0.0", "--port", "8001", "--no-server-header"]
     healthcheck:

@@ -32,7 +32,7 @@ def make_llm(settings: Settings, calls_per_minute: float = 0) -> BaseChatModel:
         return ChatBedrockConverse(
             model=settings.llm_model,
             region_name=settings.aws_region,
-            credentials_profile_name=settings.aws_profile or None,
+            credentials_profile_name=settings.llm_aws_profile or None,
             temperature=settings.llm_temperature,
             max_tokens=settings.llm_max_output_tokens,
             config=Config(connect_timeout=10,

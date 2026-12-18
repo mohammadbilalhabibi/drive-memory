@@ -379,8 +379,9 @@ python -m venv .venv
 
 The tests need no API key. To measure with a real model, copy `.env.example` to `.env`. It is
 set up for Nova Lite on Amazon Bedrock: sign in with `aws login` (see
-[docs/aws_setup.md](docs/aws_setup.md)) and put your profile name in `AWS_PROFILE`. For an OpenAI-compatible API instead, set
-`LLM_PROVIDER=openai`, the model, its prices and `LLM_API_KEY`. Then:
+[docs/aws_setup.md](docs/aws_setup.md)) and put your profile name in `LLM_AWS_PROFILE`. For
+an OpenAI-compatible API instead, set `LLM_PROVIDER=openai`, the model, its prices and
+`LLM_API_KEY`. Then:
 
 ```powershell
 .venv\Scripts\python eval\run_write_eval.py --name my_run --drivers 2 --rpm 18
@@ -406,7 +407,10 @@ Then open http://127.0.0.1:8000 and click "Try the demo", or sign in with `DEMO_
 `DEMO_PASSWORD`.
 
 The same in Docker, as on the server: a proxy (Caddy), the API, and the trip planner as its
-own service, so the agent-to-agent call crosses a real network.
+own service, so the agent-to-agent call crosses a real network. On the server the containers
+call Bedrock with the server's role; on the laptop they have no AWS sign-in, so in Docker the
+chat needs `LLM_PROVIDER=openai` and a key (the page and "Try the demo" work without one).
+The AWS setup and deploy are in [infra/README.md](infra/README.md).
 
 ```powershell
 docker compose up -d --build

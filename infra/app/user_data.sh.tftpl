@@ -1,10 +1,19 @@
 #!/bin/bash
-# First boot of the demo server (Amazon Linux 2023, arm64): Docker, a swap file, and container
-# logs sent to CloudWatch ("non-blocking": a slow log service must not stall the app). The app
-# itself is installed later by the deploy step.
+# First boot of the demo server (Amazon Linux 2023, arm64): Docker with Compose, a swap file,
+# and container logs sent to CloudWatch ("non-blocking": a slow log service must not stall the
+# app). The app itself comes with the deploy command (infra/app/deploy.tf).
 set -euo pipefail
 
 dnf install -y docker
+
+# Docker Compose is not packaged for Amazon Linux 2023: one pinned release, checked against
+# its published SHA-256 before it is installed.
+curl -fsSL --retry 5 -o /tmp/docker-compose \
+  "https://github.com/docker/compose/releases/download/${compose_version}/docker-compose-linux-aarch64"
+echo "${compose_sha256}  /tmp/docker-compose" | sha256sum --check --strict
+install -D -m 0755 /tmp/docker-compose /usr/local/lib/docker/cli-plugins/docker-compose
+rm /tmp/docker-compose
+install -d -m 0700 /opt/${name}
 
 if [ ! -f /swapfile ]; then
   dd if=/dev/zero of=/swapfile bs=1M count=${swap_mb}

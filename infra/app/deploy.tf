@@ -1,6 +1,20 @@
-# Deploying is one fixed command on the server, run through SSM: whoever deploys (the owner,
-# or GitHub Actions) can start /opt/drivemem/deploy.sh with an image tag, and nothing else.
-# deploy.sh itself is installed by the deploy step.
+# Deploying is one fixed command on the server, run through SSM. It carries the server's files
+# from this repository (compose.yaml, the Caddyfile and deploy/server.sh), writes them to
+# /opt/drivemem and runs the deploy script. Whoever deploys (the owner, or GitHub Actions)
+# chooses only the image tag; what runs as root is set here, by whoever applies Terraform.
+
+locals {
+  # Line ends as on Linux, also from a Windows checkout.
+  server_files = {
+    "compose.yaml"     = file("${path.module}/../../compose.yaml")
+    "deploy/Caddyfile" = file("${path.module}/../../deploy/Caddyfile")
+    "deploy.sh"        = file("${path.module}/../../deploy/server.sh")
+  }
+  write_files = [
+    for path, text in local.server_files :
+    "echo '${base64encode(replace(text, "\r\n", "\n"))}' | base64 -d > /opt/${var.name}/${path}"
+  ]
+}
 
 resource "aws_ssm_document" "deploy" {
   name            = "${var.name}-deploy"
@@ -20,7 +34,19 @@ resource "aws_ssm_document" "deploy" {
       action = "aws:runShellScript"
       name   = "deploy"
       inputs = {
-        runCommand     = ["/opt/${var.name}/deploy.sh '{{ ImageTag }}'"]
+        runCommand = concat(
+          ["set -euo pipefail", "install -d -m 0700 /opt/${var.name}/deploy"],
+          local.write_files,
+          [
+            "chmod 0700 /opt/${var.name}/deploy.sh",
+            join(" ", [
+              "REPOSITORY='${data.aws_ecr_repository.app.repository_url}'",
+              "PARAMETERS='/${var.name}/env'",
+              "AWS_REGION='${var.region}'",
+              "/opt/${var.name}/deploy.sh '{{ ImageTag }}'",
+            ]),
+          ],
+        )
         timeoutSeconds = "600"
       }
     }]

@@ -1,4 +1,11 @@
-# One Graviton server with Docker. The app itself is installed by the deploy step.
+# One Graviton server with Docker and Compose. The app comes with the deploy command.
+
+locals {
+  # github.com/docker/compose/releases/tag/v5.8.1 (27 Nov 2026); checksum from its
+  # checksums.txt, which matches the digest GitHub lists for the file.
+  compose_version = "v5.8.1"
+  compose_sha256  = "e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce"
+}
 
 data "aws_ssm_parameter" "al2023_arm" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64"
@@ -40,11 +47,17 @@ resource "aws_instance" "server" {
   }
 
   # Windows checkouts may turn line ends into CRLF; the script must reach Linux with LF.
+  # It runs on the first boot only, so a change to it means a new server (and an empty
+  # database: the demo's guests start again).
   user_data = replace(templatefile("${path.module}/user_data.sh.tftpl", {
-    region    = var.region
-    log_group = aws_cloudwatch_log_group.app.name
-    swap_mb   = var.swap_mb
+    name            = var.name
+    region          = var.region
+    log_group       = aws_cloudwatch_log_group.app.name
+    swap_mb         = var.swap_mb
+    compose_version = local.compose_version
+    compose_sha256  = local.compose_sha256
   }), "\r\n", "\n")
+  user_data_replace_on_change = true
 
   tags = { Name = "${var.name}-demo" }
 

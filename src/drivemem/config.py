@@ -23,7 +23,9 @@ class Settings(BaseSettings):
     # "bedrock": Amazon Bedrock in AWS_REGION; LLM_MODEL is a model or inference profile id.
     llm_provider: Literal["openai", "bedrock"] = "openai"
     aws_region: str = "eu-central-1"
-    aws_profile: str = ""  # AWS CLI profile on the laptop; empty on AWS (the server's role)
+    # AWS CLI profile on the laptop; empty on AWS (the server's role). Not called AWS_PROFILE,
+    # which the AWS SDK reads by itself and which would break containers without that profile.
+    llm_aws_profile: str = ""
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = "gpt-4o-mini"
     llm_api_key: SecretStr = SecretStr("")

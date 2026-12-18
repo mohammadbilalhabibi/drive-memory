@@ -7,10 +7,11 @@ parts, so rebuilding the server never changes the demo's address:
 |---|---|---|
 | `bootstrap/` | S3 bucket for the Terraform state of the other two (versioned, encrypted, no public access, TLS only) | once; its own state stays on the laptop |
 | `base/` | the demo's public address (Elastic IP) and the image registry (ECR: scan on push, 5 newest images kept) | long |
-| `app/` | network with one public subnet and no NAT, firewall (only 80 and 443 in), the server (Graviton t4g.micro, IMDSv2, encrypted disk), its role, a log group (14 days) and the deploy command; optionally a role for GitHub Actions | can be rebuilt or removed |
+| `app/` | network with one public subnet and no NAT, firewall (only 80 and 443 in), the server (Graviton t4g.micro, IMDSv2, encrypted disk, Docker and a pinned Docker Compose), its role, a log group (14 days), the app's settings and the deploy command; optionally a role for GitHub Actions | can be rebuilt or removed |
 
-Nothing here holds a secret. The login secret goes into SSM Parameter Store by hand under
-`/drivemem/`, never into Terraform state. The server has no SSH port; admin access goes
+Nothing here holds a secret. The app's settings are SSM parameters under `/drivemem/env/`:
+Terraform writes those that are not secret (Bedrock and Nova Lite, prices, the site address);
+the login secret is added by hand (below), so it never enters Terraform state. The server has no SSH port; admin access goes
 through SSM Session Manager.
 
 ## What the server may do
@@ -59,8 +60,43 @@ terraform plan -out=app.tfplan
 terraform apply app.tfplan
 ```
 
-The server then has Docker, a swap file and logging to CloudWatch; the app is installed by the
-deploy step.
+The server then has Docker, Docker Compose, a swap file and logging to CloudWatch.
+
+## Deploy
+
+Once, the login secret, made from random bytes and never shown:
+
+```powershell
+aws ssm put-parameter --name /drivemem/env/JWT_SECRET --type SecureString `
+    --value (.venv\Scripts\python -c "import secrets; print(secrets.token_urlsafe(48))")
+```
+
+Then, from the project folder, for each commit to put online:
+
+```powershell
+.\deploy\release.ps1
+```
+
+It builds the image for the server's ARM processor, pushes it to the registry under the git
+commit, and starts the SSM command `drivemem-deploy`. That command writes `compose.yaml`,
+`deploy/Caddyfile` and the deploy script from this repository to `/opt/drivemem`, and the
+script ([deploy/server.sh](../deploy/server.sh)) pulls the image, writes the settings into a
+`.env` only root can read, and starts the containers once their health checks pass. The image
+tag is the only input; what runs on the server is set by Terraform.
+
+Changing a server file (`compose.yaml`, the Caddyfile or `deploy/server.sh`) needs
+`terraform apply` in `app` before the next deploy. Changing the first-boot script replaces the
+server, which empties its database (the demo's guests start again).
+
+The containers reach Bedrock with the server's role (IMDSv2, hop limit 2). That role can also
+read the settings, so the boundary for the login secret is the server, not the container.
+
+Admin access without SSH, with the
+[Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html):
+
+```powershell
+aws ssm start-session --target (terraform -chdir=infra/app output -raw instance_id)
+```
 
 ## Remove
 

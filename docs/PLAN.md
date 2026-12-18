@@ -190,10 +190,17 @@ the demo is nearly ready):
    anything else on the server.
 6. **Deploy and measure.** Deploy script, seeded demo, smoke test over HTTPS; measured start
    time, request latency and memory; `terraform destroy` tested so everything can be removed.
-   To do here: `compose.yaml` still gives the planner only OpenAI settings (it needs
-   `LLM_PROVIDER` and `AWS_REGION`, and no key); Docker Compose is not packaged for Amazon
-   Linux 2023 and is installed with a pinned version and checksum; the login secret goes into
-   SSM by hand.
+   Prepared on the laptop: the planner gets the Bedrock settings; Docker Compose v5.8.1 is
+   installed on first boot and checked against its SHA-256; the SSM command carries
+   `compose.yaml`, the Caddyfile and [deploy/server.sh](../deploy/server.sh) from the
+   repository, so the image tag is the only input; settings come from SSM parameters (login
+   secret by hand); [deploy/release.ps1](../deploy/release.ps1) builds the ARM image, pushes it
+   and starts the deploy. Tested locally with stand-ins for AWS: deploy in 17 s, page and guest
+   start through the proxy, a second deploy restarts nothing, a missing secret or a bad tag is
+   refused. The ARM image (201 MB) builds on the laptop under emulation in 536 s and runs
+   (app, planner, Argon2 and SQLite checked on aarch64); CI on an ARM runner should be faster.
+   Found on the way: an empty `AWS_PROFILE` breaks the AWS SDK in a container, so
+   the app's setting is now `LLM_AWS_PROFILE`. Not done yet: anything on AWS.
 7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
    days (no estimates in result tables), "Learned in stage 6".
