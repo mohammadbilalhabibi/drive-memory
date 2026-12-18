@@ -1,0 +1,56 @@
+{
+  "run": {
+    "name": "nova2_lite",
+    "split": "dev",
+    "messages": 178,
+    "model": "eu.amazon.nova-2-lite-v1:0",
+    "prompt_version": "87739124e0e0",
+    "concurrency": 2,
+    "rpm": 18.0,
+    "date": "2026-12-18T04:38:02+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 178,
+      "n": 178,
+      "rate": 1.0
+    },
+    "per_route": {
+      "remember": {
+        "k": 114,
+        "n": 114
+      },
+      "question": {
+        "k": 39,
+        "n": 39
+      },
+      "action": {
+        "k": 25,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "question": {
+        "question": 39
+      },
+      "action": {
+        "action": 25
+      },
+      "remember": {
+        "remember": 114
+      }
+    },
+    "sent_to_agent_by_mistake": 0
+  },
+  "llm": {
+    "calls": 178,
+    "input_tokens": 206274,
+    "output_tokens": 4450,
+    "cost_usd": 0.1045,
+    "cost_per_message_usd": 0.0005871,
+    "latency_p50_s": 0.393,
+    "latency_p95_s": 0.546,
+    "errors": 0
+  },
+  "wrong": []
+}

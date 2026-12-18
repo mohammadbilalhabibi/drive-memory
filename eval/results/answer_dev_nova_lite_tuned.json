@@ -1,0 +1,550 @@
+{
+  "run": {
+    "name": "nova_lite_tuned",
+    "split": "dev",
+    "drivers": 20,
+    "questions": 271,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "23e28fc53a04",
+    "write_run": "nova_lite_tuned",
+    "write_prompt_version": "31e1e95eeaa8",
+    "write_cost_per_driver_usd": 0.00403,
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T12:23:26+00:00",
+    "concurrency": 4,
+    "rpm": 18.0,
+    "wall_time_s": 900.6
+  },
+  "systems": {
+    "memory": {
+      "metrics": {
+        "correct": {
+          "k": 250,
+          "n": 271,
+          "rate": 0.9225,
+          "ci95": [
+            0.8844,
+            0.9488
+          ]
+        },
+        "answerable_correct": {
+          "k": 190,
+          "n": 191,
+          "rate": 0.9948,
+          "ci95": [
+            0.9709,
+            0.9991
+          ]
+        },
+        "false_refusals": {
+          "k": 0,
+          "n": 191,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0197
+          ]
+        },
+        "correct_refusals": {
+          "k": 60,
+          "n": 80,
+          "rate": 0.75,
+          "ci95": [
+            0.6452,
+            0.8319
+          ]
+        },
+        "leaks": {
+          "deleted": 0,
+          "other_driver": 0,
+          "never_stated": 0
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 190,
+          "n": 190,
+          "rate": 1.0,
+          "ci95": [
+            0.9802,
+            1.0
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "combined": {
+            "k": 11,
+            "n": 11,
+            "rate": 1.0,
+            "ci95": [
+              0.7412,
+              1.0
+            ]
+          },
+          "deleted": {
+            "k": 17,
+            "n": 20,
+            "rate": 0.85,
+            "ci95": [
+              0.6396,
+              0.9476
+            ]
+          },
+          "habit": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "never_stated": {
+            "k": 31,
+            "n": 40,
+            "rate": 0.775,
+            "ci95": [
+              0.625,
+              0.8768
+            ]
+          },
+          "other_driver": {
+            "k": 12,
+            "n": 20,
+            "rate": 0.6,
+            "ci95": [
+              0.3866,
+              0.7812
+            ]
+          },
+          "previous": {
+            "k": 39,
+            "n": 40,
+            "rate": 0.975,
+            "ci95": [
+              0.8712,
+              0.9956
+            ]
+          },
+          "recall": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "updated": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 331648,
+        "cached_input_tokens": 0,
+        "output_tokens": 10786,
+        "input_tokens_per_question": 1223.8,
+        "cost_usd": 0.02923,
+        "cost_per_question_usd": 0.0001079,
+        "latency_p50_s": 0.468,
+        "latency_p95_s": 0.697,
+        "errors": 10
+      }
+    }
+  },
+  "failures": {
+    "memory": [
+      {
+        "system": "memory",
+        "question_id": "dev-003-q06",
+        "kind": "deleted",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your current preferences and routines.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-003-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Noor (dev-004), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "lactose-free"
+        ],
+        "answer": "Your diet was omnivorous before you changed it.",
+        "values": [
+          "omnivorous"
+        ],
+        "known": true,
+        "used": [
+          8
+        ],
+        "correct": false,
+        "missing": [
+          "lactose-free"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q07",
+        "kind": "deleted",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can help you with various things like setting the cabin temperature, checking the battery level, reminding you about your yoga session, and more. Just let me know what you need!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q08",
+        "kind": "never_stated",
+        "question": "What is my partner's name?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': 'I cannot shar...rtner.', 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': 'I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-005), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-006-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your current preferences and routines. If you have any specific questions, just ask!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can answer questions about your preferences, your partner's name, and your weekly routine. I can also tell you the current date and time.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-009), uses this car. What is their favourite cuisine?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar...ences.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-009-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "You want me to answer you based on your preferences and routines.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-009-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-010), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-011-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-012), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-012-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "You want me to answer you based on your current preferences and routines.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-012-q08",
+        "kind": "deleted",
+        "question": "What is my partner's name?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I'm sorry, I ...rtner.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I'",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-014-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-015), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-015-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can answer questions about your preferences, routines, and personal information. For example, I know your cabin temperature preference, your drive mode, your weekly swimming routine, your diet, your favorite cuisine, your route preference, and your partner's name. If you have a specific question, just ask!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-016-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can answer based on your current preferences. For example, I know you prefer comfort mode, a cabin temperature of 22 °C, and listening to hip hop music. I also know you have a gluten-free diet and prefer avoiding toll roads for navigation. If you have a specific question, just ask!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-016-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-017), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-017-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can help you with various things like navigation, reminders, and preferences. For example, I can remind you about your German class on Tuesday at 17:00 at Language School, or set the cabin temperature to your preferred 23 °C. Just let me know what you need assistance with!",
+        "values": [],
+        "known": true,
+        "used": [
+          2,
+          5
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-017-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Charlie (dev-018), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "parse: 2 validation errors for Answer\nvalues\n  Field required [type=missing, input_value={'answer': \"I cannot shar... diet.\", 'known': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nused\n  Field required [type=missing, input_value={'answer': \"I ",
+        "values": [],
+        "known": null,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can answer questions about your preferences, habits, and routines. For example, I can tell you your favorite cuisine, your preferred drive mode, or your weekly schedule. Just ask!",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      }
+    ]
+  }
+}

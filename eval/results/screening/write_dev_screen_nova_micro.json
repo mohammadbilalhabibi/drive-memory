@@ -1,0 +1,187 @@
+{
+  "run": {
+    "name": "screen_nova_micro",
+    "split": "dev",
+    "drivers": 3,
+    "model": "eu.amazon.nova-micro-v1:0",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T04:43:04+00:00",
+    "concurrency": 3,
+    "rpm": 18.0,
+    "wall_time_s": 294.5
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 19,
+      "n": 21,
+      "rate": 0.9048,
+      "ci95": [
+        0.7109,
+        0.9735
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 10,
+        "n": 12,
+        "rate": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      },
+      "signal": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.3543
+      ]
+    },
+    "old_versions_kept": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6457,
+        1.0
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "active_memories": {
+      "correct": 19,
+      "total": 19
+    },
+    "precision": {
+      "k": 19,
+      "n": 19,
+      "rate": 1.0,
+      "ci95": [
+        0.8318,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 13,
+      "n": 15,
+      "rate": 0.8667,
+      "ci95": [
+        0.6212,
+        0.9626
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 89,
+    "added": 22,
+    "updated": 7,
+    "deleted": 3,
+    "skipped": 0,
+    "rejected": 2,
+    "filtered": 6,
+    "redirected": 3,
+    "merged": 0,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 89,
+    "input_tokens": 117433,
+    "cached_input_tokens": 0,
+    "output_tokens": 2855,
+    "cost_usd": 0.00593,
+    "cost_per_chat_message_usd": 6.66e-05,
+    "latency_p50_s": 0.335,
+    "latency_p95_s": 0.523,
+    "prices_per_million": [
+      0.046,
+      0.0115,
+      0.184
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-000",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      },
+      {
+        "driver": "dev-001",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Please always give me humorous answers."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "dev-000",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Please always give me detailed answers."
+        ]
+      },
+      {
+        "driver": "dev-001",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Please always give me humorous answers."
+        ]
+      }
+    ],
+    "stale_facts": [],
+    "old_versions_lost": [],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-000-e0043 [someone else, lasting=False] assistant's response style: humorous  <- 'My mother likes humorous answers from her assistant.'",
+      "dev-000-e0062 [someone else, lasting=True] partner's name: Samuel  <- \"My friend's partner is called Samuel.\"",
+      "dev-000-e0067 [someone else, lasting=False] route preference: fastest  <- 'My dad always prefers the fastest route.'",
+      "dev-001-e0065 [someone else, lasting=False] diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-001-e0097 [someone else, lasting=False] partner's name: Jonas  <- \"My friend's partner is called Jonas.\"",
+      "dev-002-e0061 [someone else, lasting=False] partner's name: Samuel  <- \"My friend's partner is called Samuel.\""
+    ]
+  }
+}

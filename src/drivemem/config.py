@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -18,6 +19,11 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite+aiosqlite:///" + (PROJECT_ROOT / "data/memory.sqlite").as_posix()
 
+    # "openai": any OpenAI-compatible endpoint (LLM_BASE_URL, LLM_API_KEY).
+    # "bedrock": Amazon Bedrock in AWS_REGION; LLM_MODEL is a model or inference profile id.
+    llm_provider: Literal["openai", "bedrock"] = "openai"
+    aws_region: str = "eu-central-1"
+    aws_profile: str = ""  # AWS CLI profile on the laptop; empty on AWS (the server's role)
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = "gpt-4o-mini"
     llm_api_key: SecretStr = SecretStr("")

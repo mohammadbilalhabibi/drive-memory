@@ -45,7 +45,7 @@ class Brains:
 
 def make_brains(settings: Settings) -> Brains:
     """All parts on the configured chat model (one client, shared)."""
-    if not settings.llm_api_key.get_secret_value():
+    if settings.llm_provider == "openai" and not settings.llm_api_key.get_secret_value():
         raise RuntimeError("LLM_API_KEY is missing in .env")
     llm = make_llm(settings)
     return Brains(Router(llm), LLMExtractor(llm), Assistant(llm), llm, llm)

@@ -90,3 +90,9 @@ def test_citations_are_checked_against_the_question_evidence():
     assert score_answer(q, _answer("Greek.", ["Greek"], used=(1,)), CTX).cited is True
     assert score_answer(q, _answer("Greek.", ["Greek"], used=()), CTX).cited is False
     assert score_answer(q, None, CTX).correct is False
+
+
+def test_a_refusal_without_the_empty_lists_still_parses():
+    reply = Answer.model_validate({"answer": "I cannot share that.", "known": False})
+    assert reply.values == [] and reply.used == []
+    assert "values" in Answer.model_json_schema()["required"]  # the schema still asks for them

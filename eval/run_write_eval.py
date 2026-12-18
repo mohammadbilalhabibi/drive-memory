@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 
 from drivemem.config import PROJECT_ROOT, get_settings
-from drivemem.llm import make_llm
+from drivemem.llm import check_llm_settings, make_llm
 from drivemem.memory.extractor import PROMPT_VERSION, LLMExtractor
 from drivemem.memory.store import MemoryRecord, MemoryStore
 from drivemem.memory.writer import WriteStats, replay
@@ -44,8 +44,7 @@ def _percentile(values: list[float], q: float) -> float | None:
 async def run(args: argparse.Namespace) -> dict:
     """Replay, score and return the result document."""
     settings = get_settings()
-    if not settings.llm_api_key.get_secret_value():
-        raise SystemExit("LLM_API_KEY is missing in .env")
+    check_llm_settings(settings)
     events: dict[str, list[Event]] = defaultdict(list)
     for e in _load(SIM / "visible" / "events.jsonl", Event):
         if e.driver_id.startswith(f"{args.split}-"):
@@ -57,7 +56,7 @@ async def run(args: argparse.Namespace) -> dict:
     db.unlink(missing_ok=True)
     store = MemoryStore(f"sqlite+aiosqlite:///{db.as_posix()}")
     await store.create_tables()
-    extractor = LLMExtractor(make_llm(settings))
+    extractor = LLMExtractor(make_llm(settings, args.rpm))
     limit = asyncio.Semaphore(args.concurrency)
 
     snapshots: dict[str, list[MemoryRecord]] = {}
@@ -102,7 +101,7 @@ async def run(args: argparse.Namespace) -> dict:
             "model": settings.llm_model, "prompt_version": PROMPT_VERSION,
             "events_sha256": manifest["sha256"]["visible/events.jsonl"],
             "date": datetime.now(UTC).isoformat(timespec="seconds"),
-            "concurrency": args.concurrency, "wall_time_s": round(wall, 1),
+            "concurrency": args.concurrency, "rpm": args.rpm, "wall_time_s": round(wall, 1),
         },
         "metrics": summarise(scores) | {
             "chat_facts_learned_by_day_14": rate(sum(ok for _, ok in early), len(early))},
@@ -143,6 +142,8 @@ def main() -> None:
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--drivers", type=int, default=0, help="Only the first N drivers.")
     parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--rpm", type=float, default=0,
+                        help="Most model calls per minute (0: no limit), e.g. 18 on Bedrock.")
     parser.add_argument("--final", action="store_true", help="Required for the test split.")
     args = parser.parse_args()
     if args.split == "test" and not args.final:

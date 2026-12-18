@@ -110,7 +110,7 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
-## Stage 6 plan: AWS (approved; steps 3 and 4 done)
+## Stage 6 plan: AWS (approved; steps 2, 3 and 4 done)
 
 Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
 
@@ -143,10 +143,12 @@ Why this shape:
 
 Steps (3 and 4 need no AWS account and come first, so the 6-month free plan starts only when
 the demo is nearly ready):
-1. **Account (project owner).** AWS account, MFA on the root user, an admin user through IAM
-   Identity Center, budget alerts at $5 / $15 / $30, `aws configure sso` on the laptop.
-   The AWS CLI and Terraform are installed on the laptop; only the owner handles AWS passwords.
-2. **Bedrock model, chosen by measurement (on the laptop, before any server).** Bedrock is not
+1. **Account (project owner).** See [aws_setup.md](aws_setup.md): AWS account, MFA on the root
+   user, an IAM admin user with MFA, budget alerts at $5 / $15 / $30, `aws login` on the laptop.
+   Only the owner accepts terms and handles AWS passwords; the project uses no access keys.
+   Lesson: the first version of the guide enabled IAM Identity Center, which creates an AWS
+   Organization; AWS then upgraded the Free plan account to the paid plan.
+2. ✅ **Bedrock model, chosen by measurement (on the laptop, before any server).** Bedrock is not
    a drop-in replacement: its OpenAI-style endpoint does not offer strict JSON output and tool
    calls together for one model, and Amazon Nova is not on it. So: a `LLM_PROVIDER` setting and
    a Bedrock client (langchain-aws, Converse API), then
@@ -156,6 +158,13 @@ the demo is nearly ready):
    - a README table: same pipeline, gpt-4o-mini vs the Bedrock model (correct, cost, latency).
    If no Bedrock model is good enough at a fair price, the README says so and the server keeps
    gpt-4o-mini with its key in SSM.
+   Measured (README, "choosing the model on Amazon Bedrock"): Nova Micro dropped after the
+   screening; Claude Haiku 4.5 not screened (it needs Anthropic's use-case form). Nova Lite,
+   after four prompt versions on the dev drivers, came close to gpt-4o-mini's dev scores
+   (140/140 facts, 267/271 answers against 271, 20/20 car set-ups, 40/40 trips) at about the
+   same cost; Nova 2 Lite
+   cost 7-11 times as much and was not better. **Chosen by the owner (18 Dec 2026): Nova
+   Lite** (`eu.amazon.nova-lite-v1:0`) for every step, the trip planner included.
 3. ✅ **Containers.** Dockerfile (slim, non-root), Compose with caddy + api + planner. Measured
    on the laptop: healthy after 21 s; after a planned trip 164 + 144 + 20 MiB, about 330 MiB,
    so t4g.micro (1 GB) should fit (with a small swap file; check again under load in stage 7).
@@ -168,7 +177,7 @@ the demo is nearly ready):
 5. **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
    one public subnet and no NAT, security group 80/443 only, EC2 with IMDSv2 and encrypted
    disk, ECR (scan on push, keep 5 images), CloudWatch log group (14 days), IAM:
-   - server role: call only the chosen model, read only `/drivemem/*` parameters, pull only
+   - server role: call only Nova Lite (its EU inference profile and the EU models behind it), read only `/drivemem/*` parameters, pull only
      this image repository, write only its log group;
    - GitHub role: only from the `main` branch of the project repository; push to that image
      repository and restart that one server.
@@ -195,9 +204,12 @@ An own domain is optional ($3-15 per year + $0.50 per month); the free automatic
 nothing.
 
 Model costs: one full dev run used about 1.0M input and 28k output tokens ($0.16 with
-gpt-4o-mini, measured). The same tokens at list prices: Nova Micro about $0.04, Nova Lite
-about $0.07, Nova 2 Lite about $0.40, Claude Haiku 4.5 about $1.20 or more (it counts more
-tokens). The whole comparison should stay under $5. Demo chats are limited by the daily cap.
+gpt-4o-mini, measured). Frankfurt prices per 1M input / output tokens from AWS's public price
+list (18 Dec 2026): Nova Micro $0.046 / $0.184, Nova Lite $0.078 / $0.312, Nova 2 Lite $0.429 /
+$3.597, gpt-oss-20b $0.09 / $0.40 (gpt-4o-mini: $0.15 / $0.60). The same tokens would cost
+about $0.05, $0.09 and $0.53; Claude Haiku 4.5 is sold through AWS Marketplace (not in that
+list; about $1 / $5 in the US), so about $1.20 or more. The whole comparison should stay
+under $5. Demo chats are limited by the daily cap.
 A new AWS account gets $100 in credits (up to $200 after AWS's starter tasks), a Free plan for
 6 months, and credits that expire 12 months after sign-up. Months the demo can run at no cost:
 
@@ -223,7 +235,6 @@ to recover). After the credits, the demo costs the monthly total above, or is de
 ## What is needed from the project owner
 
 - Stage 2: an LLM API key in `.env`.
-- Stage 6: an AWS account (MFA, admin user, budget alerts), the `aws configure sso` login on the
-  laptop, approval of the plan and costs above, a choice of domain (own domain or a free
+- Stage 6: an AWS account (MFA, admin user, budget alerts), the `aws login` on the laptop, approval of the plan and costs above, a choice of domain (own domain or a free
   automatic hostname), and later an empty GitHub repository for CI.
 - Before each commit and push: approval.

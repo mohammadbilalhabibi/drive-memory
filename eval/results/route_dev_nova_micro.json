@@ -1,0 +1,110 @@
+{
+  "run": {
+    "name": "nova_micro",
+    "split": "dev",
+    "messages": 178,
+    "model": "eu.amazon.nova-micro-v1:0",
+    "prompt_version": "87739124e0e0",
+    "concurrency": 2,
+    "rpm": 18.0,
+    "date": "2026-12-18T04:38:02+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 171,
+      "n": 178,
+      "rate": 0.9607
+    },
+    "per_route": {
+      "remember": {
+        "k": 109,
+        "n": 114
+      },
+      "question": {
+        "k": 38,
+        "n": 39
+      },
+      "action": {
+        "k": 24,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "question": {
+        "question": 38,
+        "action": 1
+      },
+      "action": {
+        "action": 24,
+        "remember": 1
+      },
+      "remember": {
+        "remember": 109,
+        "action": 3,
+        "question": 2
+      }
+    },
+    "sent_to_agent_by_mistake": 4
+  },
+  "llm": {
+    "calls": 178,
+    "input_tokens": 114679,
+    "output_tokens": 2516,
+    "cost_usd": 0.00574,
+    "cost_per_message_usd": 3.22e-05,
+    "latency_p50_s": 0.316,
+    "latency_p95_s": 0.377,
+    "errors": 0
+  },
+  "wrong": [
+    {
+      "text": "Find me a restaurant for dinner. Which cuisine and diet will you search for?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (combined)",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a café now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a park now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I would rather charge near a supermarket now.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Only today, use avoiding toll roads.",
+      "expected": "action",
+      "got": "remember",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Please always give me detailed answers.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Please always give me humorous answers.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    }
+  ]
+}

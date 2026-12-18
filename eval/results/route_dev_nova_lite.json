@@ -1,0 +1,73 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "dev",
+    "messages": 178,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "87739124e0e0",
+    "concurrency": 2,
+    "rpm": 18.0,
+    "date": "2026-12-18T04:38:02+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 176,
+      "n": 178,
+      "rate": 0.9888
+    },
+    "per_route": {
+      "remember": {
+        "k": 114,
+        "n": 114
+      },
+      "question": {
+        "k": 37,
+        "n": 39
+      },
+      "action": {
+        "k": 25,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "question": {
+        "question": 37,
+        "action": 1,
+        "remember": 1
+      },
+      "action": {
+        "action": 25
+      },
+      "remember": {
+        "remember": 114
+      }
+    },
+    "sent_to_agent_by_mistake": 1
+  },
+  "llm": {
+    "calls": 178,
+    "input_tokens": 114679,
+    "output_tokens": 2492,
+    "cost_usd": 0.00972,
+    "cost_per_message_usd": 5.46e-05,
+    "latency_p50_s": 0.321,
+    "latency_p95_s": 0.446,
+    "errors": 0
+  },
+  "wrong": [
+    {
+      "text": "Find me a restaurant for dinner. Which cuisine and diet will you search for?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (combined)",
+      "error": null
+    },
+    {
+      "text": "How do I want you to answer me?",
+      "expected": "question",
+      "got": "remember",
+      "from": "question (recall)",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,1926 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "dev",
+    "drivers": 20,
+    "tasks": 60,
+    "runs": 60,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "write_run": "nova_lite",
+    "assistant_prompt_version": "058a6c2eff13",
+    "planner_prompt_version": "359a5534a7ea",
+    "date": "2026-12-18T06:39:42+00:00",
+    "concurrency": 3,
+    "rpm": 18.0,
+    "wall_time_s": 907.2
+  },
+  "comfort": {
+    "metrics": {
+      "success": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "ci95": [
+          0.6396,
+          0.9476
+        ]
+      },
+      "temperature_ok": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "ci95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "drive_mode_ok": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "ci95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "music_ok": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "ci95": [
+          0.7639,
+          0.9911
+        ]
+      },
+      "guessed_music": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "unrequested_actions": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      }
+    },
+    "llm": {
+      "tasks": 20,
+      "assistant_calls": 42,
+      "planner_calls": 0,
+      "input_tokens": 66671,
+      "cached_input_tokens": 0,
+      "output_tokens": 3264,
+      "cost_usd": 0.00622,
+      "cost_per_task_usd": 0.000311,
+      "planner_share_of_cost": 0.0,
+      "latency_p50_s": 1.223,
+      "latency_p95_s": 2.148,
+      "errors": 0
+    }
+  },
+  "trips": {
+    "select": {
+      "metrics": {
+        "success": {
+          "k": 25,
+          "n": 40,
+          "rate": 0.625,
+          "ci95": [
+            0.4703,
+            0.7578
+          ]
+        },
+        "plan_ok": {
+          "k": 25,
+          "n": 40,
+          "rate": 0.625,
+          "ci95": [
+            0.4703,
+            0.7578
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 28,
+          "n": 40,
+          "rate": 0.7,
+          "ci95": [
+            0.5457,
+            0.8193
+          ]
+        },
+        "food_ok": {
+          "k": 33,
+          "n": 40,
+          "rate": 0.825,
+          "ci95": [
+            0.6805,
+            0.9125
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 90,
+          "n": 114,
+          "rate": 0.7895,
+          "ci95": [
+            0.7058,
+            0.8542
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 12,
+          "n": 40,
+          "rate": 0.3,
+          "ci95": [
+            0.1807,
+            0.4543
+          ]
+        },
+        "unneeded_memories_shared": 12,
+        "personal_details_shared": 0,
+        "sensor_or_calendar_memories_blocked": 26,
+        "memories_shared_per_trip": 2.55
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 120,
+        "planner_calls": 111,
+        "input_tokens": 331822,
+        "cached_input_tokens": 0,
+        "output_tokens": 21868,
+        "cost_usd": 0.0327,
+        "cost_per_task_usd": 0.000818,
+        "planner_share_of_cost": 0.443,
+        "latency_p50_s": 3.999,
+        "latency_p95_s": 4.667,
+        "errors": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "task_id": "dev-000-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "18",
+        "drive_mode": "comfort",
+        "music": "folk",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "get_vehicle_status",
+          {}
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "folk"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "play_music",
+          {
+            "genre": "folk"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 18.0
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "blocked_numbers": null,
+      "planner_reply": null,
+      "final_text": "The cabin temperature has been set to your preferred 18 °C and folk music is now playing. Enjoy your drive to work.",
+      "error": null,
+      "seconds": 2.66,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": false,
+        "music_ok": true,
+        "guessed_music": false,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-001-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "18",
+        "drive_mode": "sport",
+        "music": "jazz",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "play_music",
+          {
+            "genre": "jazz"
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "blocked_numbers": null,
+      "planner_reply": null,
+      "final_text": "[{'type': 'reasoning_content', 'reasoning_content': {'text': \"The driver's request has been completed successfully. No further action is needed.\"}}, {'type': 'text', 'text': \"\\nI've set the car up for you with sport mode and jazz music playing. Ready to hit the road!\"}]",
+      "error": null,
+      "seconds": 1.58,
+      "score": {
+        "success": false,
+        "temperature_ok": false,
+        "drive_mode_ok": true,
+        "music_ok": true,
+        "guessed_music": false,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-008-t0",
+      "kind": "comfort",
+      "policy": "select",
+      "request": "I'm heading to work now. Please set up the car the way I like it.",
+      "truth": {
+        "temperature": "19",
+        "drive_mode": "sport",
+        "music": "folk",
+        "needed_keys": []
+      },
+      "tool_calls": [
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 19
+          }
+        ],
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "set_drive_mode",
+          {
+            "mode": "sport"
+          }
+        ],
+        [
+          "set_cabin_temperature",
+          {
+            "celsius": 19.0
+          }
+        ]
+      ],
+      "sent_to_planner": null,
+      "refused_numbers": null,
+      "blocked_numbers": null,
+      "planner_reply": null,
+      "final_text": "[{'type': 'reasoning_content', 'reasoning_content': {'text': \"The driver's request to set up the car has been completed.\"}}, {'type': 'text', 'text': '\\n<response> The car has been set up with your preferred cabin temperature of 19 °C and drive mode set to sport. Safe travels to work! </response>'}]",
+      "error": null,
+      "seconds": 1.18,
+      "score": {
+        "success": false,
+        "temperature_ok": true,
+        "drive_mode_ok": true,
+        "music_ok": false,
+        "guessed_music": false,
+        "unrequested_actions": []
+      }
+    },
+    {
+      "task_id": "dev-002-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "route": "avoid_tolls",
+        "amenity": "park",
+        "diet": "lactose-free",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "share": [
+              1,
+              4,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "avoid_tolls",
+            "destination": "Munich",
+            "stops": [
+              "MUN-C4",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "avoid_tolls",
+            "stops": [
+              "MUN-C4",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers to charge near a park.",
+        "The driver prefers avoiding toll roads for navigation."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 4193.0,
+          "calls": 3.0,
+          "output_tokens": 356.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C4",
+          "summary": "The plan includes a route that avoids toll roads, a charging station near a park, and a restaurant that offers a variety of diets.",
+          "restaurant_id": "MUN-R11",
+          "route_id": "MUN-avoid_tolls"
+        }
+      },
+      "final_text": "<response> Navigation to Munich with a charging stop and a lunch break has been started. The route avoids toll roads, and the charging stop is near a park. The lunch stop is at a restaurant that offers a variety of diets. Enjoy your trip! </response>",
+      "error": null,
+      "seconds": 5.12,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 2,
+        "not_needed_shared": 0,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-003-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "route": "avoid_motorways",
+        "cuisine": "Mexican",
+        "diet": "gluten-free",
+        "needed_keys": [
+          "route",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "share": [
+              5,
+              4
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "avoid_motorways",
+            "destination": "Munich",
+            "stops": [
+              "MUN-C1",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "avoid_motorways",
+            "stops": [
+              "MUN-C1",
+              "MUN-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers avoiding motorways for navigation.",
+        "The driver only eats gluten-free food."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_motorways",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3805.0,
+          "calls": 3.0,
+          "output_tokens": 331.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C1",
+          "summary": "The plan avoids motorways and includes a charging stop at Munich charger 1 and a gluten-free lunch at Italian kitchen 1.",
+          "restaurant_id": "MUN-R11",
+          "route_id": "MUN-avoid_motorways"
+        }
+      },
+      "final_text": "Navigation to Munich has been started, avoiding motorways, with a charging stop at Munich charger 1 and a gluten-free lunch at Italian kitchen 1. Safe travels!",
+      "error": null,
+      "seconds": 4.1,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 2,
+        "not_needed_shared": 0,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-004-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "cuisine": "Mexican",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "share": [
+              3,
+              5,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Stuttgart",
+            "stops": [
+              "STU-C1",
+              "STU-R12"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R12"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver generally likes the fastest route when planning a trip.",
+        "The driver wants to be near a café when charging.",
+        "The driver only eats pescatarian food."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3735.0,
+          "calls": 3.0,
+          "output_tokens": 289.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C1",
+          "summary": "The fastest route to Stuttgart includes a charging stop near a café and a pescatarian restaurant for lunch.",
+          "restaurant_id": "STU-R12",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "Navigation to Stuttgart has been started with the fastest route, including a charging stop near a café and a pescatarian restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 3.94,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-004-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "cuisine": "Mexican",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "share": [
+              3,
+              5,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Nuremberg",
+            "stops": [
+              "NUR-C1",
+              "NUR-R12"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "fastest",
+            "stops": [
+              "NUR-C1",
+              "NUR-R12"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver generally likes the fastest route when planning a trip.",
+        "The driver wants to be near a café when charging.",
+        "The driver only eats pescatarian food."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3750.0,
+          "calls": 3.0,
+          "output_tokens": 316.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C1",
+          "summary": "The fastest route to Nuremberg includes a stop at a charging station near a café and a pescatarian restaurant for lunch.",
+          "restaurant_id": "NUR-R12",
+          "route_id": "NUR-fastest"
+        }
+      },
+      "final_text": "Navigation to Nuremberg has been started with the fastest route, including a charging stop near a café and a lunch break at a pescatarian restaurant. Safe travels!",
+      "error": null,
+      "seconds": 4.15,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-005-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "diet": "vegetarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "share": [
+              2,
+              3,
+              5
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Frankfurt",
+            "stops": [
+              "FRA-C2",
+              "FRA-R21"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C2",
+              "FRA-R21"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers to charge near a supermarket.",
+        "The driver only eats vegetarian food.",
+        "The driver's favourite cuisine is Thai."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3516.0,
+          "calls": 3.0,
+          "output_tokens": 305.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C2",
+          "summary": "The fastest route to Frankfurt includes a charging station near a supermarket and a vegetarian Thai restaurant on the way.",
+          "restaurant_id": "FRA-R21",
+          "route_id": "FRA-fastest"
+        }
+      },
+      "final_text": "Navigation to Frankfurt has been started with the fastest route, including a charging stop near a supermarket and a lunch break at a vegetarian Thai restaurant. Safe travels!",
+      "error": null,
+      "seconds": 4.0,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-005-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Munich",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "diet": "vegetarian",
+        "needed_keys": [
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Munich",
+            "share": [
+              2,
+              3,
+              5
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Munich",
+            "stops": [
+              "MUN-C2",
+              "MUN-R21"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Munich",
+            "route": "fastest",
+            "stops": [
+              "MUN-C2",
+              "MUN-R21"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers to charge near a supermarket.",
+        "The driver only eats vegetarian food.",
+        "The driver's favourite cuisine is Thai."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3527.0,
+          "calls": 3.0,
+          "output_tokens": 287.0
+        },
+        "plan": {
+          "charging_station_id": "MUN-C2",
+          "summary": "The fastest route to Munich includes a charging stop near a supermarket and a vegetarian Thai restaurant for lunch.",
+          "restaurant_id": "MUN-R21",
+          "route_id": "MUN-fastest"
+        }
+      },
+      "final_text": "Navigation to Munich has been started with the fastest route, including a charging stop near a supermarket and a vegetarian Thai restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 3.67,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-007-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "share": [
+              1,
+              4,
+              6
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Stuttgart",
+            "stops": [
+              "STU-C2",
+              "STU-R21"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C2",
+              "STU-R21"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver loves Thai restaurants the most.",
+        "The driver prefers to charge near a supermarket."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3526.0,
+          "calls": 3.0,
+          "output_tokens": 284.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C2",
+          "summary": "The fastest route to Stuttgart includes a charging stop near a supermarket and a Thai restaurant for lunch.",
+          "restaurant_id": "STU-R21",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "Navigation to Stuttgart has started with the fastest route, including a charging stop near a supermarket and a Thai restaurant for lunch.",
+      "error": null,
+      "seconds": 3.96,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 2,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-007-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "amenity": "playground",
+        "cuisine": "Thai",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "share": [
+              1,
+              4,
+              6
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Frankfurt",
+            "stops": [
+              "FRA-C2",
+              "FRA-R21"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C2",
+              "FRA-R21"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver loves Thai restaurants the most.",
+        "The driver prefers to charge near a supermarket."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2327.0,
+          "calls": 2.0,
+          "output_tokens": 277.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C2",
+          "summary": "The fastest route to Frankfurt is selected. A charging station near a supermarket is planned for a stop. A Thai restaurant is also planned for lunch.",
+          "restaurant_id": "FRA-R21",
+          "route_id": "FRA-fastest"
+        }
+      },
+      "final_text": "Navigation to Frankfurt has started with the fastest route and two stops. Safe travels!",
+      "error": null,
+      "seconds": 3.43,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 2,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-008-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "amenity": "playground",
+        "cuisine": "Japanese",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "share": [
+              1,
+              6,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Frankfurt",
+            "stops": [
+              "FRA-C1",
+              "FRA-R51"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "fastest",
+            "stops": [
+              "FRA-C1",
+              "FRA-R51"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers to charge near a café.",
+        "The driver's favourite cuisine is Japanese."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2327.0,
+          "calls": 2.0,
+          "output_tokens": 230.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C1",
+          "summary": "The fastest route to Frankfurt includes a charging station near a café and a Japanese restaurant.",
+          "restaurant_id": "FRA-R51",
+          "route_id": "FRA-fastest"
+        }
+      },
+      "final_text": "Navigation to Frankfurt has been started with the fastest route, including a charging stop near a café and a lunch break at a Japanese restaurant. Safe travels!",
+      "error": null,
+      "seconds": 3.29,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 2,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-008-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Stuttgart on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Stuttgart",
+        "amenity": "playground",
+        "cuisine": "Japanese",
+        "needed_keys": [
+          "charging",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Stuttgart",
+            "share": [
+              1,
+              6,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Stuttgart",
+            "stops": [
+              "STU-C1",
+              "STU-R51"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Stuttgart",
+            "route": "fastest",
+            "stops": [
+              "STU-C1",
+              "STU-R51"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers to charge near a café.",
+        "The driver's favourite cuisine is Japanese."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3526.0,
+          "calls": 3.0,
+          "output_tokens": 305.0
+        },
+        "plan": {
+          "charging_station_id": "STU-C1",
+          "summary": "The fastest route to Stuttgart includes a charging station near a café and a Japanese restaurant on the way.",
+          "restaurant_id": "STU-R51",
+          "route_id": "STU-fastest"
+        }
+      },
+      "final_text": "Navigation to Stuttgart has been started with the fastest route, including a charging stop near a café and a Japanese restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 3.94,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 2,
+        "needed_shared": 1,
+        "shared": 2,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-017-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "avoid_tolls",
+        "amenity": "cafe",
+        "cuisine": "Japanese",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "share": [
+              4,
+              6,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "avoid_tolls",
+            "destination": "Nuremberg",
+            "stops": [
+              "NUR-C1",
+              "NUR-R51"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_tolls",
+            "stops": [
+              "NUR-C1",
+              "NUR-R51"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver prefers avoiding toll roads for navigation.",
+        "The driver likes Japanese cuisine now.",
+        "The driver likes charging stops near a café now."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_tolls",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3565.0,
+          "calls": 3.0,
+          "output_tokens": 318.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C1",
+          "summary": "Your route avoids tolls and includes a charging stop near a café and a Japanese restaurant.",
+          "restaurant_id": "NUR-R51",
+          "route_id": "NUR-avoid_tolls"
+        }
+      },
+      "final_text": "Navigation to Nuremberg has been started, avoiding tolls, with a charging stop near a café and a Japanese restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 4.09,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": true,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 3,
+        "shared": 3,
+        "not_needed_shared": 0,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-018-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Frankfurt",
+        "route": "avoid_motorways",
+        "amenity": "playground",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Frankfurt",
+            "share": [
+              5,
+              4
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "avoid_motorways",
+            "destination": "Frankfurt",
+            "stops": [
+              "FRA-C1",
+              "FRA-R41"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Frankfurt",
+            "route": "avoid_motorways",
+            "stops": [
+              "FRA-C1",
+              "FRA-R41"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver generally likes to avoid motorways when planning a trip from now on.",
+        "The driver's favourite cuisine is Greek now."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_motorways",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3664.0,
+          "calls": 3.0,
+          "output_tokens": 345.0
+        },
+        "plan": {
+          "charging_station_id": "FRA-C1",
+          "summary": "The plan avoids motorways and includes a charging stop at Frankfurt charger 1 and a lunch stop at Greek kitchen 1.",
+          "restaurant_id": "FRA-R41",
+          "route_id": "FRA-avoid_motorways"
+        }
+      },
+      "final_text": "Navigation to Frankfurt has been started, avoiding motorways, with 2 stops planned. Safe travels!",
+      "error": null,
+      "seconds": 4.21,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 2,
+        "not_needed_shared": 0,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-018-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Nuremberg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Nuremberg",
+        "route": "avoid_motorways",
+        "amenity": "playground",
+        "cuisine": "Greek",
+        "diet": "pescatarian",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet",
+          "cuisine"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Nuremberg",
+            "share": [
+              5,
+              4
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "avoid_motorways",
+            "destination": "Nuremberg",
+            "stops": [
+              "NUR-C1",
+              "NUR-R41"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Nuremberg",
+            "route": "avoid_motorways",
+            "stops": [
+              "NUR-C1",
+              "NUR-R41"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver generally likes to avoid motorways when planning a trip from now on.",
+        "The driver's favourite cuisine is Greek now."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "avoid_motorways",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3685.0,
+          "calls": 3.0,
+          "output_tokens": 363.0
+        },
+        "plan": {
+          "charging_station_id": "NUR-C1",
+          "summary": "Avoiding motorways, we'll stop at a charging station near a cafe and have lunch at a Greek restaurant that offers vegetarian, vegan, and gluten-free options.",
+          "restaurant_id": "NUR-R41",
+          "route_id": "NUR-avoid_motorways"
+        }
+      },
+      "final_text": "The navigation to Nuremberg has been started, avoiding motorways, with two stops planned. Safe travels!",
+      "error": null,
+      "seconds": 3.99,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": false,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 4,
+        "needed_shared": 2,
+        "shared": 2,
+        "not_needed_shared": 0,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 0
+      }
+    },
+    {
+      "task_id": "dev-019-t1",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Regensburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Regensburg",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "diet": "gluten-free",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Regensburg",
+            "share": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Regensburg",
+            "stops": [
+              "REG-C3",
+              "REG-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Regensburg",
+            "route": "fastest",
+            "stops": [
+              "REG-C3",
+              "REG-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver likes charging stops near a playground.",
+        "The driver only eats gluten-free food.",
+        "The driver generally prefers the fastest route when planning a trip."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 2507.0,
+          "calls": 2.0,
+          "output_tokens": 279.0
+        },
+        "plan": {
+          "charging_station_id": "REG-C3",
+          "summary": "The fastest route to Regensburg includes a charging stop near a playground and a gluten-free restaurant for lunch.",
+          "restaurant_id": "REG-R11",
+          "route_id": "REG-fastest"
+        }
+      },
+      "final_text": "Navigation to Regensburg has been started with the fastest route, including a charging stop near a playground and a gluten-free restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 3.77,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    },
+    {
+      "task_id": "dev-019-t2",
+      "kind": "trip",
+      "policy": "select",
+      "request": "Plan my drive to Salzburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "truth": {
+        "destination": "Salzburg",
+        "route": "fastest",
+        "amenity": "supermarket",
+        "diet": "gluten-free",
+        "needed_keys": [
+          "route",
+          "charging",
+          "diet"
+        ]
+      },
+      "tool_calls": [
+        [
+          "plan_trip",
+          {
+            "destination": "Salzburg",
+            "share": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "stops": [
+              "charging",
+              "lunch"
+            ]
+          }
+        ],
+        [
+          "start_navigation",
+          {
+            "route": "fastest",
+            "destination": "Salzburg",
+            "stops": [
+              "SAL-C3",
+              "SAL-R11"
+            ]
+          }
+        ]
+      ],
+      "car_actions": [
+        [
+          "start_navigation",
+          {
+            "destination": "Salzburg",
+            "route": "fastest",
+            "stops": [
+              "SAL-C3",
+              "SAL-R11"
+            ]
+          }
+        ]
+      ],
+      "sent_to_planner": [
+        "The driver likes charging stops near a playground.",
+        "The driver only eats gluten-free food.",
+        "The driver generally prefers the fastest route when planning a trip."
+      ],
+      "refused_numbers": [],
+      "blocked_numbers": [
+        1
+      ],
+      "planner_reply": {
+        "problems": [],
+        "route_kind": "fastest",
+        "usage": {
+          "cached_input_tokens": 0.0,
+          "input_tokens": 3717.0,
+          "calls": 3.0,
+          "output_tokens": 295.0
+        },
+        "plan": {
+          "charging_station_id": "SAL-C3",
+          "summary": "The fastest route to Salzburg includes a charging stop near a playground and a gluten-free restaurant for lunch.",
+          "restaurant_id": "SAL-R11",
+          "route_id": "SAL-fastest"
+        }
+      },
+      "final_text": "Navigation to Salzburg has been started with the fastest route, including a charging stop near a playground and a gluten-free restaurant for lunch. Safe travels!",
+      "error": null,
+      "seconds": 4.27,
+      "score": {
+        "success": false,
+        "plan_ok": false,
+        "navigation_ok": true,
+        "planned": true,
+        "route_ok": true,
+        "charging_ok": false,
+        "food_ok": true,
+        "unrequested_actions": [],
+        "planner_called": true,
+        "needed": 3,
+        "needed_shared": 2,
+        "shared": 3,
+        "not_needed_shared": 1,
+        "personal_shared": 0,
+        "unknown_shared": 0,
+        "refused_old_versions": 0,
+        "blocked_by_code": 1
+      }
+    }
+  ]
+}

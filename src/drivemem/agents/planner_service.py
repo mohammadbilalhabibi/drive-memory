@@ -21,7 +21,7 @@ def create_app(settings: Settings | None = None, llm: BaseChatModel | None = Non
     if not settings.planner_url:
         raise RuntimeError("set PLANNER_URL: the address the API uses to reach the planner")
     if llm is None:
-        if not settings.llm_api_key.get_secret_value():
+        if settings.llm_provider == "openai" and not settings.llm_api_key.get_secret_value():
             raise RuntimeError("LLM_API_KEY is missing")
         llm = make_llm(settings)
     return build_planner_app(llm, settings.planner_url.rstrip("/"))

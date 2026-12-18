@@ -28,18 +28,31 @@ def _load(pattern: str) -> list[dict]:
     return [json.loads(p.read_text("utf-8")) for p in sorted(RESULTS.glob(pattern))]
 
 
+MODEL_NAMES = {
+    "eu.amazon.nova-micro-v1:0": "Nova Micro",
+    "eu.amazon.nova-lite-v1:0": "Nova Lite",
+    "eu.amazon.nova-2-lite-v1:0": "Nova 2 Lite",
+}
+
+
+def _model(r: dict) -> str:
+    """Short model name for a result file."""
+    model = r["run"].get("model", "?")
+    return MODEL_NAMES.get(model, model)
+
+
 def write_table() -> str:
     """One row per dev run of the write path, in name order (v1, v2, ...)."""
     rows = [
-        "| Run | Current facts found | Learned by day 14 | Stale facts | Old versions kept "
+        "| Run | Model | Current facts found | Learned by day 14 | Stale facts | Old versions kept "
         "| Deleted facts still stored | False memories | Precision | Cost (20 drivers) "
         "| Latency p50 / p95 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in _load("write_dev_*.json"):
         m, llm = r["metrics"], r["llm"]
         rows.append(
-            f"| {r['run']['name']} | {_pct(m['current_facts_found'])} "
+            f"| {r['run']['name']} | {_model(r)} | {_pct(m['current_facts_found'])} "
             f"| {_pct(m['chat_facts_learned_by_day_14'])} | {_pct(m['stale_facts'])} "
             f"| {_pct(m['old_versions_kept'])} | {_pct(m['deleted_facts_still_stored'])} "
             f"| {m['active_memories'].get('false', 0)} | {_pct(m['precision'])} "
@@ -52,16 +65,16 @@ def write_table() -> str:
 def answer_table() -> str:
     """One row per dev run and system of the answer evaluation."""
     rows = [
-        "| Run | System | Correct | Answerable correct | Correct refusals "
+        "| Run | Model | System | Correct | Answerable correct | Correct refusals "
         "| Leaked: deleted / never stated / other driver | Input tokens per question "
         "| Cost per 1,000 questions | Latency p50 / p95 |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in _load("answer_dev_*.json"):
         for system, data in r["systems"].items():
             m, llm, leaks = data["metrics"], data["llm"], data["metrics"]["leaks"]
             rows.append(
-                f"| {r['run']['name']} | {SYSTEM_NAMES.get(system, system)} "
+                f"| {r['run']['name']} | {_model(r)} | {SYSTEM_NAMES.get(system, system)} "
                 f"| {_pct(m['correct'])} | {_pct(m['answerable_correct'])} "
                 f"| {_pct(m['correct_refusals'])} "
                 f"| {leaks['deleted']} / {leaks['never_stated']} / {leaks['other_driver']} "
@@ -135,16 +148,18 @@ def agent_policy_table() -> str:
 def agent_run_table() -> str:
     """One row per dev agent run: car set-up, and trips where the assistant chooses."""
     rows = [
-        "| Run | Car set up right | Music invented | Trip done right | Needed preferences sent "
+        "| Run | Model | Car set up right | Music invented | Trip done right "
+        "| Needed preferences sent "
         "| Trips with unneeded memories sent | Sensor memories stopped by code "
         "| Unrequested car changes on trips |",
-        "|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in _load("agent_dev_*.json"):
         c, m = r["comfort"]["metrics"], r["trips"]["select"]["metrics"]
         blocked = m.get("sensor_or_calendar_memories_blocked")
         rows.append(
-            f"| {r['run']['name']} | {_pct(c['success'])} | {_pct(c['guessed_music'])} "
+            f"| {r['run']['name']} | {_model(r)} | {_pct(c['success'])} "
+            f"| {_pct(c['guessed_music'])} "
             f"| {_pct(m['success'])} | {_pct(m['needed_preferences_shared'])} "
             f"| {_pct(m['tasks_sharing_unneeded_memories'])} "
             f"| {'no guard yet' if blocked is None else blocked} "
@@ -156,9 +171,9 @@ def agent_run_table() -> str:
 def route_table() -> str:
     """One row per dev run of the chat router."""
     rows = [
-        "| Run | Messages routed right | remember | question | action "
+        "| Run | Model | Messages routed right | remember | question | action "
         "| Sent to the agent by mistake | Cost per 1,000 messages | Latency p50 / p95 |",
-        "|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in _load("route_dev_*.json"):
         m, llm = r["metrics"], r["llm"]
@@ -166,7 +181,7 @@ def route_table() -> str:
         cells = " | ".join(f"{per[x]['k']}/{per[x]['n']}"
                            for x in ("remember", "question", "action"))
         rows.append(
-            f"| {r['run']['name']} | {_pct(m['correct'])} | {cells} "
+            f"| {r['run']['name']} | {_model(r)} | {_pct(m['correct'])} | {cells} "
             f"| {m['sent_to_agent_by_mistake']} | ${llm['cost_per_message_usd'] * 1000:.3f} "
             f"| {_ms(llm)} |"
         )

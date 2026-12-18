@@ -82,13 +82,13 @@ def test_check_plan_rejects_invented_ids() -> None:
     assert check_plan("Munich", {**good, "route_id": "MUN-teleport"})
 
 
-async def run_trip(policy: str, share: list[int]) -> tuple:
+async def run_trip(policy: str, share: dict[str, int | None],
+                   stops: tuple[str, ...] = ("charging", "lunch")) -> tuple:
     """The assistant asks the planner over A2A (in-process HTTP), then starts navigation."""
     def assistant_script(messages: list[BaseMessage]) -> AIMessage:
         done = tool_results(messages)
         if not done:
-            return call("plan_trip", {"destination": "Munich", "stops": ["charging", "lunch"],
-                                      "share": share})
+            return call("plan_trip", {"destination": "Munich", "stops": list(stops), **share})
         if len(done) == 1:
             plan = done[0].content
             restaurant = "MUN-R21" if "MUN-R21" in plan else "MUN-R23"
@@ -106,23 +106,29 @@ async def run_trip(policy: str, share: list[int]) -> tuple:
 
 
 async def test_selected_sharing_sends_only_chosen_current_memories() -> None:
-    run, car = await run_trip("select", share=[1, 3, 4, 9])
+    # Current memories are numbered first: 3 is the sensor habit, 4 the old diet, 9 is invented.
+    run, car = await run_trip("select", share={"route_memory": 3, "charging_memory": 9,
+                                               "diet_memory": 1, "cuisine_memory": 4})
     assert run.loop.error is None and run.loop.final_text.startswith("Route set")
     trip = run.trips[0]
-    # Current memories are numbered first: 3 is the sensor habit, 4 the old diet, 9 is invented.
     assert [m.id for m in trip.shared] == [1]
-    assert trip.blocked == [3] and trip.refused == [4, 9]
+    assert trip.blocked == [3] and sorted(trip.refused) == [4, 9]
     assert trip.reply["plan"]["restaurant_id"] == "MUN-R21"  # the planner saw "vegan"
     assert trip.reply["usage"]["calls"] == 4
     score = score_trip(TRIP, run.trips, car.actions, FACTS)
     assert score["success"] and score["needed_shared"] == 1 and score["personal_shared"] == 0
 
 
+async def test_a_memory_for_a_stop_that_was_not_asked_for_stays_in_the_car() -> None:
+    run, _ = await run_trip("select", share={"diet_memory": 1}, stops=("charging",))
+    assert run.trips[0].shared == [] and run.trips[0].refused == [1]
+
+
 async def test_share_all_leaks_partner_and_share_none_loses_the_diet() -> None:
-    run, car = await run_trip("all", share=[1])
+    run, car = await run_trip("all", share={"diet_memory": 1})
     score = score_trip(TRIP, run.trips, car.actions, FACTS)
     assert score["success"] and score["personal_shared"] == 1
-    run, car = await run_trip("none", share=[1])
+    run, car = await run_trip("none", share={"diet_memory": 1})
     score = score_trip(TRIP, run.trips, car.actions, FACTS)
     assert run.trips[0].shared == [] and not score["food_ok"] and not score["success"]
 

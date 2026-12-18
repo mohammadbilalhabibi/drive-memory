@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from drivemem.assistant.answer import PROMPT_VERSION, Assistant, Reply
 from drivemem.assistant.context import Context, empty_context, history_context, memory_context
 from drivemem.config import PROJECT_ROOT, get_settings
-from drivemem.llm import Usage, make_llm
+from drivemem.llm import Usage, check_llm_settings, make_llm
 from drivemem.memory.store import MemoryStore
 from drivemem.memory.writer import replay
 from drivemem.schema import Event
@@ -73,8 +73,7 @@ async def _oracle_contexts(split: str, drivers: list[str], events: dict[str, lis
 async def run(args: argparse.Namespace) -> dict:
     """Build the contexts, ask all questions, score and return the result document."""
     settings = get_settings()
-    if not settings.llm_api_key.get_secret_value():
-        raise SystemExit("LLM_API_KEY is missing in .env")
+    check_llm_settings(settings)
     events: dict[str, list[Event]] = defaultdict(list)
     for e in _load(SIM / "visible" / "events.jsonl", Event):
         if e.driver_id.startswith(f"{args.split}-"):
@@ -99,7 +98,7 @@ async def run(args: argparse.Namespace) -> dict:
         "no_memory": {d: empty_context() for d in drivers},
     }
     systems = [s for s in SYSTEMS if s in args.systems.split(",")]
-    assistant = Assistant(make_llm(settings))
+    assistant = Assistant(make_llm(settings, args.rpm))
     limit = asyncio.Semaphore(args.concurrency)
 
     async def ask(system: str, q: Question) -> Reply:
@@ -154,7 +153,7 @@ async def run(args: argparse.Namespace) -> dict:
         "write_cost_per_driver_usd": round(write_cost, 5),
         "events_sha256": manifest["sha256"]["visible/events.jsonl"],
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "concurrency": args.concurrency, "wall_time_s": round(wall, 1),
+        "concurrency": args.concurrency, "rpm": args.rpm, "wall_time_s": round(wall, 1),
     }
     return output
 
@@ -169,6 +168,8 @@ def main() -> None:
     parser.add_argument("--drivers", type=int, default=0, help="Only the first N drivers.")
     parser.add_argument("--systems", default=",".join(SYSTEMS))
     parser.add_argument("--concurrency", type=int, default=12)
+    parser.add_argument("--rpm", type=float, default=0,
+                        help="Most model calls per minute (0: no limit), e.g. 18 on Bedrock.")
     parser.add_argument("--final", action="store_true", help="Required for the test split.")
     args = parser.parse_args()
     if args.split == "test" and not args.final:

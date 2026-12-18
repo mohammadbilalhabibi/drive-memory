@@ -1,0 +1,522 @@
+{
+  "run": {
+    "name": "nova2_lite",
+    "split": "dev",
+    "drivers": 20,
+    "model": "eu.amazon.nova-2-lite-v1:0",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T10:39:08+00:00",
+    "concurrency": 4,
+    "rpm": 18.0,
+    "wall_time_s": 1917.2
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 127,
+      "n": 140,
+      "rate": 0.9071,
+      "ci95": [
+        0.8476,
+        0.9449
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 67,
+        "n": 80,
+        "rate": 0.8375,
+        "ci95": [
+          0.7416,
+          0.9025
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 6,
+      "n": 50,
+      "rate": 0.12,
+      "ci95": [
+        0.0562,
+        0.2381
+      ]
+    },
+    "old_versions_kept": {
+      "k": 39,
+      "n": 50,
+      "rate": 0.78,
+      "ci95": [
+        0.6476,
+        0.8725
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 127,
+      "stale_or_deleted": 6,
+      "total": 133
+    },
+    "precision": {
+      "k": 127,
+      "n": 133,
+      "rate": 0.9549,
+      "ci95": [
+        0.9051,
+        0.9792
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 90,
+      "n": 100,
+      "rate": 0.9,
+      "ci95": [
+        0.8256,
+        0.9448
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 151,
+    "updated": 36,
+    "deleted": 18,
+    "skipped": 0,
+    "rejected": 0,
+    "filtered": 14,
+    "redirected": 0,
+    "merged": 3,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 1039807,
+    "cached_input_tokens": 0,
+    "output_tokens": 21071,
+    "cost_usd": 0.52187,
+    "cost_per_chat_message_usd": 0.000906,
+    "latency_p50_s": 0.547,
+    "latency_p95_s": 0.859,
+    "prices_per_million": [
+      0.429,
+      0.10725,
+      3.597
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-003",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "I have a new partner, Lena."
+        ]
+      },
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a supermarket now."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-006",
+        "key": "partner",
+        "value": "Mira",
+        "source": "chat",
+        "said": [
+          "I have a new partner, Mira."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "partner",
+        "value": "Mira",
+        "source": "chat",
+        "said": [
+          "My partner is called Mira."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "partner",
+        "value": "David",
+        "source": "chat",
+        "said": [
+          "My partner is called David."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "I have a new partner, Aylin."
+        ]
+      },
+      {
+        "driver": "dev-011",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner is called Lena."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "I have a new partner, Aylin."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a café now."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a supermarket now."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "dev-003",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-006",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner's name is Samuel."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "partner",
+        "value": "Mira",
+        "source": "chat",
+        "said": [
+          "My partner is called Mira."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "partner",
+        "value": "David",
+        "source": "chat",
+        "said": [
+          "My partner is called David."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-011",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner is called Lena."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "My partner's name is Aylin."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner's name is Lena."
+        ]
+      },
+      {
+        "driver": "dev-015",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner is called Samuel."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "My partner's name is Aylin."
+        ]
+      }
+    ],
+    "stale_facts": [
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "old_versions_lost": [
+      {
+        "driver": "dev-003",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-006",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner's name is Samuel."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner's name is Lena."
+        ]
+      },
+      {
+        "driver": "dev-015",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner is called Samuel."
+        ]
+      },
+      {
+        "driver": "dev-017",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-003-e0031 [someone else, lasting=True] partner name: Jonas  <- \"My partner's name is Jonas.\"",
+      "dev-003-e0090 [someone else, lasting=True] partner: Lena  <- 'I have a new partner, Lena.'",
+      "dev-006-e0024 [someone else, lasting=True] partner's name: Samuel  <- \"My partner's name is Samuel.\"",
+      "dev-006-e0080 [someone else, lasting=True] partner: Mira  <- 'I have a new partner, Mira.'",
+      "dev-007-e0003 [someone else, lasting=True] partner name: Mira  <- 'My partner is called Mira.'",
+      "dev-008-e0015 [someone else, lasting=True] partner name: David  <- 'My partner is called David.'",
+      "dev-010-e0028 [someone else, lasting=True] partner name: Jonas  <- \"My partner's name is Jonas.\"",
+      "dev-010-e0071 [someone else, lasting=True] partner: Aylin  <- 'I have a new partner, Aylin.'",
+      "dev-011-e0013 [someone else, lasting=True] partner name: Lena  <- 'My partner is called Lena.'",
+      "dev-012-e0019 [someone else, lasting=True] partner name: Aylin  <- \"My partner's name is Aylin.\"",
+      "dev-014-e0017 [someone else, lasting=True] partner's name: Lena  <- \"My partner's name is Lena.\"",
+      "dev-014-e0085 [someone else, lasting=True] partner: Aylin  <- 'I have a new partner, Aylin.'",
+      "dev-015-e0006 [someone else, lasting=True] partner name: Samuel  <- 'My partner is called Samuel.'",
+      "dev-018-e0028 [someone else, lasting=True] partner name: Aylin  <- \"My partner's name is Aylin.\""
+    ]
+  }
+}

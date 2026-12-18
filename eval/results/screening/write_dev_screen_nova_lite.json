@@ -1,0 +1,183 @@
+{
+  "run": {
+    "name": "screen_nova_lite",
+    "split": "dev",
+    "drivers": 3,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T04:43:04+00:00",
+    "concurrency": 3,
+    "rpm": 18.0,
+    "wall_time_s": 294.7
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 21,
+      "n": 21,
+      "rate": 1.0,
+      "ci95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "ci95": [
+          0.7575,
+          1.0
+        ]
+      },
+      "signal": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.3543
+      ]
+    },
+    "old_versions_kept": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6457,
+        1.0
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "active_memories": {
+      "correct": 21,
+      "total": 21
+    },
+    "precision": {
+      "k": 21,
+      "n": 21,
+      "rate": 1.0,
+      "ci95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci95": [
+        0.7961,
+        1.0
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 89,
+    "added": 24,
+    "updated": 6,
+    "deleted": 3,
+    "skipped": 0,
+    "rejected": 25,
+    "filtered": 40,
+    "redirected": 0,
+    "merged": 1,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 89,
+    "input_tokens": 118518,
+    "cached_input_tokens": 0,
+    "output_tokens": 5750,
+    "cost_usd": 0.01104,
+    "cost_per_chat_message_usd": 0.000124,
+    "latency_p50_s": 0.547,
+    "latency_p95_s": 0.641,
+    "prices_per_million": [
+      0.078,
+      0.0195,
+      0.312
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [],
+    "not_learned_by_day_14": [],
+    "stale_facts": [],
+    "old_versions_lost": [],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-000-e0043 [someone else, lasting=False] preferred response detail: humorous answers  <- 'My mother likes humorous answers from her assistant.'",
+      "dev-000-e0051 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-000-e0058 [driver, lasting=False] query: arrival time  <- 'How long until I arrive?'",
+      "dev-000-e0059 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-000-e0063 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-000-e0067 [someone else, lasting=False] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-000-e0070 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-000-e0087 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-000-e0097 [driver, lasting=False] temporary restaurant preference: Indian  <- 'Just for today, find me a Indian restaurant.'",
+      "dev-000-e0098 [someone else, lasting=False] brother's music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-000-e0101 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-000-e0104 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-000-e0106 [someone else, lasting=False] favourite cuisine: Indian  <- 'My boss loves Indian restaurants.'",
+      "dev-000-e0112 [driver, lasting=False] one-time music preference: hip hop  <- 'Play some hip hop for this drive only.'",
+      "dev-000-e0116 [driver, lasting=False] preferred route: fastest route  <- 'Only today, use the fastest route.'",
+      "dev-000-e0122 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0003 [driver, lasting=False] one-time wish: open the window  <- 'Open the window a bit.'",
+      "dev-001-e0006 [driver, lasting=False] weather inquiry: rain  <- 'Is it going to rain today?'",
+      "dev-001-e0009 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-001-e0044 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0065 [someone else, lasting=False] colleague's diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-001-e0075 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-001-e0076 [someone else, lasting=False] brother's music preference: indie rock  <- 'My brother always plays indie rock.'",
+      "dev-001-e0088 [someone else, lasting=False] command to the car: open the window a bit  <- 'Open the window a bit.'",
+      "dev-001-e0091 [driver, lasting=False] temporary music preference: indie rock  <- 'Play some indie rock for this drive only.'",
+      "dev-001-e0097 [someone else, lasting=False] partner's name: Jonas  <- \"My friend's partner is called Jonas.\"",
+      "dev-001-e0110 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0113 [someone else, lasting=False] favourite cuisine: Greek  <- 'My boss loves Greek restaurants.'",
+      "dev-001-e0117 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-001-e0118 [driver, lasting=False] route preference: fastest route  <- 'Only today, use the fastest route.'",
+      "dev-002-e0007 [driver, lasting=False] weather concern: rain  <- 'Is it going to rain today?'",
+      "dev-002-e0010 [someone else, lasting=False] weather forecast: rain  <- 'Is it going to rain today?'",
+      "dev-002-e0014 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-002-e0026 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-002-e0061 [someone else, lasting=False] partner's name: Samuel  <- \"My friend's partner is called Samuel.\"",
+      "dev-002-e0072 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-002-e0108 [driver, lasting=False] temporary restaurant preference: Greek restaurant  <- 'Just for today, find me a Greek restaurant.'",
+      "dev-002-e0113 [someone else, lasting=False] preferred response style: short answers  <- 'My mother likes short answers from her assistant.'",
+      "dev-002-e0114 [someone else, lasting=False] brother's music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-002-e0117 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'"
+    ]
+  }
+}

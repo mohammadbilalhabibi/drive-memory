@@ -21,7 +21,7 @@ from datetime import UTC, datetime
 from drivemem.assistant.router import PROMPT_VERSION, Router, Routing
 from drivemem.car.maps import DESTINATIONS
 from drivemem.config import PROJECT_ROOT, get_settings
-from drivemem.llm import Usage, make_llm
+from drivemem.llm import Usage, check_llm_settings, make_llm
 from drivemem.schema import Event
 from drivemem.sim import catalog as cat
 from drivemem.sim.models import Question
@@ -78,10 +78,9 @@ def _percentile(values: list[float], q: float) -> float | None:
 async def run(args: argparse.Namespace) -> dict:
     """Route every message and score it."""
     settings = get_settings()
-    if not settings.llm_api_key.get_secret_value():
-        raise SystemExit("LLM_API_KEY is missing in .env")
+    check_llm_settings(settings)
     items = messages(args.split)
-    router = Router(make_llm(settings))
+    router = Router(make_llm(settings, args.rpm))
     limit = asyncio.Semaphore(args.concurrency)
 
     async def one(text: str) -> Routing:
@@ -104,6 +103,7 @@ async def run(args: argparse.Namespace) -> dict:
     return {
         "run": {"name": args.name, "split": args.split, "messages": len(items),
                 "model": settings.llm_model, "prompt_version": PROMPT_VERSION,
+                "concurrency": args.concurrency, "rpm": args.rpm,
                 "date": datetime.now(UTC).isoformat(timespec="seconds")},
         "metrics": {
             "correct": {"k": correct, "n": len(items),
@@ -132,6 +132,8 @@ def main() -> None:
     parser.add_argument("--name", required=True)
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--concurrency", type=int, default=12)
+    parser.add_argument("--rpm", type=float, default=0,
+                        help="Most model calls per minute (0: no limit), e.g. 18 on Bedrock.")
     parser.add_argument("--dry-run", action="store_true", help="Only count the messages.")
     parser.add_argument("--final", action="store_true", help="Required for the test split.")
     args = parser.parse_args()

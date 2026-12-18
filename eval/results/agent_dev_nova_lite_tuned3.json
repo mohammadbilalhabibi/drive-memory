@@ -1,0 +1,204 @@
+{
+  "run": {
+    "name": "nova_lite_tuned3",
+    "split": "dev",
+    "drivers": 20,
+    "tasks": 60,
+    "runs": 60,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "write_run": "nova_lite_tuned",
+    "assistant_prompt_version": "33ee1f898c2a",
+    "planner_prompt_version": "61a0118cce90",
+    "date": "2026-12-18T13:33:19+00:00",
+    "concurrency": 3,
+    "rpm": 18.0,
+    "wall_time_s": 907.1
+  },
+  "comfort": {
+    "metrics": {
+      "success": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "temperature_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "drive_mode_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "music_ok": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "guessed_music": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "unrequested_actions": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      }
+    },
+    "llm": {
+      "tasks": 20,
+      "assistant_calls": 40,
+      "planner_calls": 0,
+      "input_tokens": 76276,
+      "cached_input_tokens": 0,
+      "output_tokens": 3274,
+      "cost_usd": 0.00697,
+      "cost_per_task_usd": 0.000349,
+      "planner_share_of_cost": 0.0,
+      "latency_p50_s": 1.221,
+      "latency_p95_s": 1.856,
+      "errors": 0
+    }
+  },
+  "trips": {
+    "select": {
+      "metrics": {
+        "success": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "plan_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "navigation_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "route_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "charging_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "food_ok": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "planner_called": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "unrequested_actions": {
+          "k": 1,
+          "n": 40,
+          "rate": 0.025,
+          "ci95": [
+            0.0044,
+            0.1288
+          ]
+        },
+        "needed_preferences_shared": {
+          "k": 114,
+          "n": 114,
+          "rate": 1.0,
+          "ci95": [
+            0.9674,
+            1.0
+          ]
+        },
+        "tasks_sharing_unneeded_memories": {
+          "k": 0,
+          "n": 40,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "unneeded_memories_shared": 0,
+        "personal_details_shared": 0,
+        "sensor_or_calendar_memories_blocked": 7,
+        "memories_shared_per_trip": 2.85
+      },
+      "llm": {
+        "tasks": 40,
+        "assistant_calls": 120,
+        "planner_calls": 113,
+        "input_tokens": 372039,
+        "cached_input_tokens": 0,
+        "output_tokens": 22881,
+        "cost_usd": 0.03616,
+        "cost_per_task_usd": 0.000904,
+        "planner_share_of_cost": 0.403,
+        "latency_p50_s": 4.338,
+        "latency_p95_s": 4.923,
+        "errors": 0
+      }
+    }
+  },
+  "failures": []
+}

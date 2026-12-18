@@ -1,0 +1,707 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "dev",
+    "drivers": 20,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T06:09:04+00:00",
+    "concurrency": 4,
+    "rpm": 18.0,
+    "wall_time_s": 1917.3
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 131,
+      "n": 140,
+      "rate": 0.9357,
+      "ci95": [
+        0.8823,
+        0.9658
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 71,
+        "n": 80,
+        "rate": 0.8875,
+        "ci95": [
+          0.7998,
+          0.9397
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 5,
+      "n": 50,
+      "rate": 0.1,
+      "ci95": [
+        0.0435,
+        0.2136
+      ]
+    },
+    "old_versions_kept": {
+      "k": 40,
+      "n": 50,
+      "rate": 0.8,
+      "ci95": [
+        0.6696,
+        0.8876
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 131,
+      "stale_or_deleted": 5,
+      "total": 136
+    },
+    "precision": {
+      "k": 131,
+      "n": 136,
+      "rate": 0.9632,
+      "ci95": [
+        0.9168,
+        0.9842
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 92,
+      "n": 100,
+      "rate": 0.92,
+      "ci95": [
+        0.85,
+        0.9589
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 156,
+    "updated": 41,
+    "deleted": 20,
+    "skipped": 0,
+    "rejected": 155,
+    "filtered": 271,
+    "redirected": 1,
+    "merged": 3,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 760093,
+    "cached_input_tokens": 0,
+    "output_tokens": 37450,
+    "cost_usd": 0.07097,
+    "cost_per_chat_message_usd": 0.0001232,
+    "latency_p50_s": 0.563,
+    "latency_p95_s": 0.654,
+    "prices_per_million": [
+      0.078,
+      0.0195,
+      0.312
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a supermarket now."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a playground now."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "route",
+        "value": "the fastest route",
+        "source": "chat",
+        "said": [
+          "For navigation I prefer the fastest route."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "diet",
+        "value": "vegetarian",
+        "source": "chat",
+        "said": [
+          "I changed my diet, it is vegetarian now."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "diet",
+        "value": "pescatarian",
+        "source": "chat",
+        "said": [
+          "I only eat pescatarian food."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a playground."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "I would rather charge near a supermarket now."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "dev-006",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner's name is Samuel."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "cuisine",
+        "value": "Greek",
+        "source": "chat",
+        "said": [
+          "I love Greek restaurants the most."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-012",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "My partner's name is Aylin."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "cuisine",
+        "value": "Thai",
+        "source": "chat",
+        "said": [
+          "My favourite cuisine is Thai."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner's name is Lena."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "cuisine",
+        "value": "Indian",
+        "source": "chat",
+        "said": [
+          "My favourite cuisine is Indian."
+        ]
+      },
+      {
+        "driver": "dev-018",
+        "key": "partner",
+        "value": "Aylin",
+        "source": "chat",
+        "said": [
+          "My partner's name is Aylin."
+        ]
+      }
+    ],
+    "stale_facts": [
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "old_versions_lost": [
+      {
+        "driver": "dev-004",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-005",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-006",
+        "key": "partner",
+        "value": "Samuel",
+        "source": "chat",
+        "said": [
+          "My partner's name is Samuel."
+        ]
+      },
+      {
+        "driver": "dev-007",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a supermarket."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "cuisine",
+        "value": "Greek",
+        "source": "chat",
+        "said": [
+          "I love Greek restaurants the most."
+        ]
+      },
+      {
+        "driver": "dev-008",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "When I charge, I want to be near a café."
+        ]
+      },
+      {
+        "driver": "dev-010",
+        "key": "partner",
+        "value": "Jonas",
+        "source": "chat",
+        "said": [
+          "My partner's name is Jonas."
+        ]
+      },
+      {
+        "driver": "dev-013",
+        "key": "diet",
+        "value": "vegan",
+        "source": "chat",
+        "said": [
+          "I only eat vegan food."
+        ]
+      },
+      {
+        "driver": "dev-014",
+        "key": "partner",
+        "value": "Lena",
+        "source": "chat",
+        "said": [
+          "My partner's name is Lena."
+        ]
+      },
+      {
+        "driver": "dev-019",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "I like charging stops near a playground."
+        ]
+      }
+    ],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "dev-000-e0043 [someone else, lasting=False] preferred response detail: humorous answers  <- 'My mother likes humorous answers from her assistant.'",
+      "dev-000-e0051 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-000-e0058 [driver, lasting=False] query: arrival time  <- 'How long until I arrive?'",
+      "dev-000-e0059 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-000-e0063 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-000-e0067 [someone else, lasting=False] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-000-e0070 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-000-e0087 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-000-e0097 [driver, lasting=False] temporary restaurant preference: Indian  <- 'Just for today, find me a Indian restaurant.'",
+      "dev-000-e0098 [someone else, lasting=False] brother's music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-000-e0101 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-000-e0104 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-000-e0106 [someone else, lasting=False] favourite cuisine: Indian  <- 'My boss loves Indian restaurants.'",
+      "dev-000-e0112 [driver, lasting=False] one-time music preference: hip hop  <- 'Play some hip hop for this drive only.'",
+      "dev-000-e0116 [driver, lasting=False] preferred route: fastest route  <- 'Only today, use the fastest route.'",
+      "dev-000-e0122 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0003 [driver, lasting=False] one-time wish: open the window  <- 'Open the window a bit.'",
+      "dev-001-e0006 [driver, lasting=False] weather inquiry: rain  <- 'Is it going to rain today?'",
+      "dev-001-e0009 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-001-e0044 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0065 [someone else, lasting=False] colleague's diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-001-e0075 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-001-e0076 [someone else, lasting=False] brother's music preference: indie rock  <- 'My brother always plays indie rock.'",
+      "dev-001-e0088 [someone else, lasting=False] command to the car: open the window a bit  <- 'Open the window a bit.'",
+      "dev-001-e0091 [driver, lasting=False] temporary music preference: indie rock  <- 'Play some indie rock for this drive only.'",
+      "dev-001-e0097 [someone else, lasting=False] partner's name: Jonas  <- \"My friend's partner is called Jonas.\"",
+      "dev-001-e0110 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-001-e0113 [someone else, lasting=False] favourite cuisine: Greek  <- 'My boss loves Greek restaurants.'",
+      "dev-001-e0117 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-001-e0118 [driver, lasting=False] route preference: fastest route  <- 'Only today, use the fastest route.'",
+      "dev-002-e0007 [driver, lasting=False] weather concern: rain  <- 'Is it going to rain today?'",
+      "dev-002-e0010 [someone else, lasting=False] weather forecast: rain  <- 'Is it going to rain today?'",
+      "dev-002-e0014 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-002-e0026 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-002-e0061 [someone else, lasting=False] partner's name: Samuel  <- \"My friend's partner is called Samuel.\"",
+      "dev-002-e0072 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-002-e0108 [driver, lasting=False] temporary restaurant preference: Greek restaurant  <- 'Just for today, find me a Greek restaurant.'",
+      "dev-002-e0113 [someone else, lasting=False] preferred response style: short answers  <- 'My mother likes short answers from her assistant.'",
+      "dev-002-e0114 [someone else, lasting=False] brother's music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-002-e0117 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-003-e0013 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-003-e0027 [driver, lasting=False] navigation query: arrival time  <- 'How long until I arrive?'",
+      "dev-003-e0030 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-003-e0036 [driver, lasting=False] one-time wish: open the window  <- 'Open the window a bit.'",
+      "dev-003-e0042 [someone else, lasting=False] colleague's diet: pescatarian  <- 'My colleague only eats pescatarian food.'",
+      "dev-003-e0049 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-003-e0059 [someone else, lasting=False] :   <- \"My friend's partner is called David.\"",
+      "dev-003-e0060 [someone else, lasting=False] :   <- 'How much battery is left?'",
+      "dev-003-e0061 [someone else, lasting=False] brother's music preference: folk  <- 'My brother always plays folk.'",
+      "dev-003-e0107 [driver, lasting=False] music preference for this drive: folk  <- 'Play some folk for this drive only.'",
+      "dev-004-e0040 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-004-e0043 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-004-e0045 [someone else, lasting=False] brother's music preference: techno  <- 'My brother always plays techno.'",
+      "dev-004-e0056 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-004-e0060 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-004-e0062 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-004-e0063 [driver, lasting=False] battery query: battery query  <- 'How much battery is left?'",
+      "dev-004-e0066 [driver, lasting=False] charging preference: near a supermarket  <- 'I would rather charge near a supermarket now.'",
+      "dev-004-e0067 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-004-e0070 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-004-e0080 [someone else, lasting=False] partner's name: Aylin  <- \"My friend's partner is called Aylin.\"",
+      "dev-004-e0112 [driver, lasting=False] route preference: avoiding toll roads  <- 'Only today, use avoiding toll roads.'",
+      "dev-004-e0118 [someone else, lasting=False] charging preference: near a playground  <- 'My cousin likes charging near a playground.'",
+      "dev-005-e0019 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-005-e0034 [someone else, lasting=False] motorway preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-005-e0041 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-005-e0048 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-005-e0054 [driver, lasting=False] one-time command: open the window a bit  <- 'Open the window a bit.'",
+      "dev-005-e0057 [someone else, lasting=False] favourite cuisine: Japanese  <- 'My boss loves Japanese restaurants.'",
+      "dev-005-e0061 [driver, lasting=False] charging preference: near a playground  <- 'I would rather charge near a playground now.'",
+      "dev-005-e0065 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-005-e0068 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-005-e0088 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-005-e0096 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-005-e0097 [someone else, lasting=False] partner's name: Aylin  <- \"My friend's partner is called Aylin.\"",
+      "dev-005-e0098 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-005-e0107 [driver, lasting=False] music preference for this drive: hip hop  <- 'Play some hip hop for this drive only.'",
+      "dev-005-e0114 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-005-e0117 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-006-e0002 [driver, lasting=False] question: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-006-e0003 [someone else, lasting=False] command: Call my office.  <- 'Call my office.'",
+      "dev-006-e0006 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-006-e0024 [someone else, lasting=True] partner's name: Samuel  <- \"My partner's name is Samuel.\"",
+      "dev-006-e0032 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-006-e0048 [someone else, lasting=False] brother's music preference: jazz  <- 'My brother always plays jazz.'",
+      "dev-006-e0056 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-006-e0060 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-006-e0093 [someone else, lasting=False] mother's preference: short answers  <- 'My mother likes short answers from her assistant.'",
+      "dev-006-e0098 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-006-e0102 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-006-e0104 [someone else, lasting=False] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-006-e0105 [driver, lasting=False] music preference for this drive: jazz  <- 'Play some jazz for this drive only.'",
+      "dev-006-e0106 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-006-e0113 [someone else, lasting=False] preferred charging location: near a playground  <- 'My cousin likes charging near a playground.'",
+      "dev-006-e0116 [driver, lasting=False] one-time restaurant search: Mexican  <- 'Just for today, find me a Mexican restaurant.'",
+      "dev-006-e0121 [driver, lasting=False] preferred route: fastest route  <- 'Only today, use the fastest route.'",
+      "dev-007-e0002 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-007-e0006 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-007-e0010 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-007-e0030 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-007-e0031 [driver, lasting=False] one-time request: call my office  <- 'Call my office.'",
+      "dev-007-e0039 [someone else, lasting=False] favourite cuisine: Japanese  <- 'My boss loves Japanese restaurants.'",
+      "dev-007-e0046 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-007-e0047 [driver, lasting=False] one-time wish: open the window  <- 'Open the window a bit.'",
+      "dev-007-e0050 [someone else, lasting=True] favourite music: techno  <- 'My brother always plays techno.'",
+      "dev-007-e0055 [someone else, lasting=False] battery level inquiry: battery level inquiry  <- 'How much battery is left?'",
+      "dev-007-e0067 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-007-e0068 [driver, lasting=False] charging preference: near a playground  <- 'I would rather charge near a playground now.'",
+      "dev-007-e0073 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-007-e0077 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-007-e0079 [someone else, lasting=False] colleague's diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-007-e0088 [someone else, lasting=True] route preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-007-e0100 [driver, lasting=False] toll road preference: avoiding toll roads  <- 'Only today, use avoiding toll roads.'",
+      "dev-007-e0107 [driver, lasting=False] temporary music preference: techno  <- 'Play some techno for this drive only.'",
+      "dev-007-e0118 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-008-e0003 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-008-e0010 [driver, lasting=False] weather inquiry: rain today  <- 'Is it going to rain today?'",
+      "dev-008-e0014 [someone else, lasting=False] office call: Call my office.  <- 'Call my office.'",
+      "dev-008-e0017 [driver, lasting=False] weather concern: rain  <- 'Is it going to rain today?'",
+      "dev-008-e0039 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-008-e0040 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-008-e0046 [someone else, lasting=False] mother's preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-008-e0047 [someone else, lasting=False] :   <- \"My friend's partner is called Lena.\"",
+      "dev-008-e0054 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-008-e0074 [someone else, lasting=True] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-008-e0076 [driver, lasting=False] charging preference: near a playground  <- 'I would rather charge near a playground now.'",
+      "dev-008-e0082 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-008-e0091 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-008-e0094 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-008-e0106 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-008-e0117 [driver, lasting=False] route preference: scenic route  <- 'Only today, use the scenic route.'",
+      "dev-009-e0004 [driver, lasting=False] one-time request: Call my office.  <- 'Call my office.'",
+      "dev-009-e0013 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-009-e0015 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-009-e0032 [someone else, lasting=False] charging preference: near a café  <- 'My cousin likes charging near a café.'",
+      "dev-009-e0041 [someone else, lasting=False] mother's assistant preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-009-e0049 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-009-e0056 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-009-e0091 [driver, lasting=False] route preference: avoiding toll roads  <- 'Only today, use avoiding toll roads.'",
+      "dev-009-e0108 [driver, lasting=False] one-time music preference: techno  <- 'Play some techno for this drive only.'",
+      "dev-010-e0004 [someone else, lasting=False] weather inquiry: rain  <- 'Is it going to rain today?'",
+      "dev-010-e0015 [driver, lasting=False] window preference: open a bit  <- 'Open the window a bit.'",
+      "dev-010-e0027 [driver, lasting=False] one-time command: open the window  <- 'Open the window a bit.'",
+      "dev-010-e0028 [someone else, lasting=True] partner's name: Jonas  <- \"My partner's name is Jonas.\"",
+      "dev-010-e0035 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-010-e0038 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-010-e0043 [someone else, lasting=False] boss's favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-010-e0049 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-010-e0059 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-010-e0070 [someone else, lasting=False] brother's music preference: classical  <- 'My brother always plays classical.'",
+      "dev-010-e0075 [someone else, lasting=False] communication preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-010-e0084 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-010-e0101 [driver, lasting=False] music preference: classical  <- 'Play some classical for this drive only.'",
+      "dev-010-e0112 [driver, lasting=False] arrival time query: arrival time query  <- 'How long until I arrive?'",
+      "dev-010-e0115 [someone else, lasting=False] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-011-e0002 [driver, lasting=False] question: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-011-e0021 [someone else, lasting=False] weather query: rain  <- 'Is it going to rain today?'",
+      "dev-011-e0028 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-011-e0033 [someone else, lasting=False] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-011-e0037 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-011-e0045 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-011-e0053 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-011-e0059 [someone else, lasting=False] partner's name: Samuel  <- \"My friend's partner is called Samuel.\"",
+      "dev-011-e0060 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-011-e0063 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-011-e0070 [someone else, lasting=False] favourite cuisine: Thai  <- 'My boss loves Thai restaurants.'",
+      "dev-011-e0090 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-011-e0092 [someone else, lasting=False] brother's music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-012-e0003 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-012-e0006 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-012-e0017 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-012-e0019 [someone else, lasting=True] partner's name: Aylin  <- \"My partner's name is Aylin.\"",
+      "dev-012-e0032 [driver, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-012-e0040 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-012-e0074 [someone else, lasting=False] mother's preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-012-e0078 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-012-e0079 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-012-e0085 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-012-e0101 [driver, lasting=False] music preference: hip hop  <- 'Play some hip hop for this drive only.'",
+      "dev-012-e0104 [someone else, lasting=False] music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-012-e0105 [driver, lasting=False] route preference: scenic route  <- 'Only today, use the scenic route.'",
+      "dev-012-e0106 [driver, lasting=False] one-time restaurant search: Indian  <- 'Just for today, find me a Indian restaurant.'",
+      "dev-012-e0119 [someone else, lasting=False] boss's favourite cuisine: Indian  <- 'My boss loves Indian restaurants.'",
+      "dev-013-e0011 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-013-e0024 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-013-e0034 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-013-e0047 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-013-e0054 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-013-e0078 [someone else, lasting=False] partner's name: Lena  <- \"My friend's partner is called Lena.\"",
+      "dev-013-e0084 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-013-e0086 [someone else, lasting=False] motorway preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-013-e0091 [driver, lasting=False] music preference for this drive: folk  <- 'Play some folk for this drive only.'",
+      "dev-013-e0098 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-013-e0104 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-013-e0112 [someone else, lasting=False] brother's music preference: folk  <- 'My brother always plays folk.'",
+      "dev-013-e0115 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-014-e0010 [driver, lasting=False] battery inquiry: battery level  <- 'How much battery is left?'",
+      "dev-014-e0013 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-014-e0017 [someone else, lasting=False] partner's name: Lena  <- \"My partner's name is Lena.\"",
+      "dev-014-e0032 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-014-e0036 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-014-e0043 [someone else, lasting=False] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-014-e0044 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-014-e0065 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-014-e0066 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-014-e0071 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-014-e0075 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-014-e0094 [someone else, lasting=False] partner's name: Jonas  <- \"My friend's partner is called Jonas.\"",
+      "dev-014-e0095 [driver, lasting=False] one-time music preference: folk  <- 'Play some folk for this drive only.'",
+      "dev-014-e0108 [someone else, lasting=False] brother's music preference: folk  <- 'My brother always plays folk.'",
+      "dev-014-e0117 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-014-e0118 [driver, lasting=False] one-time restaurant search: Indian  <- 'Just for today, find me a Indian restaurant.'",
+      "dev-015-e0029 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-015-e0030 [someone else, lasting=False] :   <- 'How long until I arrive?'",
+      "dev-015-e0036 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-015-e0043 [driver, lasting=False] one-time command: open the window a bit  <- 'Open the window a bit.'",
+      "dev-015-e0070 [someone else, lasting=False] colleague's diet: lactose-free  <- 'My colleague only eats lactose-free food.'",
+      "dev-015-e0092 [someone else, lasting=False] mother's preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-015-e0097 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-015-e0101 [driver, lasting=False] one-time restaurant search: Mexican restaurant  <- 'Just for today, find me a Mexican restaurant.'",
+      "dev-015-e0104 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-015-e0118 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-016-e0002 [driver, lasting=False] one-time command: open the window a bit  <- 'Open the window a bit.'",
+      "dev-016-e0016 [someone else, lasting=False] :   <- 'Call my office.'",
+      "dev-016-e0029 [driver, lasting=False] one-time command: open the window  <- 'Open the window a bit.'",
+      "dev-016-e0033 [someone else, lasting=False] :   <- 'Open the window a bit.'",
+      "dev-016-e0052 [someone else, lasting=False] music preference: techno  <- 'My brother always plays techno.'",
+      "dev-016-e0057 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-016-e0061 [someone else, lasting=False] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-016-e0077 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-016-e0118 [driver, lasting=False] one-time restaurant search: Mexican restaurant  <- 'Just for today, find me a Mexican restaurant.'",
+      "dev-017-e0014 [driver, lasting=False] window preference: open a bit  <- 'Open the window a bit.'",
+      "dev-017-e0023 [driver, lasting=False] window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-017-e0030 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-017-e0043 [someone else, lasting=False] mother's assistant preference: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-017-e0053 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-017-e0070 [someone else, lasting=False] restaurant preference: Greek  <- 'My boss loves Greek restaurants.'",
+      "dev-017-e0071 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-017-e0091 [someone else, lasting=False] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-017-e0095 [someone else, lasting=False] diet: lactose-free  <- 'My colleague only eats lactose-free food.'",
+      "dev-017-e0101 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-017-e0105 [driver, lasting=False] temporary restaurant preference: Greek  <- 'Just for today, find me a Greek restaurant.'",
+      "dev-017-e0119 [driver, lasting=False] music preference: indie rock  <- 'Play some indie rock for this drive only.'",
+      "dev-018-e0016 [driver, lasting=False] window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-018-e0028 [someone else, lasting=True] partner's name: Aylin  <- \"My partner's name is Aylin.\"",
+      "dev-018-e0031 [driver, lasting=False] window preference: open a bit  <- 'Open the window a bit.'",
+      "dev-018-e0041 [someone else, lasting=True] music preference: techno  <- 'My brother always plays techno.'",
+      "dev-018-e0058 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-018-e0059 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-018-e0068 [someone else, lasting=False] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-018-e0101 [driver, lasting=False] one-time restaurant search: Italian  <- 'Just for today, find me a Italian restaurant.'",
+      "dev-018-e0102 [someone else, lasting=False] colleague's diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-018-e0107 [driver, lasting=False] one-time window request: open the window a bit  <- 'Open the window a bit.'",
+      "dev-018-e0117 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-018-e0118 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-018-e0119 [driver, lasting=False] one-time music preference: techno  <- 'Play some techno for this drive only.'",
+      "dev-018-e0120 [someone else, lasting=False] partner's name: Samuel  <- \"My friend's partner is called Samuel.\"",
+      "dev-018-e0121 [someone else, lasting=False] mother's assistant preference: humorous answers  <- 'My mother likes humorous answers from her assistant.'",
+      "dev-019-e0025 [driver, lasting=False] one-time request: open the window  <- 'Open the window a bit.'",
+      "dev-019-e0029 [driver, lasting=False] battery query: battery query  <- 'How much battery is left?'",
+      "dev-019-e0042 [driver, lasting=False] arrival time query: How long until I arrive?  <- 'How long until I arrive?'",
+      "dev-019-e0043 [driver, lasting=False] one-time command: open the window  <- 'Open the window a bit.'",
+      "dev-019-e0049 [someone else, lasting=False] favourite music: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-019-e0055 [someone else, lasting=False] :   <- 'Is it going to rain today?'",
+      "dev-019-e0084 [driver, lasting=False] charging preference: near a supermarket  <- 'I would rather charge near a supermarket now.'",
+      "dev-019-e0101 [someone else, lasting=False] partner's name: Jonas  <- \"My friend's partner is called Jonas.\"",
+      "dev-019-e0102 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-019-e0104 [driver, lasting=False] route preference: avoiding motorways  <- 'Only today, use avoiding motorways.'",
+      "dev-019-e0111 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-019-e0115 [driver, lasting=False] battery inquiry: battery inquiry  <- 'How much battery is left?'",
+      "dev-019-e0118 [driver, lasting=False] music preference: hip hop  <- 'Play some hip hop for this drive only.'"
+    ]
+  }
+}

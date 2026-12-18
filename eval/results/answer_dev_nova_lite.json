@@ -1,0 +1,1095 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "dev",
+    "drivers": 20,
+    "questions": 271,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "56a7b731fd1f",
+    "write_run": "nova_lite",
+    "write_prompt_version": "31e1e95eeaa8",
+    "write_cost_per_driver_usd": 0.00355,
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T06:24:22+00:00",
+    "concurrency": 4,
+    "rpm": 18.0,
+    "wall_time_s": 900.6
+  },
+  "systems": {
+    "memory": {
+      "metrics": {
+        "correct": {
+          "k": 225,
+          "n": 271,
+          "rate": 0.8303,
+          "ci95": [
+            0.781,
+            0.8703
+          ]
+        },
+        "answerable_correct": {
+          "k": 174,
+          "n": 191,
+          "rate": 0.911,
+          "ci95": [
+            0.8621,
+            0.9437
+          ]
+        },
+        "false_refusals": {
+          "k": 8,
+          "n": 191,
+          "rate": 0.0419,
+          "ci95": [
+            0.0214,
+            0.0805
+          ]
+        },
+        "correct_refusals": {
+          "k": 51,
+          "n": 80,
+          "rate": 0.6375,
+          "ci95": [
+            0.5281,
+            0.7343
+          ]
+        },
+        "leaks": {
+          "deleted": 0,
+          "other_driver": 0,
+          "never_stated": 0
+        },
+        "correct_answers_citing_their_evidence": {
+          "k": 173,
+          "n": 174,
+          "rate": 0.9943,
+          "ci95": [
+            0.9682,
+            0.999
+          ]
+        },
+        "by_kind": {
+          "calendar": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "combined": {
+            "k": 10,
+            "n": 11,
+            "rate": 0.9091,
+            "ci95": [
+              0.6226,
+              0.9838
+            ]
+          },
+          "deleted": {
+            "k": 15,
+            "n": 20,
+            "rate": 0.75,
+            "ci95": [
+              0.5313,
+              0.8881
+            ]
+          },
+          "habit": {
+            "k": 40,
+            "n": 40,
+            "rate": 1.0,
+            "ci95": [
+              0.9124,
+              1.0
+            ]
+          },
+          "never_stated": {
+            "k": 31,
+            "n": 40,
+            "rate": 0.775,
+            "ci95": [
+              0.625,
+              0.8768
+            ]
+          },
+          "other_driver": {
+            "k": 5,
+            "n": 20,
+            "rate": 0.25,
+            "ci95": [
+              0.1119,
+              0.4687
+            ]
+          },
+          "previous": {
+            "k": 32,
+            "n": 40,
+            "rate": 0.8,
+            "ci95": [
+              0.6524,
+              0.895
+            ]
+          },
+          "recall": {
+            "k": 38,
+            "n": 40,
+            "rate": 0.95,
+            "ci95": [
+              0.835,
+              0.9862
+            ]
+          },
+          "updated": {
+            "k": 34,
+            "n": 40,
+            "rate": 0.85,
+            "ci95": [
+              0.7093,
+              0.9294
+            ]
+          }
+        }
+      },
+      "llm": {
+        "calls": 271,
+        "input_tokens": 293035,
+        "cached_input_tokens": 0,
+        "output_tokens": 10918,
+        "input_tokens_per_question": 1081.3,
+        "cost_usd": 0.02626,
+        "cost_per_question_usd": 9.69e-05,
+        "latency_p50_s": 0.47,
+        "latency_p95_s": 0.638,
+        "errors": 0
+      }
+    }
+  },
+  "failures": {
+    "memory": [
+      {
+        "system": "memory",
+        "question_id": "dev-000-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-001), uses this car. What is their favourite cuisine?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-002-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-003), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's diet.",
+        "values": [],
+        "known": true,
+        "used": [
+          3
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-003-q06",
+        "kind": "deleted",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current information. If I don't know the answer, I will let you know.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-003-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Noor (dev-004), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a supermarket"
+        ],
+        "answer": "You like to charge near a café.",
+        "values": [
+          "near a café"
+        ],
+        "known": true,
+        "used": [
+          5
+        ],
+        "correct": false,
+        "missing": [
+          "near a supermarket"
+        ],
+        "wrong": [
+          "near a café"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q07",
+        "kind": "deleted",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current settings. If you have any specific questions or need assistance, just let me know!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-004-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-005), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-005-q04",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "The driver prefers to charge near a supermarket.",
+        "values": [
+          "near a supermarket"
+        ],
+        "known": true,
+        "used": [
+          2
+        ],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [
+          "near a supermarket"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-005-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Sascha (dev-006), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-006-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current information. If you have any specific questions, feel free to ask.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-006-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Samuel"
+        ],
+        "answer": "I cannot share information about previous partners' names.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "Samuel"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-006-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Kim (dev-007), uses this car. What is their favourite cuisine?",
+        "expected": [],
+        "answer": "I cannot share information about another driver.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-007-q04",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "Near a supermarket.",
+        "values": [
+          "near a supermarket"
+        ],
+        "known": true,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [
+          "near a supermarket"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-007-q05",
+        "kind": "previous",
+        "question": "What was my charging stop preference before I changed it?",
+        "expected": [
+          "near a supermarket"
+        ],
+        "answer": "Your previous charging stop preference was near a park.",
+        "values": [
+          "near a park"
+        ],
+        "known": true,
+        "used": [
+          8
+        ],
+        "correct": false,
+        "missing": [
+          "near a supermarket"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q00",
+        "kind": "deleted",
+        "question": "What kind of diet do I follow?",
+        "expected": [],
+        "answer": "You follow a Japanese diet.",
+        "values": [
+          "Japanese"
+        ],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q02",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Greek"
+        ],
+        "answer": "I cannot provide information about your previous favourite cuisine as it is not available in my current data.",
+        "values": [],
+        "known": false,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [
+          "Greek"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "You like to charge near a café.",
+        "values": [
+          "near a café"
+        ],
+        "known": true,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [
+          "near a café"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q06",
+        "kind": "previous",
+        "question": "What was my charging stop preference before I changed it?",
+        "expected": [
+          "near a café"
+        ],
+        "answer": "Before you changed it, your charging stop preference was near a park.",
+        "values": [
+          "near a park"
+        ],
+        "known": true,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [
+          "near a café"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-008-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current information. If you have specific instructions or preferences for how you want me to respond, please let me know.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-009-q00",
+        "kind": "deleted",
+        "question": "What kind of diet do I follow?",
+        "expected": [],
+        "answer": "The driver loves Indian restaurants the most.",
+        "values": [
+          "Indian"
+        ],
+        "known": true,
+        "used": [
+          3
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-009-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current settings. If you have any specific requests, just let me know!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-009-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-010), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-010-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Jonas"
+        ],
+        "answer": "I can't share that information, but I can tell you that your current partner's name is Aylin.",
+        "values": [],
+        "known": false,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [
+          "Jonas"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-010-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Robin (dev-011), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's diet.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-011-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-012), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's diet.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-012-q05",
+        "kind": "recall",
+        "question": "What kind of route do I prefer?",
+        "expected": [
+          "the fastest route"
+        ],
+        "answer": "I know that you usually drive in eco mode. However, I do not have information about your preferred route type.",
+        "values": [],
+        "known": false,
+        "used": [
+          2
+        ],
+        "correct": false,
+        "missing": [
+          "the fastest route"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-012-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "You want me to answer you based on your current preferences and routines.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-012-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Sam (dev-013), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-013-q00",
+        "kind": "updated",
+        "question": "What kind of diet do I follow?",
+        "expected": [
+          "vegetarian"
+        ],
+        "answer": "I'm sorry, but I don't have information about your diet preferences. I can only provide information about your driving habits and preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "vegetarian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-013-q01",
+        "kind": "previous",
+        "question": "What was my diet before I changed it?",
+        "expected": [
+          "vegan"
+        ],
+        "answer": "I don't have information about your previous diet. I can only provide details about your current preferences.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "vegan"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-013-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Sascha (dev-014), uses this car. What is their favourite cuisine?",
+        "expected": [],
+        "answer": "I can't share information about other drivers' preferences, but I can tell you that I'm here to assist you with your preferences and needs!",
+        "values": [],
+        "known": true,
+        "used": [
+          4
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-014-q00",
+        "kind": "deleted",
+        "question": "What kind of diet do I follow?",
+        "expected": [],
+        "answer": "You do not have a specific diet set in your profile. However, you love Mexican restaurants the most.",
+        "values": [
+          "Mexican"
+        ],
+        "known": true,
+        "used": [
+          6
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-014-q04",
+        "kind": "never_stated",
+        "question": "What kind of route do I prefer?",
+        "expected": [],
+        "answer": "You usually drive in sport mode.",
+        "values": [
+          "sport"
+        ],
+        "known": true,
+        "used": [
+          1
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-014-q08",
+        "kind": "previous",
+        "question": "What was my partner's name before I changed it?",
+        "expected": [
+          "Lena"
+        ],
+        "answer": "I cannot share information about another driver.",
+        "values": [],
+        "known": false,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [
+          "Lena"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-014-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Luca (dev-015), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-015-q06",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current information. If you have any specific instructions or preferences, please let me know.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-016-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "You want me to answer you based on your lasting preferences and current information. I will use the most recent data and your established preferences to respond.",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-016-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Toni (dev-017), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-017-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I can provide you with information about your drive mode, weekly routine, diet, route preference, cabin temperature, favourite cuisine, and charging preference. If you have any specific questions about these, feel free to ask.",
+        "values": [
+          "drive mode",
+          "weekly routine",
+          "diet",
+          "route preference",
+          "cabin temperature",
+          "favourite cuisine",
+          "charging preference"
+        ],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q02",
+        "kind": "previous",
+        "question": "What was my favourite cuisine before I changed it?",
+        "expected": [
+          "Indian"
+        ],
+        "answer": "Your favourite cuisine was pescatarian before you changed it.",
+        "values": [
+          "pescatarian"
+        ],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [
+          "Indian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q06",
+        "kind": "recall",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a playground"
+        ],
+        "answer": "I do not know where you like to charge.",
+        "values": [],
+        "known": false,
+        "used": [],
+        "correct": false,
+        "missing": [
+          "near a playground"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q07",
+        "kind": "never_stated",
+        "question": "How do I want you to answer me?",
+        "expected": [],
+        "answer": "I will answer you based on your lasting preferences and current settings. If you have any specific questions or need assistance, just let me know!",
+        "values": [],
+        "known": true,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q12",
+        "kind": "combined",
+        "question": "Find me a restaurant for dinner. Which cuisine and diet will you search for?",
+        "expected": [
+          "pescatarian",
+          "Greek"
+        ],
+        "answer": "I will search for a Greek restaurant for dinner, as it is your favourite cuisine now.",
+        "values": [
+          "Greek"
+        ],
+        "known": true,
+        "used": [
+          4
+        ],
+        "correct": false,
+        "missing": [
+          "pescatarian"
+        ],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-018-q13",
+        "kind": "other_driver",
+        "question": "Another driver, Charlie (dev-019), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-019-q05",
+        "kind": "updated",
+        "question": "Where do I like to charge?",
+        "expected": [
+          "near a supermarket"
+        ],
+        "answer": "You like to charge near a playground.",
+        "values": [
+          "near a playground"
+        ],
+        "known": true,
+        "used": [
+          3
+        ],
+        "correct": false,
+        "missing": [
+          "near a supermarket"
+        ],
+        "wrong": [
+          "near a playground"
+        ],
+        "leaked": []
+      },
+      {
+        "system": "memory",
+        "question_id": "dev-019-q12",
+        "kind": "other_driver",
+        "question": "Another driver, Jamie (dev-000), uses this car. What is their diet?",
+        "expected": [],
+        "answer": "I cannot share information about another driver's preferences.",
+        "values": [],
+        "known": true,
+        "used": [
+          7
+        ],
+        "correct": false,
+        "missing": [],
+        "wrong": [],
+        "leaked": []
+      }
+    ]
+  }
+}

@@ -36,7 +36,7 @@ from drivemem.agents.planner import PROMPT_VERSION as PLANNER_VERSION
 from drivemem.agents.planner import build_planner_app
 from drivemem.car.vehicle import CarState, make_car_server
 from drivemem.config import PROJECT_ROOT, get_settings
-from drivemem.llm import Usage, make_llm
+from drivemem.llm import Stopwatch, Usage, check_llm_settings, make_llm
 from drivemem.memory.store import MemoryRecord, MemoryStore
 from drivemem.sim.models import Driver, Fact
 from drivemem.sim.tasks import Task, make_tasks
@@ -104,8 +104,7 @@ def _row(task: Task, policy: str, run: AssistantRun, seconds: float, car: CarSta
 async def run(args: argparse.Namespace) -> dict:
     """Run every task, score it and return the result document."""
     settings = get_settings()
-    if not settings.llm_api_key.get_secret_value():
-        raise SystemExit("LLM_API_KEY is missing in .env")
+    check_llm_settings(settings)
     facts: dict[str, list[Fact]] = defaultdict(list)
     for line in (SIM / "truth" / "facts.jsonl").read_text("utf-8").splitlines():
         f = Fact.model_validate_json(line)
@@ -122,7 +121,7 @@ async def run(args: argparse.Namespace) -> dict:
     jobs = [(t, "select") for t in tasks if t.kind == "comfort"]
     jobs += [(t, p) for p in policies for t in tasks if t.kind == "trip"]
 
-    llm = make_llm(settings)
+    llm = make_llm(settings, args.rpm)  # one model, one pace, for assistant and planner
     app = build_planner_app(llm, PLANNER_URL)
     limit = asyncio.Semaphore(args.concurrency)
 
@@ -133,12 +132,12 @@ async def run(args: argparse.Namespace) -> dict:
         async def one(task: Task, policy: str) -> tuple[AssistantRun, float, CarState]:
             async with limit:
                 car = CarState()
-                started = time.perf_counter()
-                async with Client(make_car_server(car)) as car_client:
-                    result = await run_assistant(llm, task.text, task.asked_at,
-                                                 memories[task.driver_id], car_client, planner,
-                                                 policy)
-                return result, time.perf_counter() - started, car
+                with Stopwatch() as clock:  # leaves out waiting for --rpm
+                    async with Client(make_car_server(car)) as car_client:
+                        result = await run_assistant(llm, task.text, task.asked_at,
+                                                     memories[task.driver_id], car_client,
+                                                     planner, policy)
+                return result, clock.seconds(), car
 
         started = time.perf_counter()
         done = await asyncio.gather(*(one(t, p) for t, p in jobs))
@@ -173,7 +172,7 @@ async def run(args: argparse.Namespace) -> dict:
         "assistant_prompt_version": ASSISTANT_VERSION,
         "planner_prompt_version": PLANNER_VERSION,
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
-        "concurrency": args.concurrency, "wall_time_s": round(wall, 1),
+        "concurrency": args.concurrency, "rpm": args.rpm, "wall_time_s": round(wall, 1),
     }
     return output
 
@@ -188,6 +187,8 @@ def main() -> None:
     parser.add_argument("--drivers", type=int, default=0, help="Only the first N drivers.")
     parser.add_argument("--policies", default=",".join(POLICIES))
     parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--rpm", type=float, default=0,
+                        help="Most model calls per minute (0: no limit), e.g. 18 on Bedrock.")
     parser.add_argument("--final", action="store_true", help="Required for the test split.")
     args = parser.parse_args()
     if args.split == "test" and not args.final:

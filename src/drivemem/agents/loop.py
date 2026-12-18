@@ -1,5 +1,6 @@
 """The tool loop both agents use: the model calls tools until it answers, built with LangGraph."""
 
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Annotated, Any, TypedDict
@@ -14,6 +15,9 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from drivemem.llm import Usage
+
+# Some models (Amazon Nova) wrap their answer in tags or add <thinking> text.
+_MODEL_TAGS = re.compile(r"<thinking>.*?</thinking>|</?response>", re.DOTALL)
 
 
 class LoopState(TypedDict):
@@ -33,10 +37,11 @@ class LoopResult:
 
     @property
     def final_text(self) -> str:
-        """The model's last message without tool calls (its answer)."""
+        """The model's last message without tool calls (its answer), as plain text: without
+        reasoning blocks or the tags some models put around the answer."""
         for m in reversed(self.messages):
             if isinstance(m, AIMessage) and not m.tool_calls:
-                return str(m.content)
+                return _MODEL_TAGS.sub("", m.text).strip()
         return ""
 
 

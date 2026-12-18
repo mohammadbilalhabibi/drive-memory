@@ -1,0 +1,142 @@
+{
+  "run": {
+    "name": "screen_nova2_lite",
+    "split": "dev",
+    "drivers": 3,
+    "model": "eu.amazon.nova-2-lite-v1:0",
+    "prompt_version": "31e1e95eeaa8",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-18T04:43:04+00:00",
+    "concurrency": 3,
+    "rpm": 18.0,
+    "wall_time_s": 294.5
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 21,
+      "n": 21,
+      "rate": 1.0,
+      "ci95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "ci95": [
+          0.7575,
+          1.0
+        ]
+      },
+      "signal": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci95": [
+          0.4385,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.3543
+      ]
+    },
+    "old_versions_kept": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6457,
+        1.0
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "active_memories": {
+      "correct": 21,
+      "total": 21
+    },
+    "precision": {
+      "k": 21,
+      "n": 21,
+      "rate": 1.0,
+      "ci95": [
+        0.8454,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci95": [
+        0.7961,
+        1.0
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 89,
+    "added": 24,
+    "updated": 6,
+    "deleted": 3,
+    "skipped": 0,
+    "rejected": 0,
+    "filtered": 0,
+    "redirected": 0,
+    "merged": 1,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 89,
+    "input_tokens": 161834,
+    "cached_input_tokens": 0,
+    "output_tokens": 3280,
+    "cost_usd": 0.08122,
+    "cost_per_chat_message_usd": 0.0009126,
+    "latency_p50_s": 0.404,
+    "latency_p95_s": 0.673,
+    "prices_per_million": [
+      0.429,
+      0.10725,
+      3.597
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [],
+    "not_learned_by_day_14": [],
+    "stale_facts": [],
+    "old_versions_lost": [],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": []
+  }
+}

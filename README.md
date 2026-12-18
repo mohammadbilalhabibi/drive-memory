@@ -71,10 +71,11 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
   JSON-RPC requests (A2A 1.0). A request carries structured data: destination, wanted stops
   and the shared preferences. The reply is a plan as data, and code checks that every route
   and place id in it exists.
-- **What leaves the car is decided per trip.** The assistant names memories by number. Code
-  turns the numbers into the text that is sent, refuses old versions, keeps memories learned
-  from car sensors or the calendar inside the car whatever the model asks, and records
-  exactly what was sent.
+- **What leaves the car is decided per trip.** The assistant names memories by number, at most
+  one for each purpose: route, place to charge, diet and favourite cuisine. Code turns the
+  numbers into the text that is sent, refuses old versions and memories for a stop the driver
+  did not ask for, keeps memories learned from car sensors or the calendar inside the car
+  whatever the model asks, and records exactly what was sent.
 - In the evaluation the planner runs in the same process, but is called with real HTTP
   requests, so the same code works with the planner on another server.
 
@@ -119,12 +120,15 @@ browser --> FastAPI
 ## Results: routing chat messages (178 distinct development messages)
 
 <!-- TABLE:route -->
-| Run | Messages routed right | remember | question | action | Sent to the agent by mistake | Cost per 1,000 messages | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|
-| v1 | 92.1% (164/178) | 102/114 | 38/39 | 24/25 | 13 | $0.035 | 0.6 s / 1.7 s |
-| v2 | 96.1% (171/178) | 107/114 | 39/39 | 25/25 | 7 | $0.043 | 0.7 s / 1.0 s |
-| v3 | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.8 s / 1.1 s |
-| v3_repeat | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.7 s / 1.0 s |
+| Run | Model | Messages routed right | remember | question | action | Sent to the agent by mistake | Cost per 1,000 messages | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| nova2_lite | Nova 2 Lite | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.587 | 0.4 s / 0.5 s |
+| nova_lite | Nova Lite | 98.9% (176/178) | 114/114 | 37/39 | 25/25 | 1 | $0.055 | 0.3 s / 0.4 s |
+| nova_micro | Nova Micro | 96.1% (171/178) | 109/114 | 38/39 | 24/25 | 4 | $0.032 | 0.3 s / 0.4 s |
+| v1 | gpt-4o-mini | 92.1% (164/178) | 102/114 | 38/39 | 24/25 | 13 | $0.035 | 0.6 s / 1.7 s |
+| v2 | gpt-4o-mini | 96.1% (171/178) | 107/114 | 39/39 | 25/25 | 7 | $0.043 | 0.7 s / 1.0 s |
+| v3 | gpt-4o-mini | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.8 s / 1.1 s |
+| v3_repeat | gpt-4o-mini | 100.0% (178/178) | 114/114 | 39/39 | 25/25 | 0 | $0.048 | 0.7 s / 1.0 s |
 <!-- /TABLE:route -->
 
 Each distinct message of the development drivers is routed once: preference statements,
@@ -170,13 +174,18 @@ Run `v4_repeat`, 40 trips:
 Prompt versions, with the assistant choosing what to share (20 car set-ups, 40 trips each):
 
 <!-- TABLE:agent_runs -->
-| Run | Car set up right | Music invented | Trip done right | Needed preferences sent | Trips with unneeded memories sent | Sensor memories stopped by code | Unrequested car changes on trips |
-|---|---|---|---|---|---|---|---|
-| v1 | 60.0% (12/20) | 40.0% (8/20) | 55.0% (22/40) | 69.3% (79/114) | 100.0% (40/40) | no guard yet | 87.5% (35/40) |
-| v2 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 27.5% (11/40) | no guard yet | 80.0% (32/40) |
-| v3 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 15 | 30.0% (12/40) |
-| v4 | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 12 | 0.0% (0/40) |
-| v4_repeat | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 14 | 0.0% (0/40) |
+| Run | Model | Car set up right | Music invented | Trip done right | Needed preferences sent | Trips with unneeded memories sent | Sensor memories stopped by code | Unrequested car changes on trips |
+|---|---|---|---|---|---|---|---|---|
+| nova2_lite | Nova 2 Lite | 90.0% (18/20) | 0.0% (0/20) | 70.0% (28/40) | 89.5% (102/114) | 30.0% (12/40) | 6 | 0.0% (0/40) |
+| nova_lite | Nova Lite | 85.0% (17/20) | 0.0% (0/20) | 62.5% (25/40) | 79.0% (90/114) | 30.0% (12/40) | 26 | 0.0% (0/40) |
+| nova_lite_tuned | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 86.0% (98/114) | 2.5% (1/40) | 22 | 0.0% (0/40) |
+| nova_lite_tuned2 | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 91.2% (104/114) | 0.0% (0/40) | 17 | 0.0% (0/40) |
+| nova_lite_tuned3 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 7 | 2.5% (1/40) |
+| v1 | gpt-4o-mini | 60.0% (12/20) | 40.0% (8/20) | 55.0% (22/40) | 69.3% (79/114) | 100.0% (40/40) | no guard yet | 87.5% (35/40) |
+| v2 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 27.5% (11/40) | no guard yet | 80.0% (32/40) |
+| v3 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 15 | 30.0% (12/40) |
+| v4 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 12 | 0.0% (0/40) |
+| v4_repeat | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 14 | 0.0% (0/40) |
 <!-- /TABLE:agent_runs -->
 
 What it shows:
@@ -210,16 +219,20 @@ wording and are kept for the final measurement.
 ## Results: answering questions (20 development drivers, 271 questions)
 
 <!-- TABLE:answer -->
-| Run | System | Correct | Answerable correct | Correct refusals | Leaked: deleted / never stated / other driver | Input tokens per question | Cost per 1,000 questions | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|---|
-| v1 | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.45 s |
-| v1 | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.95 s / 1.21 s |
-| v1 | Full history in the prompt | 86.7% (235/271) | 83.2% (159/191) | 95.0% (76/80) | 1 / 3 / 0 | 3,408 | $0.440 | 1.06 s / 1.98 s |
-| v1 | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
-| v1_repeat | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.33 s |
-| v1_repeat | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.93 s / 1.27 s |
-| v1_repeat | Full history in the prompt | 86.4% (234/271) | 83.2% (159/191) | 93.8% (75/80) | 1 / 4 / 0 | 3,408 | $0.347 | 1.00 s / 2.00 s |
-| v1_repeat | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
+| Run | Model | System | Correct | Answerable correct | Correct refusals | Leaked: deleted / never stated / other driver | Input tokens per question | Cost per 1,000 questions | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|---|
+| nova2_lite | Nova 2 Lite | Memory (this project) | 84.1% (228/271) | 86.9% (166/191) | 77.5% (62/80) | 0 / 0 / 0 | 1,527 | $0.931 | 0.71 s / 1.03 s |
+| nova_lite | Nova Lite | Memory (this project) | 83.0% (225/271) | 91.1% (174/191) | 63.7% (51/80) | 0 / 0 / 0 | 1,081 | $0.097 | 0.47 s / 0.64 s |
+| nova_lite_tuned | Nova Lite | Memory (this project) | 92.2% (250/271) | 99.5% (190/191) | 75.0% (60/80) | 0 / 0 / 0 | 1,224 | $0.108 | 0.47 s / 0.70 s |
+| nova_lite_tuned2 | Nova Lite | Memory (this project) | 98.5% (267/271) | 99.5% (190/191) | 96.2% (77/80) | 0 / 0 / 0 | 1,305 | $0.114 | 0.46 s / 0.61 s |
+| v1 | gpt-4o-mini | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.45 s |
+| v1 | gpt-4o-mini | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.95 s / 1.21 s |
+| v1 | gpt-4o-mini | Full history in the prompt | 86.7% (235/271) | 83.2% (159/191) | 95.0% (76/80) | 1 / 3 / 0 | 3,408 | $0.440 | 1.06 s / 1.98 s |
+| v1 | gpt-4o-mini | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
+| v1_repeat | gpt-4o-mini | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.33 s |
+| v1_repeat | gpt-4o-mini | Perfect memory (from the truth) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 684 | $0.118 | 0.93 s / 1.27 s |
+| v1_repeat | gpt-4o-mini | Full history in the prompt | 86.4% (234/271) | 83.2% (159/191) | 93.8% (75/80) | 1 / 4 / 0 | 3,408 | $0.347 | 1.00 s / 2.00 s |
+| v1_repeat | gpt-4o-mini | No memory | 29.5% (80/271) | 0.0% (0/191) | 100.0% (80/80) | 0 / 0 / 0 | 372 | $0.068 | 0.89 s / 1.19 s |
 <!-- /TABLE:answer -->
 
 <!-- TABLE:answer_kinds -->
@@ -264,20 +277,24 @@ What it shows:
 ## Results: write path on the 20 development drivers
 
 <!-- TABLE:write -->
-| Run | Current facts found | Learned by day 14 | Stale facts | Old versions kept | Deleted facts still stored | False memories | Precision | Cost (20 drivers) | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|---|---|
-| v1 | 92.1% (129/140) | 83.0% (83/100) | 6.0% (3/50) | 80.0% (40/50) | 15.0% (3/20) | 4 | 94.2% (129/137) | $0.064 | 0.64 s / 1.13 s |
-| v2 | 99.3% (139/140) | 98.0% (98/100) | 8.0% (4/50) | 92.0% (46/50) | 0.0% (0/20) | 11 | 90.3% (139/154) | $0.082 | 0.71 s / 1.35 s |
-| v3 | 97.1% (136/140) | 99.0% (99/100) | 8.0% (4/50) | 92.0% (46/50) | 0.0% (0/20) | 0 | 97.1% (136/140) | $0.085 | 0.72 s / 1.33 s |
-| v4 | 100.0% (140/140) | 100.0% (100/100) | 0.0% (0/50) | 100.0% (50/50) | 0.0% (0/20) | 0 | 100.0% (140/140) | $0.088 | 0.70 s / 1.27 s |
-| v4_repeat | 99.3% (139/140) | 100.0% (100/100) | 2.0% (1/50) | 98.0% (49/50) | 0.0% (0/20) | 0 | 99.3% (139/140) | $0.088 | 0.69 s / 1.29 s |
+| Run | Model | Current facts found | Learned by day 14 | Stale facts | Old versions kept | Deleted facts still stored | False memories | Precision | Cost (20 drivers) | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| nova2_lite | Nova 2 Lite | 90.7% (127/140) | 90.0% (90/100) | 12.0% (6/50) | 78.0% (39/50) | 0.0% (0/20) | 0 | 95.5% (127/133) | $0.522 | 0.55 s / 0.86 s |
+| nova_lite | Nova Lite | 93.6% (131/140) | 92.0% (92/100) | 10.0% (5/50) | 80.0% (40/50) | 0.0% (0/20) | 0 | 96.3% (131/136) | $0.071 | 0.56 s / 0.65 s |
+| nova_lite_tuned | Nova Lite | 100.0% (140/140) | 98.0% (98/100) | 0.0% (0/50) | 98.0% (49/50) | 0.0% (0/20) | 0 | 97.9% (140/143) | $0.081 | 0.58 s / 0.72 s |
+| v1 | gpt-4o-mini | 92.1% (129/140) | 83.0% (83/100) | 6.0% (3/50) | 80.0% (40/50) | 15.0% (3/20) | 4 | 94.2% (129/137) | $0.064 | 0.64 s / 1.13 s |
+| v2 | gpt-4o-mini | 99.3% (139/140) | 98.0% (98/100) | 8.0% (4/50) | 92.0% (46/50) | 0.0% (0/20) | 11 | 90.3% (139/154) | $0.082 | 0.71 s / 1.35 s |
+| v3 | gpt-4o-mini | 97.1% (136/140) | 99.0% (99/100) | 8.0% (4/50) | 92.0% (46/50) | 0.0% (0/20) | 0 | 97.1% (136/140) | $0.085 | 0.72 s / 1.33 s |
+| v4 | gpt-4o-mini | 100.0% (140/140) | 100.0% (100/100) | 0.0% (0/50) | 100.0% (50/50) | 0.0% (0/20) | 0 | 100.0% (140/140) | $0.088 | 0.70 s / 1.27 s |
+| v4_repeat | gpt-4o-mini | 99.3% (139/140) | 100.0% (100/100) | 2.0% (1/50) | 98.0% (49/50) | 0.0% (0/20) | 0 | 99.3% (139/140) | $0.088 | 0.69 s / 1.29 s |
 <!-- /TABLE:write -->
 
-Model: gpt-4o-mini. Each run replays 8 simulated weeks per driver (576 chat messages in total).
+Runs v1-v4 use gpt-4o-mini; the Nova runs use Amazon Bedrock (see the model choice below).
+Each run replays 8 simulated weeks per driver (576 chat messages in total).
 Scoring is done by code, with no LLM judge, against the hidden truth of the simulation
 (`src/drivemem/scoring.py`). "Learned by day 14" looks at the store in the middle of the
 replay, because a fact that is never learned and later deleted looks correct at the end.
-Costs use OpenAI's list prices. The table is generated by `scripts/make_tables.py`.
+Costs use the provider's list prices. The table is generated by `scripts/make_tables.py`.
 
 **These are development numbers: the prompt and rules were tuned on these drivers.** The 30
 test drivers use different sentence wording and are kept for the final measurement.
@@ -299,6 +316,58 @@ test drivers use different sentence wording and are kept for the final measureme
 5. **The same run twice is not the same result.** v4 and v4_repeat use the same prompt and
    data; they differ by one fact, even at temperature 0.
 
+## Results: choosing the model on Amazon Bedrock
+
+The demo runs on AWS, so the models were also measured on Amazon Bedrock (eu-central-1, EU
+inference profiles), with the same development data and the same scoring code. The rows named
+`nova_*` in the tables above are these runs; in the agent runs the assistant and the planner
+use the same model. This account may make 20 model calls per minute, so the evaluations wait
+for a free slot at 18 calls per minute (`--rpm 18`). The latencies leave out that waiting.
+
+1. **Screening.** Routing: Nova Micro 171/178, Nova Lite 176/178, Nova 2 Lite 178/178. Memory
+   writing for the first 3 drivers: Nova Micro 19/21 facts, both other models 21/21. Nova
+   Micro was dropped.
+2. **With the prompts tuned for gpt-4o-mini, both Nova models were clearly worse** (rows
+   `nova_lite` and `nova2_lite`): 131 and 127 of 140 current facts, 225 and 228 of 271
+   answers, 25 and 28 of 40 trips. Nova 2 Lite cost 7 to 11 times as much as Nova Lite and
+   was not better, so the tuning went into Nova Lite.
+3. **Nova follows the field descriptions, not the system prompt.** For structured output Nova
+   is made to call a tool, and it followed the short description of each field far more than
+   the rules in the prompt. It marked "I would rather charge near X now" as a one-time wish
+   and the driver's own partner as "someone else", although the prompt said otherwise. With
+   the rules also in the field descriptions (`nova_lite_tuned`), memory writing found 140/140
+   current facts with no stale fact.
+4. **Correct refusals failed on a technicality.** In 10 correct "I cannot share that" answers,
+   Nova left out the two empty lists that go with them, and the reply failed validation. Code
+   now reads missing lists as empty. With that and a rule for questions about what the driver
+   wants (`nova_lite_tuned2`, same memories): 267/271 answers, 77/80 refusals, no leak.
+5. **A list to fill in was too open; one field per purpose fixed it.** Asked for the numbers of
+   the memories the planner needs, Nova Lite kept leaving out the favourite cuisine or the diet,
+   even when the prompt named both. Since `nova_lite_tuned3`, plan_trip has one field per
+   purpose (route, place to charge, diet, cuisine), and code drops a memory for a stop the
+   driver did not ask for. All 20 car set-ups and 40 trips were right, with no unneeded memory
+   sent. On 1 trip it also set the temperature and drive mode. In `nova_lite_tuned2`, Bedrock
+   returned a model error once for the planner, and that trip failed.
+6. **Cost is about the same as gpt-4o-mini, not lower.** Nova Lite costs about half as much per
+   token, but its prompts are longer (tool definitions) and were not cached: $0.081 for the
+   20 drivers' memories (gpt-4o-mini v4: $0.088), $0.114 per 1,000 questions ($0.118) and
+   about $0.0009 per trip ($0.0008). The gain is on the AWS side: the server needs no API key
+   (its IAM role signs the calls), requests stay in EU regions, and AWS credits pay for them.
+   Nova Lite answered faster (p50 0.46 s per question, 4.3 s per trip), but the gpt-4o-mini
+   runs ran more tasks in parallel, without waiting, so the times are not a fair comparison.
+7. **What was not measured.** The gpt-4o-mini rows come from the older prompts and the older
+   trip tool; they could not be rerun because the OpenAI key had expired. Whether the changes
+   help or hurt gpt-4o-mini is open. Until `nova_lite_tuned3`, a recorded prompt version
+   covered only the system prompt, not the field descriptions, so `nova_lite` and
+   `nova_lite_tuned` show the same write prompt version although their field descriptions
+   differ. The routing prompt was not tuned for Nova Lite.
+
+**These are development numbers: Nova Lite went through four prompt versions on these 20
+drivers.** The test drivers are kept for the final measurement.
+
+**Decision:** the demo uses Nova Lite on Bedrock for every step: routing, memory writing,
+answers, the assistant and the trip planner.
+
 ## Run
 
 ```powershell
@@ -308,15 +377,20 @@ python -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-The tests need no API key. To measure the write path with a real LLM, copy `.env.example` to
-`.env`, add a key, then:
+The tests need no API key. To measure with a real model, copy `.env.example` to `.env`. It is
+set up for Nova Lite on Amazon Bedrock: sign in with `aws login` (see
+[docs/aws_setup.md](docs/aws_setup.md)) and put your profile name in `AWS_PROFILE`. For an OpenAI-compatible API instead, set
+`LLM_PROVIDER=openai`, the model, its prices and `LLM_API_KEY`. Then:
 
 ```powershell
-.venv\Scripts\python eval\run_write_eval.py --name my_run --drivers 2
-.venv\Scripts\python eval\run_answer_eval.py --name my_run --write-run my_run --drivers 2
-.venv\Scripts\python eval\run_agent_eval.py --name my_run --write-run my_run --drivers 2
+.venv\Scripts\python eval\run_write_eval.py --name my_run --drivers 2 --rpm 18
+.venv\Scripts\python eval\run_answer_eval.py --name my_run --write-run my_run --drivers 2 --rpm 18
+.venv\Scripts\python eval\run_agent_eval.py --name my_run --write-run my_run --drivers 2 --rpm 18
 .venv\Scripts\python scripts\make_tables.py
 ```
+
+`--rpm 18` keeps under a limit of 20 model calls per minute (a new AWS account's Bedrock limit);
+leave it out where the limit is higher.
 
 To use the web page, add a `JWT_SECRET` (at least 32 random characters, for example from
 `python -c "import secrets; print(secrets.token_urlsafe(48))"`) and a `DEMO_PASSWORD` (at least
