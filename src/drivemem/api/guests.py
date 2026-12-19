@@ -10,15 +10,15 @@ import asyncio
 import json
 import secrets
 import uuid
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel
 from sqlalchemy import DateTime, String, delete, func, select
-from sqlalchemy.ext.asyncio import async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import Mapped, mapped_column
 
-from drivemem.api.accounts import ApiBase, UsageRow
+from drivemem.api.accounts import ERASED_GUESTS, ApiBase, UsageRow
 from drivemem.config import Settings
 from drivemem.memory.store import MemoryRecord, MemoryStore
 from drivemem.schema import Event, EventKind
@@ -143,13 +143,30 @@ class Guests:
                 select(GuestRow.expires_at).where(GuestRow.driver_id == driver_id))
 
     async def remove_expired(self, now: datetime) -> list[str]:
-        """Erase every guest whose time is over (memories, events, message counts)."""
+        """Erase every guest whose time is over (memories, events, message counts). Today's
+        message count moves to the row of erased guests, so the daily total stays right."""
         async with self._sessions() as session:
             ended = list(await session.scalars(
                 select(GuestRow.driver_id).where(GuestRow.expires_at <= now)))
         for driver_id in ended:
             await self.store.driver(driver_id).erase(at=now, requested_by="guest session ended")
             async with self._sessions.begin() as session:
+                await _keep_todays_count(session, driver_id, now.date())
                 await session.execute(delete(UsageRow).where(UsageRow.driver_id == driver_id))
                 await session.execute(delete(GuestRow).where(GuestRow.driver_id == driver_id))
         return ended
+
+
+async def _keep_todays_count(session: AsyncSession, driver_id: str, today: date) -> None:
+    """Add a guest's messages of today to the erased guests' row; earlier days count for no
+    limit, so their rows go."""
+    sent = await session.scalar(select(UsageRow.messages).where(
+        UsageRow.driver_id == driver_id, UsageRow.day == today))
+    if sent:
+        row = await session.get(UsageRow, (ERASED_GUESTS, today), with_for_update=True)
+        if row is None:
+            session.add(UsageRow(driver_id=ERASED_GUESTS, day=today, messages=sent))
+        else:
+            row.messages += sent
+    await session.execute(delete(UsageRow).where(UsageRow.driver_id == ERASED_GUESTS,
+                                                 UsageRow.day < today))

@@ -7,15 +7,126 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
-**Status:** stage 6 of 7, in progress. Memories are written, questions are answered from them,
-and the assistant acts: it controls a simulated car over MCP and plans trips with a second agent
-over A2A, sending that agent only the memories the trip needs. A web page and API with login let
-a driver chat and view, correct and delete their memories (GraphQL). It runs in Docker, with
-guest sessions, and live on AWS in Frankfurt with Amazon Nova Lite:
-**https://18-197-196-24.sslip.io** (start with the example driver or as a new driver; guests
-and messages have daily limits). See [docs/PLAN.md](docs/PLAN.md).
+**Status:** stage 6 of 7 (AWS): the demo is live; still open are the real costs from the AWS
+bill and a test that `terraform destroy` removes everything. Memories are written, questions
+are answered from them, and the assistant acts: it controls a simulated car over MCP (Model
+Context Protocol, a standard way to give an agent tools) and plans trips with a second agent
+over A2A (the Agent2Agent protocol, a standard way for one agent to call another), sending
+that agent only the memories the trip needs. A web
+page and API with login let a driver chat and view, correct and delete their memories
+(GraphQL). It runs in Docker, with guest sessions, and live on AWS in Frankfurt with Amazon
+Nova Lite: **https://18-197-196-24.sslip.io** (see [Live demo](#live-demo)). The stages and
+what was learned in each: [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
+
+## Live demo
+
+**https://18-197-196-24.sslip.io**: no account needed.
+
+- **Two starts.** *Example driver*: a copy of `dev-000`, one of the 20 simulated drivers used
+  for development, with 8 weeks of events and the memories learned from them (write run v4,
+  made with gpt-4o-mini; see "Results: write path"). *New driver*: no memories yet; tell it
+  what you like and watch it learn (please don't enter private details).
+- **What to try.** For the example driver the page suggests: ask "What do you know about
+  me?", plan the trip to Munich, set up the car, add a preference ("From now on I prefer the
+  scenic route for navigation."), say something about someone else ("My brother always plays
+  techno.", which is not saved), or ask it to forget your favourite cuisine. A new driver gets
+  suggestions for telling it preferences first.
+- **What you see.** Each reply shows which kind of reply the router chose (remember, question
+  or action), the number of model calls, the cost and the time. A trip also shows exactly what
+  was sent to the trip planner and, if the assistant asked to send car or calendar habits, how
+  many of them code kept in the car. The side panel shows the memories (old versions on
+  request; correct or delete each one, though car and calendar habits can only be deleted; or
+  erase everything), the simulated car, and the deletion log, which records when and how much
+  was deleted, never what.
+- **Limits.** 5 new guests per IP address and 100 in all per day; 50 messages per driver and 300
+  for all drivers together per day (an erased guest's messages still count, as one total with no
+  driver id); messages up to 500 characters. The page keeps no login: reloading it ends the
+  visit, and the next start counts as a new guest. A guest and everything it added are erased
+  after 24 hours. The model account allows 20 calls a minute, about two planned trips a minute
+  for all visitors together, so replies can be slow or fail when it is busy. The access log
+  (with IP addresses) is kept 14 days in CloudWatch; Docker also keeps a size-limited copy on
+  the server until the next release replaces the containers.
+
+```
+browser --HTTPS--> one AWS server in Frankfurt, t4g.micro with 1 GB (Docker Compose)
+                    |-- caddy    HTTPS certificate (Let's Encrypt)
+                    |-- api      FastAPI, SQLite on the encrypted disk
+                    '-- planner  the A2A trip planner, its own service
+                    the server's role --> Bedrock: Nova Lite, EU inference profile
+                                      --> SSM Parameter Store: settings, login secret
+                                      --> ECR: pull the app's image
+                                      --> CloudWatch Logs: container logs, 14 days
+laptop (aws login): deploy/release.ps1 --> image to ECR --> one fixed SSM deploy command
+GitHub Actions (no AWS access): lint, tests, README tables, Terraform checks, image start
+```
+
+No AWS access key is stored anywhere: the server calls Bedrock with its IAM role, which may
+call only Nova Lite, read only the app's settings, pull only the app's image and write only
+its own logs, plus what the SSM agent needs for deploys and admin access; the laptop deploys
+with a short-lived `aws login` session. There is no SSH port. Setup and deploy:
+[infra/README.md](infra/README.md); the choices and why: [docs/PLAN.md](docs/PLAN.md), stage 6.
+
+Measured on the live server. Chat times are the app's own (the time shown with each reply);
+in the first run below the laptop saw at most 0.1 s more.
+
+- page and health check from a home connection in Germany, medians: 27 to 29 ms with the
+  connection kept open (30 tries each), 283 to 288 ms with a new connection each time (10
+  tries each); starting a guest 158 ms (one try);
+- one guest on commit 1039150, before the check against made-up memories and before the
+  request check, one try each: remember 0.7 s (2 model calls), question 1.1 s (3), car action
+  1.6 s (3), "Plan a trip to Munich with a lunch stop." through the planner 4.2 s (7); $0.0019
+  for all four;
+- on commit 376d3cc, with both checks, one try each: the page's Munich trip (a different
+  request, with a charging stop and a lunch break) 4.9 s (8 model calls, $0.0010; navigation
+  with both stops, no car setting changed), "Set up the car the way I like it." 2.5 s (5
+  calls, $0.0006);
+- memory: 599 of 910 MiB in use with all three containers, after a planned trip;
+- a release from the laptop takes about 10 minutes (607 s in all, most of it building the ARM
+  image under emulation; 79 s of it is the deploy on the server).
+
+**Cost:** estimated $0.38 a day before VAT (19% for a private account) for the server, its
+public address and its disk (AWS price list, see [docs/PLAN.md](docs/PLAN.md)), paid from AWS
+credits. Model calls come on top and are held down by the limits above; a planned trip, the
+most expensive kind of message, cost $0.0010. The real costs from the AWS bill follow after a
+few days. If the server is taken down later, the demo video planned for stage 7 shows it
+instead.
+
+## Architecture
+
+```
+chat message --> API: store the message, then at the same time
+                  |-- write path: the LLM proposes changes, code checks them --> memory store
+                  '-- router: one cheap model call chooses who replies          (SQLite)
+                        |-- remember: code reports what really changed
+                        |-- question: answerer, the driver's memories in the prompt
+                        '-- action:   request check --> assistant (LangGraph tool loop)
+                                                         |-- MCP --> simulated car
+                                                         '-- A2A --> trip planner
+                                                                      '-- MCP --> simulated maps
+car signals, calendar --> habit and routine detectors (counting, no LLM) --> memory store
+web page --> GraphQL: view, correct and delete memories and the events behind them
+```
+
+Every part reads and writes the memories of one driver only. Car signals and calendar entries
+come from the simulator: the evaluation feeds them to the detectors, and 3 of the example
+driver's 7 current memories were learned from them (the rest from chat); the live page takes
+chat only.
+
+| Part | Code (under `src/drivemem/`) | Measured in |
+|---|---|---|
+| Simulated drivers, events, questions and tasks | `sim/` | the result sections below |
+| Write path, habit detectors, memory store | `memory/` | "Write path" |
+| Router | `assistant/router.py` | "Routing chat messages" |
+| Answerer and its context | `assistant/context.py`, `assistant/answer.py` | "Answering questions" |
+| Assistant, request check, tool loop | `agents/assistant.py`, `agents/scope.py`, `agents/loop.py` | "Agents doing tasks" |
+| Car and maps (MCP servers) | `car/` | "Agents doing tasks" |
+| Trip planner (A2A) | `agents/planner.py`, `agents/planner_service.py` | "Agents doing tasks" |
+| Web API, login, guests, GraphQL, page | `api/` | tests in `tests/test_api.py` |
+| Model client (Bedrock or OpenAI-compatible) and costs | `llm.py`, `config.py` | "Choosing the model on Amazon Bedrock" |
+| Evaluation and scoring | `scoring.py`, `task_scoring.py`; outside `src/`: `eval/`, `scripts/make_tables.py` | every result table |
+| Containers, AWS, CI | outside `src/`: `Dockerfile`, `compose.yaml`, `infra/`, `deploy/`, `.github/workflows/ci.yml` | "Live demo" |
 
 ## How memories are written
 
@@ -91,12 +202,12 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
   names an old one whose subject fits the purpose (a route memory for the route), refuses
   memories for a stop the driver did not ask for, keeps memories learned from car sensors or
   the calendar inside the car whatever the model asks, and records exactly what was sent.
-- **A request for a trip alone gets no cabin tools.** Before the tool loop, one short call
-  reads only the request, not the memories, and answers two yes/no questions: does it ask for
-  a trip, and does it ask for a car setting (temperature, drive mode, music, or the usual
-  settings)? Only for "a trip and no setting" does code leave the three comfort tools out, so
-  the model is not even shown them. Any other answer, a failed call or a left-out field keeps
-  every tool ([src/drivemem/agents/scope.py](src/drivemem/agents/scope.py)).
+- **A request for a trip alone gets no cabin tools.** Before the tool loop, one short call, the
+  request check, reads only the request, not the memories, and answers two yes/no questions:
+  does it ask for a trip, and does it ask for a car setting (temperature, drive mode, music, or
+  the usual settings)? Only for "a trip and no setting" does code leave the three comfort tools
+  out, so the model is not even shown them. Any other answer, a failed call or a left-out field
+  keeps every tool ([src/drivemem/agents/scope.py](src/drivemem/agents/scope.py)).
 - In the evaluation the planner runs in the same process, but is called with real HTTP
   requests, so the same code works with the planner on another server.
 

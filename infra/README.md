@@ -78,11 +78,13 @@ Then, from the project folder, for each commit to put online:
 ```
 
 It builds the image for the server's ARM processor, pushes it to the registry under the git
-commit, and starts the SSM command `drivemem-deploy`. That command writes `compose.yaml`,
-`deploy/Caddyfile` and the deploy script from this repository to `/opt/drivemem`, and the
-script ([deploy/server.sh](../deploy/server.sh)) pulls the image, writes the settings into a
-`.env` only root can read, and starts the containers once their health checks pass. The image
-tag is the only input; what runs on the server is set by Terraform.
+commit, and starts the SSM command `drivemem-deploy`; about 10 minutes in all (measured 607 s,
+most of it the build under emulation; 79 s of it is the deploy on the server). That command
+writes `compose.yaml`, `deploy/Caddyfile` and the deploy script from this repository to
+`/opt/drivemem`, and the script ([deploy/server.sh](../deploy/server.sh)) pulls the image,
+writes the settings into a `.env` only root can read, and starts the containers once their
+health checks pass. The image tag is the only input; what runs on the server is set by
+Terraform.
 
 Your own login (optional; there is no public sign-up). The script asks for a username and a
 password, hashes the password on the laptop and stores only the hash in SSM; the next deploy
@@ -101,7 +103,10 @@ The containers reach Bedrock with the server's role (IMDSv2, hop limit 2). That 
 read the settings, so the boundary for the login secret is the server, not the container.
 
 The container logs, including the API's access log with visitors' IP addresses, go to the
-CloudWatch log group and are deleted after 14 days.
+CloudWatch log group and are deleted there after 14 days. Docker also keeps a size-limited
+copy on the server (its local cache, on by default) until a release replaces the containers;
+`"cache-disabled": "true"` in the first-boot script's log options would turn it off, but
+changing that script replaces the server.
 
 Admin access without SSH, with the
 [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html):

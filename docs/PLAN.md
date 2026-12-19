@@ -112,7 +112,7 @@ Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
-## Stage 6 plan: AWS (approved; steps 1 to 5 and 7 done, the demo is live)
+## Stage 6 plan: AWS (approved; the demo is live; open: the destroy test and the real costs)
 
 Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
 
@@ -255,7 +255,12 @@ the demo is nearly ready):
    a setting still get every tool. That run also showed that the swap of an old version could
    send the partner's name (1 of 40 trips); a swap now needs the memory's subject label to fit
    a wanted purpose (README finding 11; the 160 recorded trip choices replayed through the new
-   code, no full run yet). Both are not deployed yet.
+   code, no full run yet). Both deployed on 19 Dec 2026 (commit 376d3cc). The request check
+   was tested on the live site through its chat API with one guest and two of the page's
+   suggestions (the swap rule was not exercised): the Munich trip started the navigation with
+   its charging and lunch stops and changed no car setting (4.9 s, 8 model calls, $0.0010),
+   and "Set up the car the way I like it." still set 18 °C, comfort and folk music (2.5 s, 5
+   calls, $0.0006).
    Still open: `terraform destroy`, tested when the demo is taken down.
 7. ✅ **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)), on every push to main
    and every pull request, with no secrets and no AWS access: ruff, pytest and the
@@ -269,8 +274,9 @@ the demo is nearly ready):
    https://github.com/mohammadbilalhabibi/drive-memory. First run (commit 7ab8b21): all three
    jobs passed with no warnings, 54 s in total because they run side by side; Python 50 s
    (installing packages 25 s, tests 16 s), Terraform 36 s, server image 39 s (build 31 s).
-8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
-   days (no estimates in result tables), "Learned in stage 6".
+8. **Docs.** Done on 19 Dec 2026: README sections "Live demo" and "Architecture", "Learned in
+   stage 6" below, the `aws login` note in [aws_setup.md](aws_setup.md). Open: the real costs
+   from the AWS bill after a few days (no estimates in result tables).
 
 Cost estimate (Frankfurt prices from AWS's public price files, 17 Dec 2026; AWS counts 730
 hours per month; 19% German VAT comes on top for a private account):
@@ -306,6 +312,52 @@ A new AWS account gets $100 in credits (up to $200 after AWS's starter tasks), a
 After the Free plan the account must be upgraded to the paid plan, or AWS closes it (90 days
 to recover). After the credits, the demo costs the monthly total above, or is destroyed.
 
+## Learned in stage 6
+
+- Changing the model provider is not a setting. Bedrock's OpenAI-style endpoint does not offer
+  Amazon Nova, nor strict JSON output and tool calls together for one model, so the project
+  needed a second model client, for Bedrock's Converse API (through langchain-aws), and Nova
+  Lite needed four prompt versions on the dev drivers to come close to gpt-4o-mini.
+- With Nova Lite, ask a yes/no question first and let code act on the answer; a rule written
+  in a field description did not hold. With the rule only in the description, 69 of 70 tries
+  still invented a memory (that run was not saved). With a "does the message state a fact?"
+  field, whose "no" makes code drop the changes, 0 of 70 did. The same idea as a separate call
+  before the tool loop, whose answer makes code leave out the comfort tools, took unrequested
+  car changes on trips from 7 of 40 to 0 of 40. Neither was measured on the test drivers.
+- One run is not enough. With the same assistant prompt, three dev runs had 1, 5 and 7 of 40
+  trips with unrequested car changes; the first run's memories differed only in wording, the
+  last two only in code that runs after those changes.
+- Measure side effects after a fix: the swap that fixed two failed trips also let one trip
+  send a partner's name. A rule in code can be checked cheaply by replaying recorded model
+  choices (160 trips, no model calls), but a replay shows only what code now sends, not the
+  planner's new plan or what the assistant does next; the full run with the new swap rule is
+  still to do.
+- Some problems only show on the real platform. Local stand-ins tested the deploy logic and
+  caught one bug: an empty `AWS_PROFILE` broke the AWS SDK in a container. Three more appeared
+  only with AWS or in a Windows terminal: enabling IAM Identity Center moved the account to the
+  paid plan; the registry's login token did not fit the Windows credential store; and at the
+  end of a release the AWS CLI waited in its pager for a key press (the deploy had already
+  worked). Setting `AWS_PAGER` to "" did not turn the pager off, because Windows PowerShell
+  deletes an empty variable; the release now passes `--no-cli-pager`, not yet tried in a
+  release.
+- A public demo needs its limits before it goes live: guests per address and per day, messages
+  per driver and in total, and the message length bound the model cost; the server's role can
+  call only Nova Lite, and the deploy is one fixed command. Check them against erasure too:
+  erasing an expired guest used to delete its message counts, so the total for all drivers
+  dropped and more messages got through; now the guest's count for the day is kept as one
+  total with no driver id (found by the docs check; fixed in code on 19 Dec 2026, not deployed
+  yet).
+- Check the whole history before publishing. An audit of every commit before the first push
+  led to one rewrite (a tool mention removed, GitHub's no-reply address as author), done before
+  the repository was public, so no published link broke.
+- Build for ARM on ARM: the server image builds in 31 s on GitHub's ARM runner and in 425 to
+  536 s under emulation on the laptop, most of a 10-minute release. The GitHub deploy role is
+  written but not created (`github_repository` is still empty), so deploys stay by hand; a CI
+  deploy job using that role would build on GitHub's ARM runner and remove that wait.
+- For stage 7: measure memory under load (599 of 910 MiB in use after one guest's four
+  messages); when the test drivers are run, note next to the car set-up result that the
+  request check and the assistant's prompt both say "usual settings", like a test request.
+
 ## Known gaps
 
 - A deletion removes the memory and the messages it was learned from, but not a message that
@@ -319,6 +371,10 @@ to recover). After the credits, the demo costs the monthly total above, or is de
   assistant can still change a setting that was not asked for.
 - Trip tasks are simple (two wordings per split, six cities); harder multi-step tasks would
   show more agent errors.
+- Docker keeps a local copy of the container logs (with visitors' IP addresses) on the
+  server until a release replaces the containers, so on a quiet demo the 14-day limit holds
+  only for CloudWatch. Turning the cache off means a change to the first-boot script, which
+  replaces the server.
 
 ## What is needed from the project owner
 

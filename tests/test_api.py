@@ -2,14 +2,16 @@
 
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import httpx
 import pytest
 from fakes import FakeScope, Scripted, call, tool_results
 from langchain_core.messages import AIMessage, BaseMessage
 from pydantic import SecretStr
+from sqlalchemy import select
 
+from drivemem.api.accounts import ERASED_GUESTS, UsageRow
 from drivemem.api.app import create_app
 from drivemem.api.auth import create_token
 from drivemem.api.services import Brains
@@ -386,6 +388,34 @@ async def test_daily_limit_for_all_drivers_together(api):
     assert codes == [200] * 9  # 9 = the limit for everyone together
     refused = await client.post("/api/chat", json={"message": "one more"}, headers=alice)
     assert refused.status_code == 429 and "demo" in refused.json()["detail"]
+
+
+async def test_an_erased_guest_still_counts_toward_the_daily_total(api):
+    _, services, _ = api
+    accounts, guests = services.accounts, services.guests
+    first, second, third = date(2026, 12, 17), date(2026, 12, 18), date(2026, 12, 19)
+    early, ends = await guests.create("10.0.0.5", datetime(2026, 12, 17, 12))
+    other, _ = await guests.create("10.0.0.7", datetime(2026, 12, 17, 12))
+    late, _ = await guests.create("10.0.0.6", datetime(2026, 12, 18, 6))
+    for driver, day, n in ((early, first, 2), (early, second, 3), (other, second, 1),
+                           (late, second, 2)):
+        for _ in range(n):
+            assert await accounts.count_message(driver, day, 4, 9) is None
+    # both end on the 18th at noon, in one clean-up: their counts of the day are added up
+    assert sorted(await guests.remove_expired(ends)) == sorted([early, other])
+    async with services.store.engine.connect() as conn:
+        kept = await conn.scalar(select(UsageRow.messages).where(
+            UsageRow.driver_id == ERASED_GUESTS, UsageRow.day == second))
+    assert kept == 4
+    sent = [await accounts.count_message("drv-a", second, 4, 9) for _ in range(3)]
+    assert sent == [None] * 3  # 3 + 1 + 2 + 3 = 9 messages today, the limit for all drivers
+    assert await accounts.count_message("drv-b", second, 4, 9) == "total"
+    assert await guests.remove_expired(datetime(2026, 12, 19, 6)) == [late]
+    assert await accounts.count_message("drv-b", third, 4, 9) is None  # a new day
+    async with services.store.engine.connect() as conn:
+        rows = (await conn.execute(select(UsageRow.driver_id, UsageRow.day))).all()
+    assert all(d not in (early, other, late) for d, _ in rows)  # no count keeps a guest's id
+    assert (ERASED_GUESTS, second) not in rows and ("drv-b", third) in rows
 
 
 async def test_planner_as_its_own_service(tmp_path):

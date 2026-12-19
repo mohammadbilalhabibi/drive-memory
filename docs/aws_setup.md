@@ -76,7 +76,10 @@ aws login --profile drivemem
 
 The browser opens: sign in as the IAM user from step 5. If the CLI asks for a region, answer
 `eu-central-1`. The CLI gets temporary credentials from that console sign-in and renews them
-itself; no key is stored.
+itself; no key is stored. The sign-in itself runs out after some hours, and AWS then answers
+"Your session has expired". Run the same command again and wait until it ends and the
+PowerShell prompt is back, then run the check below: confirming in the browser alone does not
+renew it.
 
 Check it:
 

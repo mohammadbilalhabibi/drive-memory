@@ -15,6 +15,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 USERNAME = re.compile(r"^[a-z0-9_.-]{3,40}$")
 MIN_PASSWORD = 12
+ERASED_GUESTS = "(erased guests)"  # not a driver id: the day's messages of erased guests
 
 
 def _check_username(username: str) -> None:
@@ -44,7 +45,8 @@ class AccountRow(ApiBase):
 
 
 class UsageRow(ApiBase):
-    """Chat messages one driver sent on one day."""
+    """Chat messages one driver sent on one day. Erased guests share one row per day
+    (`ERASED_GUESTS`), so the daily total still counts their messages."""
 
     __tablename__ = "daily_usage"
 
