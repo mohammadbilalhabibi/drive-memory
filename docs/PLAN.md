@@ -20,7 +20,8 @@ Design choices:
 - **Habits are found with statistics, not an LLM.** This is cheaper, repeatable and testable.
 - **Old facts are closed, not overwritten.** Each memory stores when it was valid and which
   events support it, so "what did I like before?" works and every answer can show its reason.
-- **A deletion really deletes** the content, including the text in the search index.
+- **A deletion really deletes** the content (SQLite `secure_delete`), with the messages and
+  car events it was learned from.
 - **Driver separation is enforced in the database query**, never left to the prompt.
 
 ## Data
@@ -59,8 +60,9 @@ Known limit: simulated chats are simpler than real ones. The README must say so.
 
 ## Technology
 
-Python 3.12, LangGraph, MCP SDK, A2A SDK, FastAPI, Strawberry GraphQL, PostgreSQL + pgvector,
-Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
+Python 3.12, LangGraph, MCP SDK, A2A SDK, FastAPI, Strawberry GraphQL, SQLite (PostgreSQL +
+pgvector only if it outgrows one server), Amazon Bedrock, S3 (Terraform state), EC2, IAM,
+Terraform, Docker, GitHub Actions, pytest.
 
 ## Rules learned in stage 2
 
@@ -110,18 +112,22 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
-## Stage 6 plan: AWS (approved; steps 2 to 5 done, the demo is live)
+## Stage 6 plan: AWS (approved; steps 1 to 5 done, the demo is live, CI added)
 
 Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
 
 ```
-browser --HTTPS--> EC2 t4g.small (Docker Compose)          GitHub Actions
-                    |-- caddy   HTTPS certificate            |-- every push: ruff, pytest,
-                    |-- api     FastAPI + SQLite (EBS)       |   terraform validate, image build
-                    '-- planner A2A trip planner             '-- deploy (by hand): OIDC role ->
-                          |                                      ECR push -> SSM restart
+browser --HTTPS--> EC2 t4g.micro (Docker Compose)
+                    |-- caddy   HTTPS certificate
+                    |-- api     FastAPI + SQLite (EBS)
+                    '-- planner A2A trip planner
+                          |
                           '-- instance role --> Bedrock (eu. inference profile)
                                             --> SSM Parameter Store (JWT secret)
+
+GitHub Actions (CI, no AWS access): every push -> ruff, pytest, README tables,
+                                    terraform validate, server image build and start
+laptop (deploy by hand, aws login): deploy/release.ps1 -> ECR push -> SSM deploy command
 ```
 
 Why this shape:
@@ -129,21 +135,24 @@ Why this shape:
   state correct, SQLite keeps `secure_delete`, and it costs about a third of a load balancer
   plus a database. App Runner closed to new customers in April 2026; ECS needs a load
   balancer (about $20/month) and a network database.
-- **No keys on the server or in GitHub.** The server uses an IAM role; GitHub uses short-lived
-  OIDC credentials. The only secret (the JWT key) is stored in SSM Parameter Store and is never
-  written into Terraform state.
+- **No keys on the server or in GitHub.** The server uses an IAM role; CI has no AWS access;
+  deploys use the owner's short-lived `aws login` session. (A GitHub deploy role with
+  short-lived OIDC credentials is written in Terraform but stays off until `github_repository`
+  is set.) The only secret (the JWT key) is stored in SSM Parameter Store and is never written
+  into Terraform state.
 - **No SSH.** Port 22 stays closed; admin access goes through SSM Session Manager.
 - **The planner becomes its own container**, so the A2A call crosses a real network.
 - **A demo link that does not change.** The public address (Elastic IP) is kept outside the
   main Terraform stack, so redeploying never changes the link. The CV links to the GitHub
-  repository; the README links to the live demo and a demo video, in case the server is down.
+  repository; the README links to the live demo (a demo video, in case the server is down,
+  is planned for stage 7).
 - **No "S3 event storage".** Since stage 5 raw events live in the database and are deleted with
   their memories; a second copy in S3 would be one more place to delete from. S3 holds only
   the Terraform state.
 
 Steps (3 and 4 need no AWS account and come first, so the 6-month free plan starts only when
 the demo is nearly ready):
-1. **Account (project owner).** See [aws_setup.md](aws_setup.md): AWS account, MFA on the root
+1. ✅ **Account (project owner).** See [aws_setup.md](aws_setup.md): AWS account, MFA on the root
    user, an IAM admin user with MFA, budget alerts at $5 / $15 / $30, `aws login` on the laptop.
    Only the owner accepts terms and handles AWS passwords; the project uses no access keys.
    Lesson: the first version of the guide enabled IAM Identity Center, which creates an AWS
@@ -223,17 +232,27 @@ the demo is nearly ready):
    - memory after that: API 191 MiB, planner 174 MiB, proxy 34 MiB; the server used 599 of
      910 MiB with 223 MiB available and 31 MiB in swap, so t4g.micro is enough for the demo.
    Found while testing the new-driver start: the page's own suggestions ("What do you know
-   about me?", "Set up the car the way I like it.") made Nova Lite invent memories in 69 of 70
-   tries (the simulated drivers never send such messages). A field the model fills first
-   ("does the message state a fact?") fixed it: 0 of 70, real facts 20 of 20
-   ([eval/run_gate_probe.py](../eval/run_gate_probe.py)). Measured again on the dev drivers
+   about me?", "Set up the car the way I like it.") made Nova Lite invent memories (the
+   simulated drivers never send such messages); with the rule only in the field description,
+   69 of 70 tries still did (that run was not saved). A field the model fills first ("does the
+   message state a fact?") fixed it: 0 of 70 tries, real facts 20 of 20 tries
+   ([eval/run_gate_probe.py](../eval/run_gate_probe.py),
+   `eval/results/gate_probe_nova_lite.json`). Measured again on the dev drivers
    (`nova_lite_gate`): 140/140 facts, 100/100 by day 14, precision 140/140, 270/271 answers,
    20/20 car set-ups, but 38/40 trips (40/40 before): for one driver the assistant chose the
    old route preference, which code refused. Code now uses the current version of a memory
    when the model names an old one (`nova_lite_gate2`): 40/40 trips again. Still open: on 7 of
    40 trips it also changed the car without being asked (1 of 40 in `nova_lite_tuned3`).
    Still open: `terraform destroy`, tested when the demo is taken down.
-7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
+7. **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)), on every push to main
+   and every pull request, with no secrets and no AWS access: ruff, pytest and the
+   README-table check; `terraform fmt` and `validate` for the three stacks; the server image
+   built on a GitHub ARM runner, started like on the server and called (health, page, a new
+   guest). Actions are pinned to commits and ruff to one version. Deploys stay by hand
+   (`deploy/release.ps1`). Before the first push a fresh clone passed on Windows and in a
+   Linux container without network (86 tests), and a pre-publication audit of all commits
+   found no secrets or account ids; the history was rewritten once to remove a tool mention
+   and use a GitHub no-reply address.
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
    days (no estimates in result tables), "Learned in stage 6".
 

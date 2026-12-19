@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5", "botocore[crt]"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff==0.17.8", "botocore[crt]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,14 +1,6 @@
-.git
-.venv
-.env
-data
-eval
-tests
-docs
-scripts
-deploy
+# Docker gets only what the Dockerfile copies: pyproject.toml and src.
+*
+!pyproject.toml
+!src
 **/__pycache__
-*.egg-info
-.pytest_cache
-.ruff_cache
-*.sqlite
+**/*.egg-info

@@ -4,7 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+.env.*
+!.env.example
 data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
 # Terraform: state and plans can hold account details; backend.hcl holds the bucket name
 .terraform/
 *.tfstate
@@ -12,3 +17,7 @@ data/
 *.tfplan
 infra/backend.hcl
 terraform.tfvars
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log

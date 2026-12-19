@@ -130,10 +130,11 @@ Check the result with:
 aws service-quotas get-service-quota --service-code bedrock --quota-code L-89F8391A --region eu-central-1 --profile drivemem --query Quota.Value
 ```
 
-## What happens next (with your approval)
+## What was done next (with the owner's approval)
 
-1. Choose the AI model on Amazon Bedrock by measuring it on the development drivers
-   (expected under $5, paid from the credits).
-2. Terraform creates the server, the image registry and the permissions (about $11.61 per
-   month with the 1 GB server, paid from the credits).
-3. The demo goes live over HTTPS; `terraform destroy` can remove everything again.
+1. The AI model on Amazon Bedrock was chosen by measuring it on the development drivers
+   (Nova Lite; see docs/PLAN.md, stage 6 step 2).
+2. Terraform created the server, the image registry and the permissions (estimated about
+   $11.61 per month with the 1 GB server, paid from the credits; real costs follow in step 8).
+3. The demo went live over HTTPS on 19 Dec 2026; `terraform destroy` can remove everything
+   again (not tested yet).

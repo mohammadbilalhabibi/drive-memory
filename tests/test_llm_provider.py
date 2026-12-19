@@ -51,8 +51,8 @@ def test_make_llm_paces_only_when_asked():
     from drivemem.config import Settings
     from drivemem.llm import Pacer, make_llm
 
-    assert make_llm(Settings(llm_api_key="x")).rate_limiter is None
-    paced = make_llm(Settings(llm_api_key="x"), calls_per_minute=18)
+    assert make_llm(Settings(_env_file=None, llm_api_key="x")).rate_limiter is None
+    paced = make_llm(Settings(_env_file=None, llm_api_key="x"), calls_per_minute=18)
     assert isinstance(paced.rate_limiter, Pacer)
     assert abs(paced.rate_limiter.interval - 60 / 18) < 1e-9
 

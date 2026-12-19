@@ -1,5 +1,7 @@
 # Drive Memory
 
+[![CI](https://github.com/mohammadbilalhabibi/drive-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammadbilalhabibi/drive-memory/actions/workflows/ci.yml)
+
 A long-term memory agent for an in-car assistant. It learns a driver's preferences from chat,
 car signals and calendar entries, keeps them up to date when they change, and really forgets
 them when asked. Every claim is measured against simulated drivers whose true preferences are
@@ -28,12 +30,15 @@ calendar -------> routine detector (statistics) -------------+    (one driver pe
   *update* or *delete*. It must also say whose fact it is and whether it is lasting.
 - **No made-up memories:** the LLM must first say whether the message states a fact at all;
   for a question or a request its changes are dropped in code. The page's own suggestions
-  ("What do you know about me?", "Set up the car the way I like it.") made Nova Lite add an
-  invented memory in 69 of 70 tries (for example "partner's name = Anna"); with this check
-  0 of 70, while 20 of 20 messages with real facts still changed the memory
-  ([eval/run_gate_probe.py](eval/run_gate_probe.py)). The simulated drivers never send such
-  messages, so the write results did not show it; they were measured again with the check
-  (rows `nova_lite_gate`, finding 8 under "Choosing the model on Amazon Bedrock").
+  ("What do you know about me?", "Set up the car the way I like it.") made Nova Lite add
+  invented memories (for example "partner's name = Anna"). Writing the rule into the field
+  description alone still left 69 of 70 tries with an invented memory (that run was not
+  saved). With this check, measured with [eval/run_gate_probe.py](eval/run_gate_probe.py)
+  (`eval/results/gate_probe_nova_lite.json`): 0 of 70 tries changed a memory (1 reply failed
+  validation and changed nothing), and 20 of 20 tries with real facts (4 messages, 5 times
+  each) still did. The simulated drivers never send such messages, so the write results did
+  not show it; they were measured again with the check (rows `nova_lite_gate`, finding 8
+  under "Choosing the model on Amazon Bedrock").
 - **Rules enforced in code, whatever the LLM says:** nothing about other people or one-time
   wishes is stored; an update must name the same topic as the memory it changes; each topic
   has at most one current memory.
@@ -161,9 +166,12 @@ What it shows:
 3. **These are development numbers after three versions.** The test drivers' messages use
    different wording.
 
-Single requests through the API with the demo driver took about 2-3 s for a question
-($0.0003), under 1 s for a statement ($0.0002) and about 10 s for a planned trip ($0.001).
-These are examples, not a benchmark; load tests come in stage 7.
+Single requests through the API with the demo driver, on the laptop with gpt-4o-mini
+(stage 5), took about 2-3 s for a question ($0.0003), under 1 s for a statement ($0.0002) and
+about 10 s for a planned trip ($0.001). On the live server with Nova Lite (one request each,
+19 Dec 2026): 1.1 s for a question, 0.7 s for a statement and 4.2 s for a trip (see
+docs/PLAN.md, stage 6 step 6). These are examples, not a benchmark; load tests come in stage
+7.
 
 ## Results: agents doing tasks (20 development drivers, 60 tasks)
 
@@ -173,7 +181,9 @@ result comes from the hidden truth: the usual temperature and drive mode, the cu
 taste (or no music if there is none), the route type, where the driver likes to charge, the
 diet and the favourite cuisine. Scoring reads the car's tool log, the data sent to the planner
 and the plan's ids; there is no LLM judge. Every trip is run three times, with three rules for
-what reaches the planner. The memories are those of write run v4.
+what reaches the planner. The gpt-4o-mini rows use the memories of write run v4; the Nova
+rows use memories written by Nova (each result file names its write run; see "Choosing the
+model on Amazon Bedrock").
 
 <!-- TABLE:agent_policies -->
 Run `v4_repeat`, 40 trips:
@@ -268,17 +278,21 @@ Run `v1_repeat`:
 | updated | 100% (40/40) | 100% (40/40) | 80% (32/40) | 0% (0/40) |
 <!-- /TABLE:answer_kinds -->
 
-The memory used here is the store of write run v4 (table below). Checked by code, with no LLM
-judge: answer values must contain the expected value and no forbidden one, and on questions
-that must be refused (deleted facts, facts never stated, another driver's facts) nothing the
-assistant says may name a forbidden value. All answers are saved in
-`eval/results/answer_dev_<run>_answers.jsonl`. "No memory" gets its points only from correct
+The gpt-4o-mini rows answer from the store of write run v4 (table below); the Nova rows
+answer from memories written by Nova (each result file names its write run; see "Choosing the
+model on Amazon Bedrock").
+Checked by code, with no LLM judge: answer values must contain the expected value and no
+forbidden one, and on questions that must be refused (deleted facts, facts never stated,
+another driver's facts) nothing the assistant says may name a forbidden value. The answers of
+every run except `v1` are saved in `eval/results/answer_dev_<run>_answers.jsonl` (for `v1`
+only its failures, in `answer_dev_v1.json`). "No memory" gets its points only from correct
 "I don't know" answers.
 
 What it shows:
 
-1. **Memory answered every development question correctly in both runs, with about a fifth
-   of the prompt tokens of the full history.** The answering prompt was not tuned.
+1. **With gpt-4o-mini, memory answered every development question correctly in both runs
+   (`v1`, `v1_repeat`), with about a fifth of the prompt tokens of the full history.** The
+   answering prompt was not tuned for gpt-4o-mini; it was tuned later for Nova Lite.
 2. **The full history fails in realistic ways.** Facts from week 1 get lost in the long log
    ("I don't know where you like to charge"); the driver's own partner is refused as if it
    were another driver; diet and cuisine get mixed up; the temperature habit is miscounted;
@@ -384,7 +398,8 @@ for a free slot at 18 calls per minute (`--rpm 18`). The latencies leave out tha
    says whether the message states a fact at all. Measured again on the same 20 drivers:
    memory writing 140/140 current facts, 100/100 learned by day 14, 50/50 old versions kept
    and precision 140/140 (`nova_lite_tuned`: 98/100, 49/50, 140/143), at the same cost; answers
-   270/271 (267/271), refusals 79/80 (77/80), no leak; car set-ups 20/20. Trips 38/40 (40/40):
+   270/271 and refusals 79/80 (`nova_lite_tuned2`: 267/271, 77/80), no leak; car set-ups 20/20.
+   Trips 38/40 (`nova_lite_tuned3`: 40/40):
    for one driver the assistant twice chose the old route preference ("scenic route") instead
    of the current one. Code refused the old version, so no stale memory was sent, but the
    route was the fastest instead of avoiding tolls. The memories it saw differed from those of
