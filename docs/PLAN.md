@@ -338,15 +338,15 @@ to recover). After the credits, the demo costs the monthly total above, or is de
   paid plan; the registry's login token did not fit the Windows credential store; and at the
   end of a release the AWS CLI waited in its pager for a key press (the deploy had already
   worked). Setting `AWS_PAGER` to "" did not turn the pager off, because Windows PowerShell
-  deletes an empty variable; the release now passes `--no-cli-pager`, not yet tried in a
-  release.
+  deletes an empty variable; the release now passes `--no-cli-pager`, and the next release
+  (d7c057e) ended without waiting.
 - A public demo needs its limits before it goes live: guests per address and per day, messages
   per driver and in total, and the message length bound the model cost; the server's role can
   call only Nova Lite, and the deploy is one fixed command. Check them against erasure too:
   erasing an expired guest used to delete its message counts, so the total for all drivers
   dropped and more messages got through; now the guest's count for the day is kept as one
-  total with no driver id (found by the docs check; fixed in code on 19 Dec 2026, not deployed
-  yet).
+  total with no driver id (found by the docs check; fixed and deployed on 19 Dec 2026, commit
+  d7c057e).
 - Check the whole history before publishing. An audit of every commit before the first push
   led to one rewrite (a tool mention removed, GitHub's no-reply address as author), done before
   the repository was public, so no published link broke.
