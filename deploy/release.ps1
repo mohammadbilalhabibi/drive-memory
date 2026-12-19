@@ -11,7 +11,9 @@ Needs Docker Desktop and the Terraform outputs of infra/base and infra/app.
 param([string]$Region = "eu-central-1", [int]$TimeoutSeconds = 600)
 
 $ErrorActionPreference = "Stop"
-$env:AWS_PAGER = ""  # in a terminal window the AWS CLI would wait in a pager for a key press
+# In a terminal window the AWS CLI shows long output in a pager and waits for a key press.
+# AWS_PAGER = "" cannot turn that off here: Windows PowerShell deletes a variable set to "".
+# So the one call that prints to the terminal passes --no-cli-pager.
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 function Invoke-Native([string]$What, [scriptblock]$Command) {
@@ -88,6 +90,6 @@ do {
 } while ($status -in @("Pending", "InProgress", "Delayed", $null, "") -and (Get-Date) -lt $deadline)
 
 aws ssm get-command-invocation --region $Region --command-id $commandId --instance-id $instance `
-    --query "[StandardOutputContent, StandardErrorContent]" --output text
+    --query "[StandardOutputContent, StandardErrorContent]" --output text --no-cli-pager
 if ($status -ne "Success") { throw "Deploy ended with status '$status'." }
 Write-Host "== deployed $tag"

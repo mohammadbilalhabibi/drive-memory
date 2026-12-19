@@ -220,7 +220,9 @@ the demo is nearly ready):
    memory). Found on the way: the registry's login token (2,740 characters) does not fit the
    Windows credential store (2,560 bytes), so the release keeps it in a temporary Docker
    settings folder; in a terminal window the AWS CLI waited in its pager at the end of a
-   release, so the release turns the pager off. Measured:
+   release, so the release turns the pager off for its last call (`--no-cli-pager`: setting
+   `AWS_PAGER` to "" did not help, because Windows PowerShell deletes an empty variable).
+   Measured:
    - release from the laptop 607 s (build about 425 s under emulation, upload about 58 s); the
      deploy command on the server 79 s, of which about 60 s is waiting for the first health
      checks of planner and API (they run every 30 s);
