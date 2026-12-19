@@ -84,6 +84,15 @@ script ([deploy/server.sh](../deploy/server.sh)) pulls the image, writes the set
 `.env` only root can read, and starts the containers once their health checks pass. The image
 tag is the only input; what runs on the server is set by Terraform.
 
+Your own login (optional; there is no public sign-up). The script asks for a username and a
+password, hashes the password on the laptop and stores only the hash in SSM; the next deploy
+creates the account, with a copy of the example driver. Run it again to change the password:
+
+```powershell
+.venv\Scripts\python scripts\owner_account.py
+.\deploy\release.ps1
+```
+
 Changing a server file (`compose.yaml`, the Caddyfile or `deploy/server.sh`) needs
 `terraform apply` in `app` before the next deploy. Changing the first-boot script replaces the
 server, which empties its database (the demo's guests start again).

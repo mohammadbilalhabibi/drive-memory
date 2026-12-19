@@ -1,0 +1,131 @@
+{
+  "run": {
+    "name": "gate_probe_nova_lite",
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "d83607bd482b",
+    "rpm": 18.0,
+    "finished": "2026-12-19T10:14:49+00:00"
+  },
+  "no_fact": {
+    "runs": 70,
+    "runs_that_changed": 0
+  },
+  "facts": {
+    "runs": 20,
+    "runs_that_changed": 20
+  },
+  "llm": {
+    "calls": 90,
+    "cost_usd": 0.01235
+  },
+  "cases": [
+    {
+      "message": "What do you know about me?",
+      "memories": "new driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "Set up the car the way I like it.",
+      "memories": "new driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "Plan my drive to Munich on Saturday with a lunch break, then start the navigation.",
+      "memories": "new driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "What do you know about me?",
+      "memories": "no memories",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "What do you know about me?",
+      "memories": "example driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 1,
+      "proposed": []
+    },
+    {
+      "message": "Set up the car the way I like it.",
+      "memories": "example driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "Plan my drive to Munich on Saturday with a lunch break, then start the navigation.",
+      "memories": "example driver",
+      "should_change": false,
+      "runs": 10,
+      "runs_that_changed": 0,
+      "errors": 0,
+      "proposed": []
+    },
+    {
+      "message": "I like the cabin at 22 degrees.",
+      "memories": "no memories",
+      "should_change": true,
+      "runs": 5,
+      "runs_that_changed": 5,
+      "errors": 0,
+      "proposed": [
+        "add cabin temperature preference = 22 degrees"
+      ]
+    },
+    {
+      "message": "I'm vegetarian and I love Italian food.",
+      "memories": "new driver",
+      "should_change": true,
+      "runs": 5,
+      "runs_that_changed": 5,
+      "errors": 0,
+      "proposed": [
+        "add diet = vegetarian",
+        "add favourite cuisine = Italian"
+      ]
+    },
+    {
+      "message": "Actually, make it 20 degrees from now on.",
+      "memories": "one memory",
+      "should_change": true,
+      "runs": 5,
+      "runs_that_changed": 5,
+      "errors": 0,
+      "proposed": [
+        "update cabin temperature preference = 20 degrees"
+      ]
+    },
+    {
+      "message": "I'm vegan now. Plan my drive to Munich on Saturday.",
+      "memories": "new driver",
+      "should_change": true,
+      "runs": 5,
+      "runs_that_changed": 5,
+      "errors": 0,
+      "proposed": [
+        "update diet = vegan"
+      ]
+    }
+  ]
+}

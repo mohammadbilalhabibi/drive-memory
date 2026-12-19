@@ -1,6 +1,7 @@
 """The web API with fake model-backed parts: login, driver separation, GraphQL, chat routes."""
 
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 
 import httpx
@@ -275,7 +276,7 @@ def test_login_pause_forgets_old_failures():
     assert throttle.blocked("alice", now=1002.0) and not throttle.blocked("bob", now=1002.0)
 
 
-# ---- guests ("Try the demo") ----
+# ---- guests: an example driver or a new driver ----
 
 
 async def start_guest(client: httpx.AsyncClient) -> dict[str, str]:
@@ -311,6 +312,24 @@ async def test_guest_gets_own_copy_of_a_simulated_driver(api):
     assert after2 == me2
     # The template driver itself is never touched.
     assert (await gql(client, second, "{ memories { id } }"))["data"]["memories"]
+
+
+async def test_guest_can_start_as_a_new_driver_and_learns_from_the_first_message(api):
+    client, _, brains = api
+    response = await client.post("/api/guest", json={"start": "new"})
+    assert response.status_code == 200, response.text
+    headers = {"Authorization": f"Bearer {response.json()['access_token']}"}
+    me = (await gql(client, headers, ME))["data"]["me"]
+    assert me["driverId"].startswith("guest-") and me["guestUntil"] is not None
+    assert me["currentMemories"] == 0 and me["storedEvents"] == 0
+
+    brains.extractor.ops = lambda text, memories: [op("add", "cabin temperature", "21")]
+    body = (await client.post("/api/chat", json={"message": "I like the cabin at 21 degrees."},
+                              headers=headers)).json()
+    assert [c["change"] for c in body["memory_changes"]] == ["added"]
+    me = (await gql(client, headers, ME))["data"]["me"]
+    assert me["currentMemories"] == 1 and me["storedEvents"] == 1
+    assert (await client.post("/api/guest", json={"start": "someone"})).status_code == 422
 
 
 async def test_guest_limits_per_address_and_per_day(api):
@@ -372,3 +391,72 @@ async def test_planner_as_its_own_service(tmp_path):
         reply = await PlannerClient(http, "http://planner:8001").plan(
             {"destination": "MUN", "stops": [], "preferences": []})
     assert reply["plan"] is None and reply["problems"]
+
+
+# ---- the owner's own login (made from a password hash at start) ----
+
+
+@asynccontextmanager
+async def running(settings: Settings) -> AsyncIterator[tuple[httpx.AsyncClient, object]]:
+    brains = Brains(FakeRouter(), FakeExtractor(), FakeAnswerer(),
+                    Scripted(script=agent_script), Scripted(script=lambda m: AIMessage("no")))
+    app = create_app(settings, brains)
+    transport = httpx.ASGITransport(app=app)
+    async with (app.router.lifespan_context(app),
+                httpx.AsyncClient(transport=transport, base_url="http://test") as client):
+        yield client, app.state.services
+
+
+def owner_settings(tmp_path, password: str, **extra) -> Settings:
+    from drivemem.api.owner import owner_parameters
+
+    parameters = owner_parameters("owner1", password)
+    hashed, kind = parameters["/drivemem/env/OWNER_PASSWORD_HASH"]
+    assert kind == "SecureString" and hashed.startswith("$argon2") and password not in hashed
+    return Settings(_env_file=None, database_url=f"sqlite+aiosqlite:///{tmp_path / 'o.db'}",
+                    jwt_secret="s" * 40, owner_username="owner1", owner_password_hash=hashed,
+                    **extra)
+
+
+async def test_owner_login_is_made_from_a_hash_and_keeps_its_memories(tmp_path):
+    from drivemem.api.guests import load_templates
+
+    template = next(t for t in load_templates() if t.driver == "dev-000")
+    settings = owner_settings(tmp_path, PASSWORD)
+    async with running(settings) as (client, _):
+        headers = await login(client, "owner1")
+        me = (await gql(client, headers, ME))["data"]["me"]
+        assert me["driverId"] == "owner-owner1" and me["guestUntil"] is None
+        assert me["currentMemories"] == sum(m.valid_to is None for m in template.memories)
+        first = (await gql(client, headers, "{ memories { id } }"))["data"]["memories"][0]
+        await gql(client, headers, "mutation($id: Int!) { deleteMemory(id: $id) "
+                                   "{ eventsRemoved } }", id=first["id"])
+    async with running(settings) as (client, _):  # a restart keeps the account and its data
+        me2 = (await gql(client, await login(client, "owner1"), ME))["data"]["me"]
+        assert me2["currentMemories"] == me["currentMemories"] - 1
+    new_password = "a different password"
+    async with running(owner_settings(tmp_path, new_password)) as (client, _):
+        old = await client.post("/api/login", json={"username": "owner1", "password": PASSWORD})
+        assert old.status_code == 401
+        new = await client.post("/api/login",
+                                json={"username": "owner1", "password": new_password})
+        assert new.status_code == 200
+
+
+async def test_owner_can_start_with_no_memories_and_only_from_a_dev_driver(tmp_path):
+    async with running(owner_settings(tmp_path, PASSWORD, owner_driver="new")) as (client, _):
+        me = (await gql(client, await login(client, "owner1"), ME))["data"]["me"]
+        assert me["currentMemories"] == 0 and me["storedEvents"] == 0
+    (tmp_path / "x").mkdir()
+    with pytest.raises(ValueError, match="development driver"):
+        async with running(owner_settings(tmp_path / "x", PASSWORD, owner_driver="test-001")):
+            pass
+
+
+def test_owner_parameters_refuse_a_bad_username_or_short_password():
+    from drivemem.api.owner import owner_parameters
+
+    with pytest.raises(ValueError, match="username"):
+        owner_parameters("Bad Name!", PASSWORD)
+    with pytest.raises(ValueError, match="password"):
+        owner_parameters("owner1", "short")

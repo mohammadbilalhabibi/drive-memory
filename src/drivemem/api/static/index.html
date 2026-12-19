@@ -9,27 +9,45 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand">Drive Memory <span class="badge">simulated driver data</span></div>
+    <div class="brand">Drive Memory <span class="badge" id="badge" hidden></span></div>
     <div class="who" id="who" hidden>
       <span id="who-name"></span>
       <button type="button" class="link" id="logout">Sign out</button>
     </div>
+    <button type="button" class="link" id="show-signin">Sign in</button>
   </header>
 
-  <main id="login-view" class="login-view">
-    <form id="login-form" class="card login-card" autocomplete="on">
+  <main id="start-view" class="start-view">
+    <section class="card start-card">
       <h1>Drive Memory</h1>
-      <p class="muted">A memory agent for an in-car assistant. It remembers what the driver
-        tells it, keeps it up to date, and forgets on request.</p>
-      <button type="button" class="primary" id="guest">Try the demo</button>
-      <p class="muted small-text">No account needed. You get your own copy of a simulated
-        driver with 8 weeks of history. Everything is deleted after 24 hours.</p>
-      <p class="or"><span>or sign in</span></p>
+      <p class="lead">A memory agent for an in-car assistant. It learns what the driver likes,
+        keeps it up to date when it changes, and forgets on request.</p>
+      <div class="starts">
+        <button type="button" class="start primary" id="start-example">
+          <span class="start-title">Start with an example driver</span>
+          <span class="start-text">8 weeks of simulated driving history already learned. Ask
+            what it knows, change something, plan a trip.</span>
+        </button>
+        <button type="button" class="start" id="start-new">
+          <span class="start-title">Start as a new driver</span>
+          <span class="start-text">No memories yet. Tell it your preferences and watch it
+            learn. Please don't enter private details.</span>
+        </button>
+      </div>
+      <p class="muted small-text">No account needed. Everything is erased after 24 hours.</p>
+      <p class="error" id="start-error" role="alert"></p>
+    </section>
+  </main>
+
+  <main id="signin-view" class="start-view" hidden>
+    <form id="login-form" class="card login-card" autocomplete="on">
+      <h1>Sign in</h1>
       <label>Username <input id="username" name="username" autocomplete="username" required></label>
       <label>Password <input id="password" name="password" type="password"
         autocomplete="current-password" required></label>
-      <button type="submit">Sign in</button>
+      <button type="submit" class="primary">Sign in</button>
       <p class="error" id="login-error" role="alert"></p>
+      <button type="button" class="link back" id="back">Back</button>
     </form>
   </main>
 

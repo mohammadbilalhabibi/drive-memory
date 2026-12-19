@@ -169,11 +169,13 @@ the demo is nearly ready):
    on the laptop: healthy after 21 s; after a planned trip 164 + 144 + 20 MiB, about 330 MiB,
    so t4g.micro (1 GB) should fit (with a small swap file; check again under load in stage 7).
    The planner log shows the A2A request arriving from the API container.
-4. ✅ **Safe public demo.** "Try the demo" makes a temporary guest driver copied from a
-   simulated dev driver (`src/drivemem/api/demo_drivers.json`; erased after 24 hours; 5 per
-   address and 100 in all per day), so visitors never see each other's chats. 300 messages per
-   day for everyone together keep the worst case near $0.30 a day with gpt-4o-mini (about
-   $0.001 for the most expensive message, a planned trip).
+4. ✅ **Safe public demo.** A guest starts as an example driver, a temporary copy of a
+   simulated dev driver (`src/drivemem/api/demo_drivers.json`), or as a new driver with no
+   memories (erased after 24 hours; 5 per address and 100 in all per day), so visitors never
+   see each other's chats. No public sign-up: the owner's own login is made on the server from
+   an Argon2 hash stored in SSM (`scripts/owner_account.py`); the password is never stored.
+   300 messages per day for everyone together keep the worst case near $0.30 a day with
+   gpt-4o-mini (about $0.001 for the most expensive message, a planned trip).
 5. ✅ **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
    one public subnet and no NAT, security group 80/443 only, EC2 with IMDSv2 and encrypted
    disk, ECR (scan on push, keep 5 images), CloudWatch log group (14 days), IAM:
@@ -216,6 +218,16 @@ the demo is nearly ready):
      (3), car action 1.6 s (3), trip through the planner 4.2 s (7); $0.0019 together;
    - memory after that: API 191 MiB, planner 174 MiB, proxy 34 MiB; the server used 599 of
      910 MiB with 223 MiB available and 31 MiB in swap, so t4g.micro is enough for the demo.
+   Found while testing the new-driver start: the page's own suggestions ("What do you know
+   about me?", "Set up the car the way I like it.") made Nova Lite invent memories in 69 of 70
+   tries (the simulated drivers never send such messages). A field the model fills first
+   ("does the message state a fact?") fixed it: 0 of 70, real facts 20 of 20
+   ([eval/run_gate_probe.py](../eval/run_gate_probe.py)). Measured again on the dev drivers
+   (`nova_lite_gate`): 140/140 facts, 100/100 by day 14, precision 140/140, 270/271 answers,
+   20/20 car set-ups, but 38/40 trips (40/40 before): for one driver the assistant chose the
+   old route preference, which code refused. Code now uses the current version of a memory
+   when the model names an old one (`nova_lite_gate2`): 40/40 trips again. Still open: on 7 of
+   40 trips it also changed the car without being asked (1 of 40 in `nova_lite_tuned3`).
    Still open: `terraform destroy`, tested when the demo is taken down.
 7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few

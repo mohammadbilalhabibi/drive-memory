@@ -1,9 +1,10 @@
 """The in-car assistant agent: memories as context, car tools over MCP, trip planning over A2A.
 
 Memories are shared with the trip planner by number, at most one for each purpose (route,
-charging place, diet, cuisine). Code turns the numbers into the text that is sent, refuses old
-versions and memories for a stop the driver did not ask for, keeps memories learned from car
-sensors and the calendar inside the car, and records exactly what left the car.
+charging place, diet, cuisine). Code turns the numbers into the text that is sent, uses the
+current version in place of an old one, refuses memories for a stop the driver did not ask for,
+keeps memories learned from car sensors and the calendar inside the car, and records exactly
+what left the car.
 """
 
 import json
@@ -92,9 +93,11 @@ class TripRequest:
     destination: str
     stops: list[str]
     shared: list[MemoryRecord]
-    refused: list[int]  # old versions, numbers that do not exist, or for a stop not wanted
+    refused: list[int]  # numbers that do not exist, old versions with no current one, or
+    # for a stop not wanted
     blocked: list[int]  # numbers of sensor or calendar memories, kept in the car by code
     reply: dict[str, Any]
+    replaced: list[int] = field(default_factory=list)  # old versions: the current one was used
 
 
 @dataclass
@@ -166,6 +169,7 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
     """
     context = memory_context(memories)
     current = [m for m in context.memories if m.valid_to is None]
+    current_of = {m.lineage_id: m for m in current}  # versions of a memory share a lineage
     run = AssistantRun(LoopResult([]))
 
     async def plan_trip(destination: str, stops: list[str], route_memory: int | None = None,
@@ -174,6 +178,7 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
         chosen: list[MemoryRecord] = []
         refused: list[int] = []
         blocked: list[int] = []
+        replaced: list[int] = []
         if policy == "all":
             chosen = list(current)
         elif policy == "select":
@@ -181,16 +186,21 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                                                diet_memory, cuisine_memory)
             for n in share:
                 m = context.memories[n - 1] if 1 <= n <= len(context.memories) else None
-                if m is None or m.valid_to is not None:
+                if m is not None and m.valid_to is not None:  # an old version
+                    m = current_of.get(m.lineage_id)
+                    if m is not None:
+                        replaced.append(n)
+                if m is None:
                     refused.append(n)
                 elif m.source in PRIVATE_SOURCES:
                     blocked.append(n)
-                else:
+                elif all(c.id != m.id for c in chosen):
                     chosen.append(m)
         payload = {"destination": destination, "stops": list(stops),
                    "preferences": [m.statement for m in chosen]}
         reply = await planner.plan(payload)
-        run.trips.append(TripRequest(destination, list(stops), chosen, refused, blocked, reply))
+        run.trips.append(TripRequest(destination, list(stops), chosen, refused, blocked, reply,
+                                     replaced))
         plan = reply.get("plan")
         if not plan:
             return "The planner could not make a plan: " + "; ".join(reply.get("problems", []))

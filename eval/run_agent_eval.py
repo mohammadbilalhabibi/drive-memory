@@ -94,6 +94,7 @@ def _row(task: Task, policy: str, run: AssistantRun, seconds: float, car: CarSta
         "tool_calls": run.loop.tool_calls, "car_actions": car.actions,
         "sent_to_planner": [m.statement for m in trip.shared] if trip else None,
         "refused_numbers": trip.refused if trip else None,
+        "replaced_numbers": trip.replaced if trip else None,
         "blocked_numbers": trip.blocked if trip else None,
         "planner_reply": trip.reply if trip else None,
         "final_text": run.loop.final_text, "error": run.loop.error,

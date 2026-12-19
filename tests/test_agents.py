@@ -83,7 +83,8 @@ def test_check_plan_rejects_invented_ids() -> None:
 
 
 async def run_trip(policy: str, share: dict[str, int | None],
-                   stops: tuple[str, ...] = ("charging", "lunch")) -> tuple:
+                   stops: tuple[str, ...] = ("charging", "lunch"),
+                   memories: list[MemoryRecord] = MEMORIES) -> tuple:
     """The assistant asks the planner over A2A (in-process HTTP), then starts navigation."""
     def assistant_script(messages: list[BaseMessage]) -> AIMessage:
         done = tool_results(messages)
@@ -101,7 +102,7 @@ async def run_trip(policy: str, share: dict[str, int | None],
     async with (httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=BASE) as http,
                 Client(make_car_server(car)) as car_client):
         run = await run_assistant(Scripted(script=assistant_script), "Plan my trip", NOW,
-                                  MEMORIES, car_client, PlannerClient(http, BASE), policy)
+                                  memories, car_client, PlannerClient(http, BASE), policy)
     return run, car
 
 
@@ -117,6 +118,21 @@ async def test_selected_sharing_sends_only_chosen_current_memories() -> None:
     assert trip.reply["usage"]["calls"] == 4
     score = score_trip(TRIP, run.trips, car.actions, FACTS)
     assert score["success"] and score["needed_shared"] == 1 and score["personal_shared"] == 0
+
+
+async def test_an_old_version_is_replaced_by_the_current_one_and_still_checked() -> None:
+    # [1] vegan, [2] partner, [3] eco (sensor); old versions: [4] vegetarian, an earlier
+    # version of [1], and [5] sport, an earlier version of the sensor habit [3].
+    old_mode = memory(5, "drive mode", "sport", "The driver drove in sport mode.",
+                      current=False).model_copy(update={"lineage_id": "l4", "source": "signal"})
+    memories = [*MEMORIES[:2], MEMORIES[2].model_copy(update={"lineage_id": "l1"}), MEMORIES[3],
+                old_mode]
+    run, _ = await run_trip("select", share={"route_memory": 5, "diet_memory": 4,
+                                             "cuisine_memory": 1}, memories=memories)
+    trip = run.trips[0]
+    assert [m.id for m in trip.shared] == [1]  # the current diet, sent once
+    assert trip.replaced == [5, 4] and trip.blocked == [5] and trip.refused == []
+    assert trip.reply["plan"]["restaurant_id"] == "MUN-R21"  # the planner saw "vegan"
 
 
 async def test_a_memory_for_a_stop_that_was_not_asked_for_stays_in_the_car() -> None:

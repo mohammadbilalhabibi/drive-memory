@@ -17,6 +17,16 @@ USERNAME = re.compile(r"^[a-z0-9_.-]{3,40}$")
 MIN_PASSWORD = 12
 
 
+def _check_username(username: str) -> None:
+    if not USERNAME.match(username):
+        raise ValueError("username: 3-40 characters, a-z, 0-9, _ . -")
+
+
+def _check_hash(password_hash: str) -> None:
+    if not password_hash.startswith("$argon2"):
+        raise ValueError("password hash: an Argon2 hash is expected")
+
+
 class ApiBase(DeclarativeBase):
     """Base class of the API's tables."""
 
@@ -59,18 +69,34 @@ class Accounts:
 
     async def add(self, username: str, password: str, driver_id: str, now: datetime) -> None:
         """Create an account. Raises ValueError for a bad username, short password or duplicate."""
-        if not USERNAME.match(username):
-            raise ValueError("username: 3-40 characters, a-z, 0-9, _ . -")
+        _check_username(username)
         if len(password) < MIN_PASSWORD:
             raise ValueError(f"password: at least {MIN_PASSWORD} characters")
+        hashed = await asyncio.to_thread(self._hasher.hash, password)
+        await self.add_hashed(username, hashed, driver_id, now)
+
+    async def add_hashed(self, username: str, password_hash: str, driver_id: str,
+                         now: datetime) -> None:
+        """Create an account from a hash made elsewhere (the owner's, see owner.py)."""
+        _check_username(username)
+        _check_hash(password_hash)
         async with self._sessions.begin() as session:
             taken = await session.scalar(select(AccountRow).where(
                 (AccountRow.username == username) | (AccountRow.driver_id == driver_id)))
             if taken is not None:
                 raise ValueError("username or driver already has an account")
-            hashed = await asyncio.to_thread(self._hasher.hash, password)
-            session.add(AccountRow(username=username, password_hash=hashed,
+            session.add(AccountRow(username=username, password_hash=password_hash,
                                    driver_id=driver_id, created_at=now))
+
+    async def set_password_hash(self, username: str, password_hash: str) -> bool:
+        """Replace the password hash of an account; False if there is no such account."""
+        _check_hash(password_hash)
+        async with self._sessions.begin() as session:
+            row = await session.scalar(select(AccountRow).where(AccountRow.username == username))
+            if row is None:
+                return False
+            row.password_hash = password_hash
+            return True
 
     async def check(self, username: str, password: str) -> str | None:
         """The driver id if the password is right, else None."""

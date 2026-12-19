@@ -1,8 +1,9 @@
 """Temporary guest drivers for the public demo.
 
-A visitor clicks "Try the demo" and gets a copy of a simulated development driver (its events
-and the memories learned from them) under a new driver id, so visitors never see each other's
-chats. A guest ends after `guest_hours`; then everything of that driver is erased.
+A visitor starts either with an example driver, a copy of a simulated development driver (its
+events and the memories learned from them), or as a new driver with no memories. Each guest
+has a new driver id, so visitors never see each other's chats. A guest ends after
+`guest_hours`; then everything of that driver is erased.
 """
 
 import asyncio
@@ -104,9 +105,11 @@ class Guests:
         async with self.store.engine.begin() as conn:
             await conn.run_sync(ApiBase.metadata.create_all)
 
-    async def create(self, client_ip: str, now: datetime) -> tuple[str, datetime]:
-        """A new guest driver with a copy of a template: (driver id, end time).
-        Raises GuestLimitReached when the daily limits are used up."""
+    async def create(self, client_ip: str, now: datetime,
+                     example: bool = True) -> tuple[str, datetime]:
+        """A new guest driver: (driver id, end time). With `example` it starts as a copy of a
+        template, otherwise with no memories. Raises GuestLimitReached when the daily limits
+        are used up."""
         async with self._lock:
             day = now.date().isoformat()
             self._per_ip = {k: v for k, v in self._per_ip.items() if k[0] == day}
@@ -117,12 +120,13 @@ class Guests:
                 raise GuestLimitReached("the demo is full for today, please try again tomorrow")
             driver_id = PREFIX + secrets.token_hex(6)
             expires = now + timedelta(hours=self.settings.guest_hours)
-            events, records = copy_template(secrets.choice(self.templates), driver_id)
             async with self._sessions.begin() as session:
                 session.add(GuestRow(driver_id=driver_id, created_at=now, expires_at=expires))
-            memory = self.store.driver(driver_id)
-            await memory.add_events(events)
-            await memory.import_records(records)
+            if example:
+                events, records = copy_template(secrets.choice(self.templates), driver_id)
+                memory = self.store.driver(driver_id)
+                await memory.add_events(events)
+                await memory.import_records(records)
             self._per_ip[(day, client_ip)] = self._per_ip.get((day, client_ip), 0) + 1
             return driver_id, expires
 

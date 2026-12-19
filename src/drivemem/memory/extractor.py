@@ -3,11 +3,11 @@
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from drivemem.llm import Stopwatch, Usage, prompt_version, structured
 from drivemem.memory.store import MemoryRecord
@@ -86,7 +86,24 @@ class Operation(BaseModel):
 class Changes(BaseModel):
     """All changes for one message (empty if nothing is worth remembering)."""
 
-    operations: list[Operation]
+    states_fact: bool = Field(description=(
+        "True only if the message itself tells something lasting about the driver, or asks to "
+        'remember or forget something. False for a question ("What do you know about me?", '
+        '"How long until I arrive?"), a request to the assistant or the car ("Set up the car '
+        'the way I like it", "Plan my drive to Munich") and small talk: they state no fact.'))
+    operations: list[Operation] = Field(description=(
+        "The changes; empty when states_fact is false. Never add a fact that the message "
+        "does not state."))
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_left_out(cls, data: Any) -> Any:
+        """A model that leaves out states_fact is taken at its operations (the old schema);
+        one that says "no fact" sometimes leaves out the empty operations list."""
+        if isinstance(data, dict):
+            data = {"states_fact": True, **data}
+            data.setdefault("operations", [])
+        return data
 
 
 PROMPT_VERSION = prompt_version(SYSTEM_PROMPT, Changes)
@@ -140,4 +157,6 @@ class LLMExtractor:
         usage = Usage.from_message(result["raw"])
         if result["parsed"] is None:
             return Extraction([], usage, latency, f"parse: {result['parsing_error']}"[:300])
-        return Extraction(result["parsed"].operations, usage, latency)
+        parsed = result["parsed"]
+        # A question or a request states no fact: its operations would be made up.
+        return Extraction(parsed.operations if parsed.states_fact else [], usage, latency)

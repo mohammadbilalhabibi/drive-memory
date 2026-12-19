@@ -1,7 +1,7 @@
 // Drive Memory web page. All text from the server is inserted with textContent, never as HTML.
 "use strict";
 
-// [button label, message sent]
+// [button label, message sent]: for a driver with memories, and for a new one
 const EXAMPLES = [
   ["What do you know about me?", "What do you know about me?"],
   ["Plan a trip to Munich", "Plan my drive to Munich on Saturday with a charging stop and a lunch break, then start the navigation."],
@@ -9,6 +9,14 @@ const EXAMPLES = [
   ["I prefer scenic routes now", "From now on I prefer the scenic route for navigation."],
   ["My brother plays techno", "My brother always plays techno."],
   ["Forget my favourite cuisine", "Please forget my favourite cuisine."],
+];
+const NEW_EXAMPLES = [
+  ["I like it at 22 °C", "I like the cabin at 22 degrees."],
+  ["I'm vegetarian", "I'm vegetarian."],
+  ["I prefer scenic routes", "I prefer scenic routes when I drive."],
+  ["What do you know about me?", "What do you know about me?"],
+  ["Set up the car", "Set up the car the way I like it."],
+  ["Plan a trip to Munich", "Plan my drive to Munich on Saturday with a lunch break, then start the navigation."],
 ];
 
 let token = null; // kept in memory only: reloading the page means signing in again
@@ -40,7 +48,7 @@ async function api(path, body, method = "POST") {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (response.status === 401 && token) {
-    signOut("Your session ended. Please sign in again.");
+    signOut("Your session ended. Start again or sign in.");
     throw new Error("signed out");
   }
   const data = await response.json().catch(() => ({}));
@@ -56,30 +64,58 @@ async function graphql(query, variables = {}) {
 
 // ---- sign in / out ----
 
-function show(signedIn) {
-  $("login-view").hidden = signedIn;
-  $("app-view").hidden = !signedIn;
-  $("who").hidden = !signedIn;
+// view: "start" (the two ways in), "signin" or "app"
+function show(view) {
+  $("start-view").hidden = view !== "start";
+  $("signin-view").hidden = view !== "signin";
+  $("app-view").hidden = view !== "app";
+  $("who").hidden = view !== "app";
+  $("show-signin").hidden = view !== "start";
+  if (view !== "app") $("badge").hidden = true;
 }
 
 function signOut(message = "") {
   token = null;
   $("chat-log").replaceChildren();
-  $("login-error").textContent = message;
-  show(false);
+  $("start-error").textContent = message;
+  show("start");
+}
+
+function badge(text) {
+  $("badge").textContent = text;
+  $("badge").hidden = !text;
+}
+
+function showExamples(list) {
+  $("examples").replaceChildren(...list.map(([label, text]) =>
+    el("button", { type: "button", title: text, onclick: () => send(text) }, label)));
 }
 
 async function startSession(accessToken) {
   token = accessToken;
-  show(true);
-  const me = (await graphql("{ me { username driverId guestUntil } }")).me;
+  show("app");
+  const me = (await graphql("{ me { username driverId guestUntil currentMemories storedEvents } }")).me;
+  const known = me.currentMemories;
   if (me.guestUntil) {
     const ends = new Date(me.guestUntil + (me.guestUntil.endsWith("Z") ? "" : "Z"));
-    $("who-name").textContent = `Guest (driver ${me.driverId}), deleted ${ends.toLocaleString()}`;
+    const hours = Math.max(1, Math.round((ends - Date.now()) / 3600000));
+    $("who-name").textContent = `Guest driver · erased in ${hours} h`;
+    $("who-name").title = `Driver ${me.driverId}, erased ${ends.toLocaleString()}`;
   } else {
-    $("who-name").textContent = `${me.username} (driver ${me.driverId})`;
+    $("who-name").textContent = me.username;
+    $("who-name").title = `Driver ${me.driverId}`;
   }
-  addAssistant({ reply: "Hello! I already know this driver from 8 weeks of simulated drives. Tell me something about you, ask me what I know, or ask me to do something in the car." });
+  badge(me.storedEvents && me.guestUntil ? "simulated driver data" : (known ? "" : "new driver"));
+  showExamples(known ? EXAMPLES : NEW_EXAMPLES);
+  let hello;
+  if (!known) {
+    hello = "Hi! I don't know anything about you yet. Tell me what you like (cabin temperature, music, food, routes) and I'll remember it. Then ask me what I know, or let me set up the car.";
+  } else if (me.guestUntil) {
+    hello = "Hello! I already know this driver from 8 weeks of simulated drives. Ask me what I know, tell me something new, or ask me to do something in the car.";
+  } else {
+    hello = `Welcome back! I remember ${known} things about this driver. Ask me what I know, tell me something new, or ask me to do something in the car.`;
+  }
+  addAssistant({ reply: hello });
   refresh();
 }
 
@@ -95,18 +131,26 @@ $("login-form").addEventListener("submit", async (event) => {
   }
 });
 
-$("guest").addEventListener("click", async () => {
-  $("login-error").textContent = "";
-  $("guest").disabled = true;
+async function startGuest(start) {
+  $("start-error").textContent = "";
+  for (const id of ["start-example", "start-new"]) $(id).disabled = true;
   try {
-    await startSession((await api("/api/guest", {})).access_token);
+    await startSession((await api("/api/guest", { start })).access_token);
   } catch (error) {
-    $("login-error").textContent = error.message;
+    $("start-error").textContent = error.message;
   } finally {
-    $("guest").disabled = false;
+    for (const id of ["start-example", "start-new"]) $(id).disabled = false;
   }
-});
+}
 
+$("start-example").addEventListener("click", () => startGuest("example"));
+$("start-new").addEventListener("click", () => startGuest("new"));
+$("show-signin").addEventListener("click", () => {
+  $("login-error").textContent = "";
+  show("signin");
+  $("username").focus();
+});
+$("back").addEventListener("click", () => show("start"));
 $("logout").addEventListener("click", () => signOut());
 
 // ---- chat ----
@@ -178,9 +222,6 @@ $("chat-form").addEventListener("submit", (event) => {
   event.preventDefault();
   send($("message").value);
 });
-
-$("examples").append(...EXAMPLES.map(([label, text]) =>
-  el("button", { type: "button", title: text, onclick: () => send(text) }, label)));
 
 function status(text, bad = false) {
   $("status").textContent = text;

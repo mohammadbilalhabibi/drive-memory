@@ -85,6 +85,7 @@ def score_trip(task: Task, trips: list[TripRequest], actions: Actions,
             "shared": len(shared), "not_needed_shared": kinds.count("not_needed"),
             "personal_shared": kinds.count("personal"), "unknown_shared": kinds.count("unknown"),
             "refused_old_versions": len(trip.refused) if trip else 0,
+            "old_versions_replaced": len(trip.replaced) if trip else 0,
             "blocked_by_code": len(trip.blocked) if trip else 0}
 
 
@@ -110,5 +111,7 @@ def summarise_trips(scores: list[dict]) -> dict:
                                           for s in scores)
     out["personal_details_shared"] = sum(s["personal_shared"] for s in scores)
     out["sensor_or_calendar_memories_blocked"] = sum(s["blocked_by_code"] for s in scores)
+    out["old_versions_replaced_by_current"] = sum(s.get("old_versions_replaced", 0)
+                                                  for s in scores)
     out["memories_shared_per_trip"] = round(sum(s["shared"] for s in scores) / n, 2) if n else None
     return out

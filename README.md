@@ -9,9 +9,9 @@ known.
 and the assistant acts: it controls a simulated car over MCP and plans trips with a second agent
 over A2A, sending that agent only the memories the trip needs. A web page and API with login let
 a driver chat and view, correct and delete their memories (GraphQL). It runs in Docker, with
-"Try the demo" guest sessions, and live on AWS in Frankfurt with Amazon Nova Lite:
-**https://18-197-196-24.sslip.io** (click "Try the demo"; guests and messages have daily
-limits). See [docs/PLAN.md](docs/PLAN.md).
+guest sessions, and live on AWS in Frankfurt with Amazon Nova Lite:
+**https://18-197-196-24.sslip.io** (start with the example driver or as a new driver; guests
+and messages have daily limits). See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
 
@@ -26,6 +26,14 @@ calendar -------> routine detector (statistics) -------------+    (one driver pe
 
 - **Chat:** the LLM sees the message and the driver's current memories and proposes *add*,
   *update* or *delete*. It must also say whose fact it is and whether it is lasting.
+- **No made-up memories:** the LLM must first say whether the message states a fact at all;
+  for a question or a request its changes are dropped in code. The page's own suggestions
+  ("What do you know about me?", "Set up the car the way I like it.") made Nova Lite add an
+  invented memory in 69 of 70 tries (for example "partner's name = Anna"); with this check
+  0 of 70, while 20 of 20 messages with real facts still changed the memory
+  ([eval/run_gate_probe.py](eval/run_gate_probe.py)). The simulated drivers never send such
+  messages, so the write results did not show it; they were measured again with the check
+  (rows `nova_lite_gate`, finding 8 under "Choosing the model on Amazon Bedrock").
 - **Rules enforced in code, whatever the LLM says:** nothing about other people or one-time
   wishes is stored; an update must name the same topic as the memory it changes; each topic
   has at most one current memory.
@@ -74,9 +82,10 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
   and place id in it exists.
 - **What leaves the car is decided per trip.** The assistant names memories by number, at most
   one for each purpose: route, place to charge, diet and favourite cuisine. Code turns the
-  numbers into the text that is sent, refuses old versions and memories for a stop the driver
-  did not ask for, keeps memories learned from car sensors or the calendar inside the car
-  whatever the model asks, and records exactly what was sent.
+  numbers into the text that is sent, uses the current version of a memory when the model
+  names an old one, refuses memories for a stop the driver did not ask for, keeps memories
+  learned from car sensors or the calendar inside the car whatever the model asks, and records
+  exactly what was sent.
 - In the evaluation the planner runs in the same process, but is called with real HTTP
   requests, so the same code works with the planner on another server.
 
@@ -85,7 +94,7 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
 ```
 browser --> FastAPI
               |-- POST /api/login   password (Argon2 hash) -> signed token (JWT, 60 minutes)
-              |-- POST /api/guest   copy of a simulated driver, erased after 24 hours
+              |-- POST /api/guest   example driver or new driver, erased after 24 hours
               |-- POST /api/chat    store message -> write path + router -> reply
               |-- POST /graphql     view, correct, delete memories (Strawberry GraphQL)
               '-- GET  /api/car     the driver's simulated car
@@ -94,11 +103,15 @@ browser --> FastAPI
 - **One account per driver.** The driver id comes only from the signed token, and every
   database query is filtered by it. Tests check that one driver cannot read, correct or delete
   another driver's memories, or control their car.
-- **"Try the demo" needs no account.** Each visitor gets a copy of simulated development
-  driver `dev-000` (8 weeks of events and the memories write run v4 learned from them) under a
-  new driver id, so visitors never see each other's chats. After 24 hours the copy and
-  everything the visitor added are erased. At most 5 new guests per address and 100 in all
-  per day.
+- **Guests need no account.** A visitor starts with an example driver, a copy of simulated
+  development driver `dev-000` (8 weeks of events and the memories write run v4 learned from
+  them), or as a new driver with no memories. Each guest has a new driver id, so visitors
+  never see each other's chats. After 24 hours the guest and everything the visitor added are
+  erased. At most 5 new guests per address and 100 in all per day.
+- **No public sign-up.** The only account on the server is the owner's: on the laptop,
+  [scripts/owner_account.py](scripts/owner_account.py) hashes the password (Argon2) and
+  stores only the hash in SSM Parameter Store; the API creates the account when it starts,
+  with a copy of the example driver.
 - **Every chat message goes through the write path.** A small router (one cheap model call, at
   the same time as the write path) picks who replies:
   - *remember*: code writes the reply from what really changed ("I'll remember: ...",
@@ -179,6 +192,8 @@ Prompt versions, with the assistant choosing what to share (20 car set-ups, 40 t
 |---|---|---|---|---|---|---|---|---|
 | nova2_lite | Nova 2 Lite | 90.0% (18/20) | 0.0% (0/20) | 70.0% (28/40) | 89.5% (102/114) | 30.0% (12/40) | 6 | 0.0% (0/40) |
 | nova_lite | Nova Lite | 85.0% (17/20) | 0.0% (0/20) | 62.5% (25/40) | 79.0% (90/114) | 30.0% (12/40) | 26 | 0.0% (0/40) |
+| nova_lite_gate | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 95.0% (38/40) | 98.2% (112/114) | 0.0% (0/40) | 10 | 12.5% (5/40) |
+| nova_lite_gate2 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 10 | 17.5% (7/40) |
 | nova_lite_tuned | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 86.0% (98/114) | 2.5% (1/40) | 22 | 0.0% (0/40) |
 | nova_lite_tuned2 | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 91.2% (104/114) | 0.0% (0/40) | 17 | 0.0% (0/40) |
 | nova_lite_tuned3 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 7 | 2.5% (1/40) |
@@ -224,6 +239,7 @@ wording and are kept for the final measurement.
 |---|---|---|---|---|---|---|---|---|---|
 | nova2_lite | Nova 2 Lite | Memory (this project) | 84.1% (228/271) | 86.9% (166/191) | 77.5% (62/80) | 0 / 0 / 0 | 1,527 | $0.931 | 0.71 s / 1.03 s |
 | nova_lite | Nova Lite | Memory (this project) | 83.0% (225/271) | 91.1% (174/191) | 63.7% (51/80) | 0 / 0 / 0 | 1,081 | $0.097 | 0.47 s / 0.64 s |
+| nova_lite_gate | Nova Lite | Memory (this project) | 99.6% (270/271) | 100.0% (191/191) | 98.8% (79/80) | 0 / 0 / 0 | 1,301 | $0.114 | 0.45 s / 0.57 s |
 | nova_lite_tuned | Nova Lite | Memory (this project) | 92.2% (250/271) | 99.5% (190/191) | 75.0% (60/80) | 0 / 0 / 0 | 1,224 | $0.108 | 0.47 s / 0.70 s |
 | nova_lite_tuned2 | Nova Lite | Memory (this project) | 98.5% (267/271) | 99.5% (190/191) | 96.2% (77/80) | 0 / 0 / 0 | 1,305 | $0.114 | 0.46 s / 0.61 s |
 | v1 | gpt-4o-mini | Memory (this project) | 100.0% (271/271) | 100.0% (191/191) | 100.0% (80/80) | 0 / 0 / 0 | 685 | $0.118 | 0.98 s / 1.45 s |
@@ -282,6 +298,7 @@ What it shows:
 |---|---|---|---|---|---|---|---|---|---|---|
 | nova2_lite | Nova 2 Lite | 90.7% (127/140) | 90.0% (90/100) | 12.0% (6/50) | 78.0% (39/50) | 0.0% (0/20) | 0 | 95.5% (127/133) | $0.522 | 0.55 s / 0.86 s |
 | nova_lite | Nova Lite | 93.6% (131/140) | 92.0% (92/100) | 10.0% (5/50) | 80.0% (40/50) | 0.0% (0/20) | 0 | 96.3% (131/136) | $0.071 | 0.56 s / 0.65 s |
+| nova_lite_gate | Nova Lite | 100.0% (140/140) | 100.0% (100/100) | 0.0% (0/50) | 100.0% (50/50) | 0.0% (0/20) | 0 | 100.0% (140/140) | $0.081 | 0.40 s / 0.68 s |
 | nova_lite_tuned | Nova Lite | 100.0% (140/140) | 98.0% (98/100) | 0.0% (0/50) | 98.0% (49/50) | 0.0% (0/20) | 0 | 97.9% (140/143) | $0.081 | 0.58 s / 0.72 s |
 | v1 | gpt-4o-mini | 92.1% (129/140) | 83.0% (83/100) | 6.0% (3/50) | 80.0% (40/50) | 15.0% (3/20) | 4 | 94.2% (129/137) | $0.064 | 0.64 s / 1.13 s |
 | v2 | gpt-4o-mini | 99.3% (139/140) | 98.0% (98/100) | 8.0% (4/50) | 92.0% (46/50) | 0.0% (0/20) | 11 | 90.3% (139/154) | $0.082 | 0.71 s / 1.35 s |
@@ -362,8 +379,28 @@ for a free slot at 18 calls per minute (`--rpm 18`). The latencies leave out tha
    covered only the system prompt, not the field descriptions, so `nova_lite` and
    `nova_lite_tuned` show the same write prompt version although their field descriptions
    differ. The routing prompt was not tuned for Nova Lite.
+8. **A check against made-up memories (`nova_lite_gate`).** The page's own suggestions made
+   Nova Lite invent memories (see "How memories are written"), so memory writing now first
+   says whether the message states a fact at all. Measured again on the same 20 drivers:
+   memory writing 140/140 current facts, 100/100 learned by day 14, 50/50 old versions kept
+   and precision 140/140 (`nova_lite_tuned`: 98/100, 49/50, 140/143), at the same cost; answers
+   270/271 (267/271), refusals 79/80 (77/80), no leak; car set-ups 20/20. Trips 38/40 (40/40):
+   for one driver the assistant twice chose the old route preference ("scenic route") instead
+   of the current one. Code refused the old version, so no stale memory was sent, but the
+   route was the fastest instead of avoiding tolls. The memories it saw differed from those of
+   `nova_lite_tuned` only in wording. In 3 of 576 messages Nova said "no fact" and left out the
+   empty list of changes, so the reply failed validation; nothing was lost (no change was
+   wanted), and code now reads the missing list as empty.
+9. **Code uses the current version when the assistant names an old one (`nova_lite_gate2`).**
+   Versions of a memory are linked, so code can send the current one instead of only refusing
+   the old one; the other checks still apply to it. Same prompt and memories as
+   `nova_lite_gate`: trips 40/40 again, 114/114 needed preferences sent, no unneeded memory;
+   the swap was used on exactly the 2 trips that had failed. **Still open:** on trips the
+   assistant also changed the temperature, drive mode or music without being asked: 7 of 40
+   trips (5 drivers), against 5 of 40 in `nova_lite_gate` and 1 of 40 in `nova_lite_tuned3`.
+   This needs prompt work, measured on these drivers.
 
-**These are development numbers: Nova Lite went through four prompt versions on these 20
+**These are development numbers: Nova Lite went through five prompt versions on these 20
 drivers.** The test drivers are kept for the final measurement.
 
 **Decision:** the demo uses Nova Lite on Bedrock for every step: routing, memory writing,
@@ -404,13 +441,13 @@ with the memories of write run v4 (no model calls):
 .venv\Scripts\python -m uvicorn drivemem.api.app:create_app --factory --port 8000
 ```
 
-Then open http://127.0.0.1:8000 and click "Try the demo", or sign in with `DEMO_USERNAME` and
-`DEMO_PASSWORD`.
+Then open http://127.0.0.1:8000 and choose one of the two starts, or sign in with
+`DEMO_USERNAME` and `DEMO_PASSWORD`.
 
 The same in Docker, as on the server: a proxy (Caddy), the API, and the trip planner as its
 own service, so the agent-to-agent call crosses a real network. On the server the containers
 call Bedrock with the server's role; on the laptop they have no AWS sign-in, so in Docker the
-chat needs `LLM_PROVIDER=openai` and a key (the page and "Try the demo" work without one).
+chat needs `LLM_PROVIDER=openai` and a key (the page and the guest starts work without one).
 The AWS setup and deploy are in [infra/README.md](infra/README.md).
 
 ```powershell

@@ -3,7 +3,7 @@
 import asyncio
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Protocol
 
 import httpx
@@ -14,6 +14,7 @@ from drivemem.agents.planner import build_planner_app
 from drivemem.api.accounts import Accounts
 from drivemem.api.auth import LoginThrottle
 from drivemem.api.guests import Guests
+from drivemem.api.owner import ensure_owner
 from drivemem.assistant.answer import Assistant, Reply
 from drivemem.assistant.context import Context
 from drivemem.assistant.router import Router, RouterLike
@@ -94,6 +95,8 @@ async def start_services(settings: Settings, brains: Brains | None = None) -> Se
     await accounts.create_tables()
     guests = Guests(store, settings)
     await guests.create_tables()
+    await ensure_owner(settings, accounts, store, guests.templates,
+                       datetime.now(UTC).replace(tzinfo=None))
     brains = brains or make_brains(settings)
     timeout = settings.llm_timeout * 4
     if settings.planner_url:

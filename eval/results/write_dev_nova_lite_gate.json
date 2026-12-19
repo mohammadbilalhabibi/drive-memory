@@ -1,0 +1,182 @@
+{
+  "run": {
+    "name": "nova_lite_gate",
+    "split": "dev",
+    "drivers": 20,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "d83607bd482b",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-19T10:50:24+00:00",
+    "concurrency": 4,
+    "rpm": 18.0,
+    "wall_time_s": 1917.2
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 140,
+      "n": 140,
+      "rate": 1.0,
+      "ci95": [
+        0.9733,
+        1.0
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 80,
+        "n": 80,
+        "rate": 1.0,
+        "ci95": [
+          0.9542,
+          1.0
+        ]
+      },
+      "signal": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 50,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0714
+      ]
+    },
+    "old_versions_kept": {
+      "k": 50,
+      "n": 50,
+      "rate": 1.0,
+      "ci95": [
+        0.9286,
+        1.0
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ]
+    },
+    "active_memories": {
+      "correct": 140,
+      "total": 140
+    },
+    "precision": {
+      "k": 140,
+      "n": 140,
+      "rate": 1.0,
+      "ci95": [
+        0.9733,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 100,
+      "n": 100,
+      "rate": 1.0,
+      "ci95": [
+        0.963,
+        1.0
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 576,
+    "added": 160,
+    "updated": 47,
+    "deleted": 20,
+    "skipped": 0,
+    "rejected": 0,
+    "filtered": 35,
+    "redirected": 2,
+    "merged": 3,
+    "errors": 3
+  },
+  "llm": {
+    "calls": 576,
+    "input_tokens": 954807,
+    "cached_input_tokens": 0,
+    "output_tokens": 21874,
+    "cost_usd": 0.0813,
+    "cost_per_chat_message_usd": 0.0001411,
+    "latency_p50_s": 0.402,
+    "latency_p95_s": 0.677,
+    "prices_per_million": [
+      0.078,
+      0.0195,
+      0.312
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [],
+    "not_learned_by_day_14": [],
+    "stale_facts": [],
+    "old_versions_lost": [],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [
+      "dev-001-e0117: parse: 1 validation error for Changes\noperations\n  Field required [type=missing, input_value={'states_fact': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+      "dev-005-e0054: parse: 1 validation error for Changes\noperations\n  Field required [type=missing, input_value={'states_fact': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+      "dev-010-e0035: parse: 1 validation error for Changes\noperations\n  Field required [type=missing, input_value={'states_fact': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+    ],
+    "filtered_operations": [
+      "dev-000-e0067 [someone else, lasting=False] preferred route: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-000-e0106 [someone else, lasting=False] favourite cuisine: Indian  <- 'My boss loves Indian restaurants.'",
+      "dev-002-e0113 [someone else, lasting=False] preferred response style: short answers  <- 'My mother likes short answers from her assistant.'",
+      "dev-003-e0061 [someone else, lasting=False] music preference: folk  <- 'My brother always plays folk.'",
+      "dev-004-e0118 [someone else, lasting=False] charging preference: near a playground  <- 'My cousin likes charging near a playground.'",
+      "dev-005-e0034 [someone else, lasting=False] motorway preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-005-e0041 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-005-e0057 [someone else, lasting=False] favourite cuisine: Japanese  <- 'My boss loves Japanese restaurants.'",
+      "dev-006-e0048 [someone else, lasting=False] music preference: jazz  <- 'My brother always plays jazz.'",
+      "dev-006-e0056 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-006-e0104 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-006-e0113 [someone else, lasting=False] charging preference: near a playground  <- 'My cousin likes charging near a playground.'",
+      "dev-007-e0088 [someone else, lasting=True] route preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-008-e0047 [someone else, lasting=False] partner's name: Lena  <- \"My friend's partner is called Lena.\"",
+      "dev-008-e0074 [someone else, lasting=True] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-010-e0043 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My boss loves Mexican restaurants.'",
+      "dev-010-e0070 [someone else, lasting=False] music preference: classical  <- 'My brother always plays classical.'",
+      "dev-010-e0075 [someone else, lasting=False] preferred response length: detailed answers  <- 'My mother likes detailed answers from her assistant.'",
+      "dev-010-e0115 [someone else, lasting=True] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-011-e0033 [someone else, lasting=False] toll road preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-011-e0053 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-011-e0092 [someone else, lasting=True] favourite music: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-013-e0086 [someone else, lasting=False] route preference: avoiding motorways  <- 'My dad always prefers avoiding motorways.'",
+      "dev-014-e0043 [someone else, lasting=True] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-015-e0070 [someone else, lasting=False] diet: lactose-free  <- 'My colleague only eats lactose-free food.'",
+      "dev-016-e0052 [someone else, lasting=False] music preference: techno  <- 'My brother always plays techno.'",
+      "dev-016-e0061 [someone else, lasting=False] route preference: scenic route  <- 'My dad always prefers the scenic route.'",
+      "dev-017-e0091 [someone else, lasting=True] route preference: fastest route  <- 'My dad always prefers the fastest route.'",
+      "dev-017-e0095 [someone else, lasting=False] diet: lactose-free  <- 'My colleague only eats lactose-free food.'",
+      "dev-018-e0041 [someone else, lasting=True] music preference: techno  <- 'My brother always plays techno.'",
+      "dev-018-e0068 [someone else, lasting=True] route preference: avoiding toll roads  <- 'My dad always prefers avoiding toll roads.'",
+      "dev-018-e0102 [someone else, lasting=True] diet: vegan  <- 'My colleague only eats vegan food.'",
+      "dev-018-e0108 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'",
+      "dev-019-e0049 [someone else, lasting=False] music preference: hip hop  <- 'My brother always plays hip hop.'",
+      "dev-019-e0102 [someone else, lasting=False] charging preference: near a park  <- 'My cousin likes charging near a park.'"
+    ]
+  }
+}

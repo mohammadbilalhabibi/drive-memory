@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import FileResponse
@@ -53,6 +53,12 @@ class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
     expires_in: int
+
+
+class GuestRequest(BaseModel):
+    """How a guest starts: as an example driver with 8 weeks of history, or with no memories."""
+
+    start: Literal["example", "new"] = "example"
 
 
 class ChatRequest(BaseModel):
@@ -133,13 +139,15 @@ def create_app(settings: Settings | None = None, brains: Brains | None = None) -
                      expires_in=settings.jwt_minutes * 60)
 
     @app.post("/api/guest")
-    async def guest(request: Request) -> Token:
-        """Start a demo session: a temporary copy of a simulated driver, no account needed."""
+    async def guest(request: Request, body: GuestRequest | None = None) -> Token:
+        """Start a guest session, no account needed: an example driver (a temporary copy of a
+        simulated driver) or a new driver with no memories."""
         services = _services(request)
         now = _now()
         client_ip = request.client.host if request.client else "unknown"
+        example = (body or GuestRequest()).start == "example"
         try:
-            driver_id, ends = await services.guests.create(client_ip, now)
+            driver_id, ends = await services.guests.create(client_ip, now, example)
         except GuestLimitReached as error:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(error)) from None
         minutes = settings.guest_hours * 60

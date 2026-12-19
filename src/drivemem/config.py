@@ -52,7 +52,13 @@ class Settings(BaseSettings):
     demo_username: str = "demo"
     demo_password: SecretStr = SecretStr("")
     demo_driver: str = "dev-000"
-    # "Try the demo": temporary copies of simulated drivers (src/drivemem/api/guests.py).
+    # The owner's own login on the server (src/drivemem/api/owner.py). Only an Argon2 hash of
+    # the password, made on the laptop by scripts/owner_account.py; created at start if
+    # missing, with a copy of OWNER_DRIVER ("new": no memories). A new hash replaces the old.
+    owner_username: str = ""
+    owner_password_hash: SecretStr = SecretStr("")
+    owner_driver: str = "dev-000"
+    # Guests: temporary example drivers or new drivers (src/drivemem/api/guests.py).
     guest_hours: int = 24  # a guest and all its data are erased after this time
     guest_daily_limit: int = 100  # new guests per day, all visitors together
     guest_per_ip_daily: int = 5  # new guests per day from one IP address
