@@ -11,6 +11,7 @@ Needs Docker Desktop and the Terraform outputs of infra/base and infra/app.
 param([string]$Region = "eu-central-1", [int]$TimeoutSeconds = 600)
 
 $ErrorActionPreference = "Stop"
+$env:AWS_PAGER = ""  # in a terminal window the AWS CLI would wait in a pager for a key press
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 function Invoke-Native([string]$What, [scriptblock]$Command) {

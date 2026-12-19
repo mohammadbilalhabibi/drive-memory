@@ -204,9 +204,13 @@ the demo is nearly ready):
    (app, planner, Argon2 and SQLite checked on aarch64); CI on an ARM runner should be faster.
    Found on the way: an empty `AWS_PROFILE` breaks the AWS SDK in a container, so
    the app's setting is now `LLM_AWS_PROFILE`.
-   Live since 19 Dec 2026 at https://18-197-196-24.sslip.io (commit 1039150). Found on the
-   way: the registry's login token (2,740 characters) does not fit the Windows credential store
-   (2,560 bytes), so the release keeps it in a temporary Docker settings folder. Measured:
+   Live since 19 Dec 2026 at https://18-197-196-24.sslip.io (commit 1039150; the two starts
+   and the check against made-up memories since commit dc73c54, checked on the live page: the
+   suggestions "What do you know about me?" and "Set up the car the way I like it." added no
+   memory). Found on the way: the registry's login token (2,740 characters) does not fit the
+   Windows credential store (2,560 bytes), so the release keeps it in a temporary Docker
+   settings folder; in a terminal window the AWS CLI waited in its pager at the end of a
+   release, so the release turns the pager off. Measured:
    - release from the laptop 607 s (build about 425 s under emulation, upload about 58 s); the
      deploy command on the server 79 s, of which about 60 s is waiting for the first health
      checks of planner and API (they run every 30 s);
