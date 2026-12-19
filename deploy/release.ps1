@@ -47,13 +47,28 @@ if ($known) {
     Write-Host "== $image is already in the registry"
 } else {
     Write-Host "== build and push $image"
+    # The registry's login token (about 2,700 characters) does not fit the Windows credential
+    # store (2,560 bytes), which "docker login" uses. So this run gets its own Docker settings
+    # folder holding only that login, deleted at the end; the usual settings stay untouched.
     $registry = $repository.Split("/")[0]
-    Invoke-Native "docker login" {
-        aws ecr get-login-password --region $Region |
-            docker login --username AWS --password-stdin $registry
-    } | Out-Null
-    Invoke-Native "docker build" {
-        docker buildx build --platform linux/arm64 --provenance=false --tag $image --push .
+    $engine = Invoke-Native "docker context" {
+        docker context inspect --format "{{.Endpoints.docker.Host}}"
+    }
+    $token = Invoke-Native "ecr login" { aws ecr get-login-password --region $Region }
+    $login = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("AWS:$token"))
+    $dockerConfig = Join-Path ([IO.Path]::GetTempPath()) "drivemem-docker-$([guid]::NewGuid())"
+    New-Item -ItemType Directory $dockerConfig | Out-Null
+    try {
+        @{ auths = @{ $registry = @{ auth = $login } } } | ConvertTo-Json -Depth 3 |
+            Set-Content -Encoding ascii (Join-Path $dockerConfig "config.json")
+        $env:DOCKER_CONFIG = $dockerConfig
+        $env:DOCKER_HOST = $engine
+        Invoke-Native "docker build" {
+            docker buildx build --platform linux/arm64 --provenance=false --tag $image --push .
+        }
+    } finally {
+        Remove-Item Env:DOCKER_CONFIG, Env:DOCKER_HOST -ErrorAction SilentlyContinue
+        Remove-Item -Recurse -Force $dockerConfig
     }
 }
 
