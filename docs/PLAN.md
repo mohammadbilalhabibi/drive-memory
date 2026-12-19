@@ -112,7 +112,7 @@ Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
-## Stage 6 plan: AWS (approved; steps 1 to 5 done, the demo is live, CI added)
+## Stage 6 plan: AWS (approved; steps 1 to 5 and 7 done, the demo is live)
 
 Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
 
@@ -210,7 +210,8 @@ the demo is nearly ready):
    and starts the deploy. Tested locally with stand-ins for AWS: deploy in 17 s, page and guest
    start through the proxy, a second deploy restarts nothing, a missing secret or a bad tag is
    refused. The ARM image (201 MB) builds on the laptop under emulation in 536 s and runs
-   (app, planner, Argon2 and SQLite checked on aarch64); CI on an ARM runner should be faster.
+   (app, planner, Argon2 and SQLite checked on aarch64); on GitHub's ARM runner it builds in
+   31 s (step 7).
    Found on the way: an empty `AWS_PROFILE` breaks the AWS SDK in a container, so
    the app's setting is now `LLM_AWS_PROFILE`.
    Live since 19 Dec 2026 at https://18-197-196-24.sslip.io (commit 1039150; the two starts
@@ -244,7 +245,7 @@ the demo is nearly ready):
    when the model names an old one (`nova_lite_gate2`): 40/40 trips again. Still open: on 7 of
    40 trips it also changed the car without being asked (1 of 40 in `nova_lite_tuned3`).
    Still open: `terraform destroy`, tested when the demo is taken down.
-7. **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)), on every push to main
+7. ✅ **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)), on every push to main
    and every pull request, with no secrets and no AWS access: ruff, pytest and the
    README-table check; `terraform fmt` and `validate` for the three stacks; the server image
    built on a GitHub ARM runner, started like on the server and called (health, page, a new
@@ -252,7 +253,10 @@ the demo is nearly ready):
    (`deploy/release.ps1`). Before the first push a fresh clone passed on Windows and in a
    Linux container without network (86 tests), and a pre-publication audit of all commits
    found no secrets or account ids; the history was rewritten once to remove a tool mention
-   and use a GitHub no-reply address.
+   and use a GitHub no-reply address. Public since 19 Dec 2026 at
+   https://github.com/mohammadbilalhabibi/drive-memory. First run (commit 7ab8b21): all three
+   jobs passed with no warnings, 54 s in total because they run side by side; Python 50 s
+   (installing packages 25 s, tests 16 s), Terraform 36 s, server image 39 s (build 31 s).
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
    days (no estimates in result tables), "Learned in stage 6".
 
