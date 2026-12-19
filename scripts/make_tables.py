@@ -151,19 +151,21 @@ def agent_run_table() -> str:
         "| Run | Model | Car set up right | Music invented | Trip done right "
         "| Needed preferences sent "
         "| Trips with unneeded memories sent | Sensor memories stopped by code "
-        "| Unrequested car changes on trips |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Unrequested car changes on trips | Trips without the comfort tools (check) |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in _load("agent_dev_*.json"):
         c, m = r["comfort"]["metrics"], r["trips"]["select"]["metrics"]
         blocked = m.get("sensor_or_calendar_memories_blocked")
+        scope = r["trips"]["select"].get("scope") or {}
         rows.append(
             f"| {r['run']['name']} | {_model(r)} | {_pct(c['success'])} "
             f"| {_pct(c['guessed_music'])} "
             f"| {_pct(m['success'])} | {_pct(m['needed_preferences_shared'])} "
             f"| {_pct(m['tasks_sharing_unneeded_memories'])} "
             f"| {'no guard yet' if blocked is None else blocked} "
-            f"| {_pct(m['unrequested_actions'])} |"
+            f"| {_pct(m['unrequested_actions'])} "
+            f"| {_pct(scope['comfort_tools_removed']) if scope.get('checked') else 'no check'} |"
         )
     return "\n".join(rows)
 

@@ -168,8 +168,8 @@ async def _handle(services: Services, driver_id: str, text: str, now: datetime) 
         done_before = len(car.actions)
         async with Client(make_car_server(car)) as car_client:
             run = await run_assistant(brains.agent_llm, text, now, await memory.everything(),
-                                      car_client, services.planner)
-        usage = usage + run.loop.usage + run.planner_usage
+                                      car_client, services.planner, scope=brains.scope)
+        usage = usage + run.usage + run.planner_usage
         response["reply"] = run.loop.final_text or "Sorry, that did not work. Please try again."
         response["car_actions"] = [{"tool": name, **args}
                                    for name, args in car.actions[done_before:]]

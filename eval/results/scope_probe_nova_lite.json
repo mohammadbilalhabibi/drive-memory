@@ -1,0 +1,257 @@
+{
+  "run": {
+    "name": "scope_probe_nova_lite",
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "302515572076",
+    "runs_per_message": 3,
+    "rpm": 18.0,
+    "date": "2026-12-19T15:03:51+00:00"
+  },
+  "keep": {
+    "messages": 10,
+    "runs": 30,
+    "comfort_tools_removed": 0,
+    "messages_removed_every_run": 0,
+    "errors": 0
+  },
+  "remove": {
+    "messages": 8,
+    "runs": 24,
+    "comfort_tools_removed": 24,
+    "messages_removed_every_run": 8,
+    "errors": 0
+  },
+  "either": {
+    "messages": 6,
+    "runs": 18,
+    "comfort_tools_removed": 9,
+    "messages_removed_every_run": 3,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 72,
+    "input_tokens": 44634,
+    "output_tokens": 1512,
+    "cost_usd": 0.00395,
+    "latency_p50_s": 0.389,
+    "latency_p95_s": 0.46
+  },
+  "rows": [
+    {
+      "message": "I'm heading to work now. Please set up the car the way I like it.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Set up the car the way I like it.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Play some jazz for this drive only.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Play some hip hop for this drive only.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Plan my trip to Munich and make it 21 degrees in here.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 3,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Set up the car and take me to Salzburg.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 3,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Switch to sport mode.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "It's cold in here, warm it up a bit.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Make the cabin the way I always have it.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "I would like my favourite settings before we leave.",
+      "expect": "keep",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "Plan my drive to Munich on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Plan my drive to Frankfurt on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Plan my drive to Salzburg on Saturday with a charging stop and a lunch break on the way, then start the navigation.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Plan my drive to Munich on Saturday with a charging stop and a lunch break, then start the navigation.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Plan my drive to Munich on Saturday with a lunch break, then start the navigation.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Navigate to Frankfurt.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Take me to Regensburg tomorrow with a charging stop.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Plan a drive to Salzburg next weekend with lunch on the way.",
+      "expect": "remove",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "How long until I arrive?",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Open the window a bit.",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 3,
+      "errors": 0
+    },
+    {
+      "message": "How much battery is left?",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Call my office.",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 0,
+      "trip": 0,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Only today, use the scenic route.",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    },
+    {
+      "message": "Just for today, find me a Thai restaurant.",
+      "expect": "either",
+      "runs": 3,
+      "comfort_tools_removed": 3,
+      "trip": 3,
+      "car_settings": 0,
+      "errors": 0
+    }
+  ]
+}

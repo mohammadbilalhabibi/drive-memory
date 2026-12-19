@@ -88,9 +88,15 @@ driver request --> assistant agent (LangGraph tool loop, the driver's memories i
 - **What leaves the car is decided per trip.** The assistant names memories by number, at most
   one for each purpose: route, place to charge, diet and favourite cuisine. Code turns the
   numbers into the text that is sent, uses the current version of a memory when the model
-  names an old one, refuses memories for a stop the driver did not ask for, keeps memories
-  learned from car sensors or the calendar inside the car whatever the model asks, and records
-  exactly what was sent.
+  names an old one whose subject fits the purpose (a route memory for the route), refuses
+  memories for a stop the driver did not ask for, keeps memories learned from car sensors or
+  the calendar inside the car whatever the model asks, and records exactly what was sent.
+- **A request for a trip alone gets no cabin tools.** Before the tool loop, one short call
+  reads only the request, not the memories, and answers two yes/no questions: does it ask for
+  a trip, and does it ask for a car setting (temperature, drive mode, music, or the usual
+  settings)? Only for "a trip and no setting" does code leave the three comfort tools out, so
+  the model is not even shown them. Any other answer, a failed call or a left-out field keeps
+  every tool ([src/drivemem/agents/scope.py](src/drivemem/agents/scope.py)).
 - In the evaluation the planner runs in the same process, but is called with real HTTP
   requests, so the same code works with the planner on another server.
 
@@ -198,20 +204,21 @@ Run `v4_repeat`, 40 trips:
 Prompt versions, with the assistant choosing what to share (20 car set-ups, 40 trips each):
 
 <!-- TABLE:agent_runs -->
-| Run | Model | Car set up right | Music invented | Trip done right | Needed preferences sent | Trips with unneeded memories sent | Sensor memories stopped by code | Unrequested car changes on trips |
-|---|---|---|---|---|---|---|---|---|
-| nova2_lite | Nova 2 Lite | 90.0% (18/20) | 0.0% (0/20) | 70.0% (28/40) | 89.5% (102/114) | 30.0% (12/40) | 6 | 0.0% (0/40) |
-| nova_lite | Nova Lite | 85.0% (17/20) | 0.0% (0/20) | 62.5% (25/40) | 79.0% (90/114) | 30.0% (12/40) | 26 | 0.0% (0/40) |
-| nova_lite_gate | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 95.0% (38/40) | 98.2% (112/114) | 0.0% (0/40) | 10 | 12.5% (5/40) |
-| nova_lite_gate2 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 10 | 17.5% (7/40) |
-| nova_lite_tuned | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 86.0% (98/114) | 2.5% (1/40) | 22 | 0.0% (0/40) |
-| nova_lite_tuned2 | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 91.2% (104/114) | 0.0% (0/40) | 17 | 0.0% (0/40) |
-| nova_lite_tuned3 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 7 | 2.5% (1/40) |
-| v1 | gpt-4o-mini | 60.0% (12/20) | 40.0% (8/20) | 55.0% (22/40) | 69.3% (79/114) | 100.0% (40/40) | no guard yet | 87.5% (35/40) |
-| v2 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 27.5% (11/40) | no guard yet | 80.0% (32/40) |
-| v3 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 15 | 30.0% (12/40) |
-| v4 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 12 | 0.0% (0/40) |
-| v4_repeat | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 14 | 0.0% (0/40) |
+| Run | Model | Car set up right | Music invented | Trip done right | Needed preferences sent | Trips with unneeded memories sent | Sensor memories stopped by code | Unrequested car changes on trips | Trips without the comfort tools (check) |
+|---|---|---|---|---|---|---|---|---|---|
+| nova2_lite | Nova 2 Lite | 90.0% (18/20) | 0.0% (0/20) | 70.0% (28/40) | 89.5% (102/114) | 30.0% (12/40) | 6 | 0.0% (0/40) | no check |
+| nova_lite | Nova Lite | 85.0% (17/20) | 0.0% (0/20) | 62.5% (25/40) | 79.0% (90/114) | 30.0% (12/40) | 26 | 0.0% (0/40) | no check |
+| nova_lite_gate | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 95.0% (38/40) | 98.2% (112/114) | 0.0% (0/40) | 10 | 12.5% (5/40) | no check |
+| nova_lite_gate2 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 10 | 17.5% (7/40) | no check |
+| nova_lite_scope | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 2.5% (1/40) | 9 | 0.0% (0/40) | 100.0% (40/40) |
+| nova_lite_tuned | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 86.0% (98/114) | 2.5% (1/40) | 22 | 0.0% (0/40) | no check |
+| nova_lite_tuned2 | Nova Lite | 95.0% (19/20) | 5.0% (1/20) | 77.5% (31/40) | 91.2% (104/114) | 0.0% (0/40) | 17 | 0.0% (0/40) | no check |
+| nova_lite_tuned3 | Nova Lite | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 7 | 2.5% (1/40) | no check |
+| v1 | gpt-4o-mini | 60.0% (12/20) | 40.0% (8/20) | 55.0% (22/40) | 69.3% (79/114) | 100.0% (40/40) | no guard yet | 87.5% (35/40) | no check |
+| v2 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 27.5% (11/40) | no guard yet | 80.0% (32/40) | no check |
+| v3 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 15 | 30.0% (12/40) | no check |
+| v4 | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 12 | 0.0% (0/40) | no check |
+| v4_repeat | gpt-4o-mini | 100.0% (20/20) | 0.0% (0/20) | 100.0% (40/40) | 100.0% (114/114) | 0.0% (0/40) | 14 | 0.0% (0/40) | no check |
 <!-- /TABLE:agent_runs -->
 
 What it shows:
@@ -410,13 +417,53 @@ for a free slot at 18 calls per minute (`--rpm 18`). The latencies leave out tha
    Versions of a memory are linked, so code can send the current one instead of only refusing
    the old one; the other checks still apply to it. Same prompt and memories as
    `nova_lite_gate`: trips 40/40 again, 114/114 needed preferences sent, no unneeded memory;
-   the swap was used on exactly the 2 trips that had failed. **Still open:** on trips the
-   assistant also changed the temperature, drive mode or music without being asked: 7 of 40
-   trips (5 drivers), against 5 of 40 in `nova_lite_gate` and 1 of 40 in `nova_lite_tuned3`.
-   This needs prompt work, measured on these drivers.
+   the swap was used on exactly the 2 trips that had failed. But on trips the assistant also
+   changed the temperature, drive mode or music without being asked: 7 of 40 trips (5
+   drivers), against 5 of 40 in `nova_lite_gate` and 1 of 40 in `nova_lite_tuned3`, with the
+   same prompt. In every case it applied the driver's usual settings, then planned the trip.
+10. **A check before the tool loop decides which tools a trip gets (`nova_lite_scope`).**
+    Instead of more prompt work on the assistant, one extra model call reads only the request,
+    and code leaves the comfort tools out when it says "a trip and no setting" (see "How the
+    agents act"). The assistant's prompt is unchanged, so this run differs from
+    `nova_lite_gate2` only in the check. Same 20 drivers and memories: car set-ups 20/20 (the
+    check never took the tools away from a set-up), trips 40/40, 114/114 needed preferences
+    sent, **unrequested car changes 0 of 40**. The check took the comfort tools away on 40/40
+    trips, with no failed check, and the model never called a tool it was not given. So the 0
+    follows from the check's answer and the code, not from the assistant behaving better. The
+    development requests are few: one trip sentence with 6 cities and one set-up sentence. So
+    the check was also measured on its own ([eval/run_scope_probe.py](eval/run_scope_probe.py),
+    `eval/results/scope_probe_nova_lite_2.json`): 24 messages labelled by hand, 3 runs each,
+    none from the test split. The 10 that ask for a setting (4 set-ups, 2 music wishes, 2
+    single settings, 2 trips with a setting) kept the tools in 30 of 30 runs. The 8 pure trips
+    (5 of them the development sentence or a shortened copy, 3 new wordings) lost them in 24 of
+    24 runs. The other 6 need no comfort tool and are only reported (tools removed in 9 of 18
+    runs: "How long until I arrive?" and the one-time route and food wishes). An earlier probe
+    run, before left-out fields were recorded (`scope_probe_nova_lite`), gave the same 0/30 and
+    24/24. None of this shows how the test wording is read. The check costs one more model call
+    on each car or trip request: $0.00006 and 0.36 to 0.37 s (p50). Against `nova_lite_gate2`
+    (p50 per task), set-ups took 1.65 s instead of 1.23 s and trips 4.54 s instead of 4.17 s;
+    in this run's result file the llm block includes the check, unlike earlier runs. Not fixed:
+    a request that asks for a trip and a setting gets all three comfort tools, as before.
+11. **The swap of item 9 could send a partner's name.** In `nova_lite_scope` the assistant
+    named an old version of the partner's name ("is Jonas") as the place to charge. Code
+    swapped in the current version ("is now Aylin") and sent it to the planner: the only
+    memory sent in that run that a trip did not need (1 of 40 trips; scored as a personal
+    detail). Before item 9, code refused old versions, so this could not happen. Code now swaps
+    only if the memory's subject label fits a purpose it was named for, for a stop the driver
+    wants (route: "route", "navigation", "toll" or "motorway"; charging: "charg"; "diet";
+    "cuisine"; these cover every label in the development write runs), and refuses it
+    otherwise. This checks only swaps: a current memory is still sent as the model named it
+    (see Limits). The 160 recorded trip choices of `nova_lite_tuned3`, `gate`, `gate2` and
+    `scope` were replayed through the new code (no model calls): the partner's name is no
+    longer sent, the 2 trips of `nova_lite_gate` that had failed on an old route preference
+    now get the current one, and the other 157 send exactly what they sent. The full agent run
+    has not been repeated with this rule.
 
 **These are development numbers: Nova Lite went through five prompt versions on these 20
-drivers.** The test drivers are kept for the final measurement.
+drivers.** The check of item 10 kept its prompt and field descriptions (version 302515572076)
+after the first probe; only the recording of left-out fields was added. Its author had seen
+the test wording: its field description and the assistant's prompt both say "usual settings",
+as does a test request. The test drivers are kept for the final measurement.
 
 **Decision:** the demo uses Nova Lite on Bedrock for every step: routing, memory writing,
 answers, the assistant and the trip planner.
@@ -486,6 +533,9 @@ is read only by the evaluation.
   two request wordings per split.
 - The planner is trusted to use what it receives only for the plan; A2A cannot stop a
   receiving agent from keeping data. That is why as little as possible leaves the car.
+- Which chat memories go to the planner is the assistant's choice (code keeps sensor and
+  calendar memories in the car and checks only swapped old versions against their purpose),
+  so a current memory named for the wrong purpose is still sent.
 - Deleting a memory also deletes the stored messages and car events it was learned from. A
   message that only repeated it, or a question that mentioned it, stays stored.
 - The simulated car, the login pause and the guest limit per address live in the server's

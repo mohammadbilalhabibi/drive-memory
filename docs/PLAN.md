@@ -242,8 +242,18 @@ the demo is nearly ready):
    (`nova_lite_gate`): 140/140 facts, 100/100 by day 14, precision 140/140, 270/271 answers,
    20/20 car set-ups, but 38/40 trips (40/40 before): for one driver the assistant chose the
    old route preference, which code refused. Code now uses the current version of a memory
-   when the model names an old one (`nova_lite_gate2`): 40/40 trips again. Still open: on 7 of
-   40 trips it also changed the car without being asked (1 of 40 in `nova_lite_tuned3`).
+   when the model names an old one (`nova_lite_gate2`): 40/40 trips again, but on 7 of 40
+   trips it also changed the car without being asked (1 of 40 in `nova_lite_tuned3`). Fixed
+   for trip-only requests on the dev drivers by a separate check, without changing the
+   assistant's prompt (`nova_lite_scope`, README finding 10): one model call reads only the
+   request, and code leaves out the comfort tools when it says "a trip and no setting". Result:
+   car set-ups 20/20, trips 40/40, unrequested car changes 0/40; on its own the check kept the
+   tools in 30/30 runs of setting requests and removed them in 24/24 runs of pure trips; one
+   more call per car or trip request ($0.00006, 0.36 to 0.37 s p50). Requests for a trip and
+   a setting still get every tool. That run also showed that the swap of an old version could
+   send the partner's name (1 of 40 trips); a swap now needs the memory's subject label to fit
+   a wanted purpose (README finding 11; the 160 recorded trip choices replayed through the new
+   code, no full run yet). Both are not deployed yet.
    Still open: `terraform destroy`, tested when the demo is taken down.
 7. ✅ **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)), on every push to main
    and every pull request, with no secrets and no AWS access: ruff, pytest and the
@@ -301,7 +311,10 @@ to recover). After the credits, the demo costs the monthly total above, or is de
 - PostgreSQL keeps deleted rows on disk until VACUUM; needs a plan when moving off SQLite.
 - Topic names are free text, so two different names for one subject can still slip through.
 - Which chat memories may leave the car is decided by the model (sensor and calendar memories
-  never leave). A code allow-list by topic would need fixed topic names.
+  never leave). A code allow-list by topic would need fixed topic names. The swap of an old
+  version for the current one already checks the subject label with one word per purpose.
+- A request that asks for a trip and a car setting gets all three comfort tools, so the
+  assistant can still change a setting that was not asked for.
 - Trip tasks are simple (two wordings per split, six cities); harder multi-step tasks would
   show more agent errors.
 

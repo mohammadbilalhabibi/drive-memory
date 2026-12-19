@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
-from fakes import Scripted, call, tool_results
+from fakes import FakeScope, Scripted, call, tool_results
 from langchain_core.messages import AIMessage, BaseMessage
 from pydantic import SecretStr
 
@@ -221,6 +221,19 @@ async def test_chat_action_route_controls_only_the_drivers_car(api):
     assert body["car_actions"] == [{"tool": "set_cabin_temperature", "celsius": 21.0}]
     assert (await client.get("/api/car", headers=alice)).json()["cabin_temperature"] == 21.0
     assert (await client.get("/api/car", headers=bob)).json()["cabin_temperature"] == 20.0
+    assert body["llm_calls"] == 4  # router, memory step, two agent turns (no check here)
+
+
+async def test_a_request_checked_as_only_a_trip_cannot_change_the_cabin(api):
+    client, _, brains = api
+    brains.router.intent = "action"
+    brains.scope = FakeScope(trip=True, car_settings=False)
+    alice = await login(client, "alice")
+    body = (await client.post("/api/chat", json={"message": "Make it 21 degrees."},
+                              headers=alice)).json()
+    assert brains.scope.requests == ["Make it 21 degrees."]
+    assert body["car_actions"] == [] and body["llm_calls"] == 5  # the check is counted
+    assert (await client.get("/api/car", headers=alice)).json()["cabin_temperature"] == 20.0
 
 
 async def test_router_failure_falls_back_to_answering(api):

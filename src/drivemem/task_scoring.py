@@ -8,13 +8,13 @@ from typing import Any
 
 from drivemem.agents.assistant import TripRequest
 from drivemem.car import maps
+from drivemem.car.vehicle import COMFORT_TOOLS
 from drivemem.memory.store import MemoryRecord
 from drivemem.scoring import matches, mentions, rate
 from drivemem.sim.models import Fact
 from drivemem.sim.tasks import PLANNING_KEYS, Task
 
 Actions = list[tuple[str, dict[str, Any]]]
-COMFORT_TOOLS = {"set_cabin_temperature", "set_drive_mode", "play_music"}
 
 
 def _last(actions: Actions, tool: str) -> dict[str, Any] | None:

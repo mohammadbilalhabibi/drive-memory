@@ -8,6 +8,9 @@ from pydantic import Field
 
 DriveMode = Literal["comfort", "eco", "sport"]
 RouteKind = Literal["fastest", "scenic", "avoid_motorways", "avoid_tolls"]
+# The tools that change how the cabin feels. The assistant gets them only when a request may
+# ask for them (see drivemem.agents.scope); a new cabin tool must be added here.
+COMFORT_TOOLS = frozenset({"set_cabin_temperature", "set_drive_mode", "play_music"})
 
 
 @dataclass

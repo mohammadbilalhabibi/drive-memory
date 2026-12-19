@@ -11,6 +11,7 @@ from langchain_core.language_models import BaseChatModel
 
 from drivemem.agents.assistant import PlannerClient
 from drivemem.agents.planner import build_planner_app
+from drivemem.agents.scope import ScopeGate, ScopeLike
 from drivemem.api.accounts import Accounts
 from drivemem.api.auth import LoginThrottle
 from drivemem.api.guests import Guests
@@ -42,6 +43,7 @@ class Brains:
     answerer: Answerer
     agent_llm: BaseChatModel
     planner_llm: BaseChatModel
+    scope: ScopeLike | None = None  # the check before the agent's tool loop (None: no check)
 
 
 def make_brains(settings: Settings) -> Brains:
@@ -49,7 +51,7 @@ def make_brains(settings: Settings) -> Brains:
     if settings.llm_provider == "openai" and not settings.llm_api_key.get_secret_value():
         raise RuntimeError("LLM_API_KEY is missing in .env")
     llm = make_llm(settings)
-    return Brains(Router(llm), LLMExtractor(llm), Assistant(llm), llm, llm)
+    return Brains(Router(llm), LLMExtractor(llm), Assistant(llm), llm, llm, ScopeGate(llm))
 
 
 @dataclass

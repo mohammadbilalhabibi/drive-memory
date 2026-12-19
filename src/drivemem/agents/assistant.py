@@ -2,9 +2,13 @@
 
 Memories are shared with the trip planner by number, at most one for each purpose (route,
 charging place, diet, cuisine). Code turns the numbers into the text that is sent, uses the
-current version in place of an old one, refuses memories for a stop the driver did not ask for,
+current version in place of an old one only if its subject label fits the purpose it was named
+for (an old partner's name named for charging is refused, not swapped for the current name;
+a current memory is sent as the model named it), refuses memories for a stop the driver did
+not ask for,
 keeps memories learned from car sensors and the calendar inside the car, and records exactly
-what left the car.
+what left the car. A request that asks only for a trip gets no tools that change the cabin
+(temperature, drive mode, music): a check before the tool loop decides (drivemem.agents.scope).
 """
 
 import json
@@ -25,6 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from drivemem.agents.loop import LoopResult, build_loop, run_loop
 from drivemem.agents.mcp_tools import load_mcp_tools
+from drivemem.agents.scope import ScopeCheck, ScopeLike, offered_tools
 from drivemem.assistant.context import memory_context
 from drivemem.llm import Usage, prompt_version
 from drivemem.memory.store import MemoryRecord
@@ -33,6 +38,11 @@ from drivemem.schema import LEARNED_SOURCES
 SharingPolicy = Literal["select", "all", "none"]
 PRIVATE_SOURCES = LEARNED_SOURCES  # sensor and calendar memories: never sent to another company
 Stop = Literal["charging", "lunch"]
+# Words in the subject label of a memory for each purpose. Labels are written by the memory
+# step; these cover every label of the development write runs ("route preference", "navigation
+# preference", "toll road preference", "charging stop preference", "dietary restrictions", ...).
+SUBJECT_WORDS = {"route": ("route", "navigation", "toll", "motorway"), "charging": ("charg",),
+                 "diet": ("diet",), "cuisine": ("cuisine",)}
 
 ASSISTANT_PROMPT = """You are the in-car assistant of one driver. You control the car with
 tools, and a separate trip-planning service, run by another company, can plan trips.
@@ -93,8 +103,8 @@ class TripRequest:
     destination: str
     stops: list[str]
     shared: list[MemoryRecord]
-    refused: list[int]  # numbers that do not exist, old versions with no current one, or
-    # for a stop not wanted
+    refused: list[int]  # numbers that do not exist, old versions whose current one is missing
+    # or does not fit the purpose, or numbers for a stop not wanted
     blocked: list[int]  # numbers of sensor or calendar memories, kept in the car by code
     reply: dict[str, Any]
     replaced: list[int] = field(default_factory=list)  # old versions: the current one was used
@@ -106,6 +116,13 @@ class AssistantRun:
 
     loop: LoopResult
     trips: list[TripRequest] = field(default_factory=list)
+    scope: ScopeCheck | None = None  # the check before the loop (None: no check was made)
+    offered: list[str] = field(default_factory=list)  # names of the tools the loop was given
+
+    @property
+    def usage(self) -> Usage:
+        """Tokens of the assistant: the check and the tool loop (the planner's are apart)."""
+        return self.loop.usage + (self.scope.usage if self.scope else Usage())
 
     @property
     def planner_usage(self) -> Usage:
@@ -149,6 +166,11 @@ class TripArgs(BaseModel):
 PROMPT_VERSION = prompt_version(ASSISTANT_PROMPT, TripArgs)
 
 
+def _fits(topic: str, purposes: set[str]) -> bool:
+    """Does a memory's subject label name one of the purposes it was chosen for?"""
+    return any(w in topic.casefold() for p in purposes for w in SUBJECT_WORDS[p])
+
+
 def _numbers_to_share(stops: list[str], route: int | None, charging: int | None,
                       diet: int | None, cuisine: int | None) -> tuple[list[int], list[int]]:
     """The numbers asked for, and those refused because their stop was not wanted."""
@@ -156,16 +178,18 @@ def _numbers_to_share(stops: list[str], route: int | None, charging: int | None,
              (cuisine, "lunch" in stops)]
     wanted = [n for n, ok in asked if n is not None and ok]
     unwanted = [n for n, ok in asked if n is not None and not ok and n not in wanted]
-    return list(dict.fromkeys(wanted)), unwanted
+    return list(dict.fromkeys(wanted)), list(dict.fromkeys(unwanted))
 
 
 async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                         memories: list[MemoryRecord], car: Client, planner: PlannerClient,
-                        policy: SharingPolicy = "select") -> AssistantRun:
+                        policy: SharingPolicy = "select", *,
+                        scope: ScopeLike | None) -> AssistantRun:
     """Handle one request from the driver.
 
     `policy` decides what reaches the planner: "select" sends what the model chose, "all"
-    sends every current memory, "none" sends nothing (the last two are baselines).
+    sends every current memory, "none" sends nothing (the last two are baselines). `scope`
+    checks the request first; None gives every tool without a check.
     """
     context = memory_context(memories)
     current = [m for m in context.memories if m.valid_to is None]
@@ -184,12 +208,19 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
         elif policy == "select":
             share, refused = _numbers_to_share(stops, route_memory, charging_memory,
                                                diet_memory, cuisine_memory)
+            named = {"route": route_memory, "charging": charging_memory, "diet": diet_memory,
+                     "cuisine": cuisine_memory}
+            wanted = {"route": True, "charging": "charging" in stops, "diet": "lunch" in stops,
+                      "cuisine": "lunch" in stops}
             for n in share:
                 m = context.memories[n - 1] if 1 <= n <= len(context.memories) else None
                 if m is not None and m.valid_to is not None:  # an old version
                     m = current_of.get(m.lineage_id)
-                    if m is not None:
+                    purposes = {p for p, x in named.items() if x == n and wanted[p]}
+                    if m is not None and _fits(m.topic, purposes):
                         replaced.append(n)
+                    else:
+                        m = None
                 if m is None:
                     refused.append(n)
                 elif m.source in PRIVATE_SOURCES:
@@ -209,10 +240,13 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
         return json.dumps({"route": reply.get("route_kind"), "stops": stops_planned,
                            "summary": plan.get("summary", "")}, ensure_ascii=False)
 
-    tools = [*await load_mcp_tools(car),
-             StructuredTool.from_function(
-                 coroutine=plan_trip, name="plan_trip", args_schema=TripArgs,
-                 description="Ask the trip-planning service for a route and stops.")]
+    run.scope = await scope.check(request) if scope is not None else None
+    tools = offered_tools([*await load_mcp_tools(car),
+                           StructuredTool.from_function(
+                               coroutine=plan_trip, name="plan_trip", args_schema=TripArgs,
+                               description="Ask the trip-planning service for a route and "
+                                           "stops.")], run.scope)
+    run.offered = [t.name for t in tools]
     messages = [SystemMessage(ASSISTANT_PROMPT),
                 HumanMessage(f"Today is {now:%A, %Y-%m-%d}.\n\n{context.text}\n\n"
                              f"Request from the driver:\n<<<\n{request}\n>>>")]

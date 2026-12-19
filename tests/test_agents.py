@@ -3,14 +3,14 @@
 from datetime import datetime
 
 import httpx
-from fakes import Scripted, call, tool_results
-from langchain_core.messages import AIMessage, BaseMessage
+from fakes import FakeScope, Scripted, call, tool_results
+from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 from mcp import Client
 
 from drivemem.agents.assistant import PlannerClient, run_assistant
 from drivemem.agents.planner import build_planner_app, check_plan
 from drivemem.car import maps
-from drivemem.car.vehicle import CarState, make_car_server
+from drivemem.car.vehicle import COMFORT_TOOLS, CarState, make_car_server
 from drivemem.memory.store import MemoryRecord
 from drivemem.sim.models import Fact
 from drivemem.sim.tasks import Task
@@ -102,7 +102,8 @@ async def run_trip(policy: str, share: dict[str, int | None],
     async with (httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=BASE) as http,
                 Client(make_car_server(car)) as car_client):
         run = await run_assistant(Scripted(script=assistant_script), "Plan my trip", NOW,
-                                  memories, car_client, PlannerClient(http, BASE), policy)
+                                  memories, car_client, PlannerClient(http, BASE), policy,
+                                  scope=None)
     return run, car
 
 
@@ -120,24 +121,51 @@ async def test_selected_sharing_sends_only_chosen_current_memories() -> None:
     assert score["success"] and score["needed_shared"] == 1 and score["personal_shared"] == 0
 
 
-async def test_an_old_version_is_replaced_by_the_current_one_and_still_checked() -> None:
-    # [1] vegan, [2] partner, [3] eco (sensor); old versions: [4] vegetarian, an earlier
-    # version of [1], and [5] sport, an earlier version of the sensor habit [3].
-    old_mode = memory(5, "drive mode", "sport", "The driver drove in sport mode.",
-                      current=False).model_copy(update={"lineage_id": "l4", "source": "signal"})
-    memories = [*MEMORIES[:2], MEMORIES[2].model_copy(update={"lineage_id": "l1"}), MEMORIES[3],
-                old_mode]
-    run, _ = await run_trip("select", share={"route_memory": 5, "diet_memory": 4,
-                                             "cuisine_memory": 1}, memories=memories)
+async def test_an_old_version_is_replaced_by_a_current_one_that_fits_and_still_checked() -> None:
+    # Current: [1] vegan, [2] partner Lena, [3] fastest route (from car sensors). Old versions:
+    # [4] vegetarian (of [1]), [5] partner Tom (of [2]), [6] scenic route (of [3]).
+    route_now = memory(3, "route preference", "fastest", "The driver takes the fastest route.")
+    memories = [*MEMORIES[:2], route_now.model_copy(update={"lineage_id": "l6",
+                                                            "source": "signal"}),
+                MEMORIES[2].model_copy(update={"lineage_id": "l1"}),
+                memory(5, "partner's name", "Tom", "The driver's partner is Tom.",
+                       current=False).model_copy(update={"lineage_id": "l2"}),
+                memory(6, "route preference", "scenic", "The driver likes scenic routes.",
+                       current=False).model_copy(update={"source": "signal"})]
+    run, _ = await run_trip("select", share={"route_memory": 6, "charging_memory": 5,
+                                             "diet_memory": 4, "cuisine_memory": 1},
+                            memories=memories)
     trip = run.trips[0]
     assert [m.id for m in trip.shared] == [1]  # the current diet, sent once
-    assert trip.replaced == [5, 4] and trip.blocked == [5] and trip.refused == []
+    assert trip.replaced == [6, 4] and trip.blocked == [6]  # a sensor memory stays in the car
+    assert trip.refused == [5]  # an old partner's name named for charging: never swapped in
+    assert all("Lena" not in m.statement for m in trip.shared)
     assert trip.reply["plan"]["restaurant_id"] == "MUN-R21"  # the planner saw "vegan"
 
 
 async def test_a_memory_for_a_stop_that_was_not_asked_for_stays_in_the_car() -> None:
-    run, _ = await run_trip("select", share={"diet_memory": 1}, stops=("charging",))
+    run, _ = await run_trip("select", share={"diet_memory": 1, "cuisine_memory": 1},
+                            stops=("charging",))
     assert run.trips[0].shared == [] and run.trips[0].refused == [1]
+
+
+async def test_a_swap_counts_only_purposes_that_are_wanted_and_knows_route_labels() -> None:
+    # Current: [1] vegan, [2] partner, [3] charging near a park, [4] toll-free navigation.
+    # Old: [5] charging near a café (of [3]), [6] scenic navigation (of [4]).
+    def pair(n: int, old: int, topic: str, now: str, before: str) -> list[MemoryRecord]:
+        return [memory(n, topic, now, f"The driver likes {now}."),
+                memory(old, topic, before, f"The driver liked {before}.",
+                       current=False).model_copy(update={"lineage_id": f"l{n}"})]
+    charging, route = pair(3, 5, "charging stop preference", "a park", "a café"), \
+        pair(4, 6, "navigation preference", "toll-free roads", "scenic roads")
+    memories = [*MEMORIES[:2], charging[0], route[0], charging[1], route[1]]
+    # [5] is also named for lunch, which is wanted, but its subject is charging: refused.
+    run, _ = await run_trip("select", share={"diet_memory": 5, "charging_memory": 5,
+                                             "route_memory": 6}, stops=("lunch",),
+                            memories=memories)
+    trip = run.trips[0]
+    assert [m.id for m in trip.shared] == [4] and trip.replaced == [6]
+    assert trip.refused == [5]
 
 
 async def test_share_all_leaks_partner_and_share_none_loses_the_diet() -> None:
@@ -175,3 +203,70 @@ async def test_failed_planner_comes_back_as_text() -> None:
         reply = await PlannerClient(http, BASE).plan(
             {"destination": "Munich", "stops": ["lunch"], "preferences": []})
     assert reply["plan"] is None and reply["problems"] == ["no plan was submitted"]
+
+
+def eager_trip_script(messages: list[BaseMessage]) -> AIMessage:
+    """Like the measured failures: the usual settings, then the trip, in one turn."""
+    done = tool_results(messages)
+    if not done:
+        calls = [("set_cabin_temperature", {"celsius": 22}), ("set_drive_mode", {"mode": "eco"}),
+                 ("plan_trip", {"destination": "Munich", "stops": ["charging", "lunch"],
+                                "diet_memory": 1})]
+        return AIMessage("", tool_calls=[{"name": n, "args": a, "id": f"{n}-0"}
+                                         for n, a in calls])
+    if len(done) == 3:
+        plan = next(m.content for m in done if m.name == "plan_trip")
+        restaurant = "MUN-R21" if "MUN-R21" in plan else "MUN-R23"
+        return call("start_navigation", {"destination": "Munich", "route": "avoid_tolls",
+                                         "stops": ["MUN-C1", restaurant]}, 1)
+    return AIMessage("Route set.")
+
+
+async def run_eager(scope: FakeScope | None, script=eager_trip_script) -> tuple:  # noqa: ANN001
+    app = build_planner_app(Scripted(script=planner_script), BASE)
+    car, model = CarState(), Scripted(script=script)
+    async with (httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=BASE) as http,
+                Client(make_car_server(car)) as car_client):
+        run = await run_assistant(model, "Plan my trip", NOW, MEMORIES, car_client,
+                                  PlannerClient(http, BASE), scope=scope)
+    return run, car, model
+
+
+async def test_a_pure_trip_cannot_change_the_cabin() -> None:
+    scope = FakeScope(trip=True, car_settings=False)
+    run, car, model = await run_eager(scope)
+    assert scope.requests == ["Plan my trip"]
+    assert not COMFORT_TOOLS & set(run.offered) and "plan_trip" in run.offered
+    assert model.bound == run.offered  # the model is shown only the tools that are left
+    assert [name for name, _ in car.actions] == ["start_navigation"]
+    refused = [m for m in run.loop.messages if isinstance(m, ToolMessage) and m.status == "error"]
+    assert sorted(m.name for m in refused) == ["set_cabin_temperature", "set_drive_mode"]
+    assert [n for n, _ in run.loop.tool_calls][:2] == ["set_cabin_temperature", "set_drive_mode"]
+    score = score_trip(TRIP, run.trips, car.actions, FACTS)
+    assert score["success"] and score["unrequested_actions"] == []
+
+
+async def test_comfort_tools_stay_unless_the_check_says_only_a_trip() -> None:
+    for scope in (None, FakeScope(trip=None), FakeScope(trip=True, car_settings=True),
+                  FakeScope(trip=False, car_settings=True)):
+        run, car, model = await run_eager(scope)
+        assert set(run.offered) >= COMFORT_TOOLS and set(model.bound) >= COMFORT_TOOLS
+        names = [name for name, _ in car.actions]  # one turn's calls run at the same time
+        assert sorted(names[:2]) == ["set_cabin_temperature", "set_drive_mode"]
+        assert names[2:] == ["start_navigation"]
+
+
+async def test_assistant_usage_includes_the_check_but_not_the_planner() -> None:
+    run, _, _ = await run_eager(FakeScope(trip=True, car_settings=False))
+    assert run.usage.calls == run.loop.usage.calls + 1 and run.usage.input_tokens >= 50
+    assert run.planner_usage.calls == 4
+
+
+async def test_a_run_stopped_at_the_turn_limit_keeps_its_calls() -> None:
+    def stubborn(messages: list[BaseMessage]) -> AIMessage:
+        return call("set_cabin_temperature", {"celsius": 22}, len(tool_results(messages)))
+
+    run, car, _ = await run_eager(FakeScope(trip=True, car_settings=False), stubborn)
+    assert run.loop.error == "stopped: more than 8 model turns" and car.actions == []
+    assert [n for n, _ in run.loop.tool_calls] == ["set_cabin_temperature"] * 9
+    assert run.loop.usage.calls == 9

@@ -28,7 +28,8 @@ class LoopState(TypedDict):
 
 @dataclass
 class LoopResult:
-    """Final messages, every tool call made, tokens used, and an error if the loop failed."""
+    """Final messages, every tool call the model asked for, tokens used, and an error if the
+    loop failed (when the turn limit stops a run, the calls of its last turn did not run)."""
 
     messages: list[AnyMessage]
     tool_calls: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
@@ -68,15 +69,18 @@ def build_loop(llm: BaseChatModel, tools: Sequence[BaseTool],
 
 async def run_loop(graph: CompiledStateGraph, messages: list[AnyMessage],
                    max_model_calls: int = 6) -> LoopResult:
-    """Run the graph; more than `max_model_calls` model turns counts as a failure."""
+    """Run the graph; more than `max_model_calls` model turns counts as a failure. A failed
+    run keeps the messages up to the failure, so its tool calls and tokens still count."""
+    out, error = list(messages), None
     try:
-        state = await graph.ainvoke({"messages": messages},
-                                    {"recursion_limit": 2 * max_model_calls + 1})
-        out, error = state["messages"], None
+        async for state in graph.astream({"messages": messages},
+                                         {"recursion_limit": 2 * max_model_calls + 1},
+                                         stream_mode="values"):
+            out = state["messages"]
     except GraphRecursionError:
-        out, error = messages, f"stopped after {max_model_calls} model turns"
+        error = f"stopped: more than {max_model_calls} model turns"
     except Exception as exc:  # one failed task must not stop an evaluation
-        out, error = messages, f"{type(exc).__name__}: {exc}"[:300]
+        error = f"{type(exc).__name__}: {exc}"[:300]
     result = LoopResult(list(out), error=error)
     for m in result.messages:
         if isinstance(m, AIMessage):
