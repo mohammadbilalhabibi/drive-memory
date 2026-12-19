@@ -9,8 +9,9 @@ known.
 and the assistant acts: it controls a simulated car over MCP and plans trips with a second agent
 over A2A, sending that agent only the memories the trip needs. A web page and API with login let
 a driver chat and view, correct and delete their memories (GraphQL). It runs in Docker, with
-"Try the demo" guest sessions; deployment on AWS comes next.
-See [docs/PLAN.md](docs/PLAN.md).
+"Try the demo" guest sessions, and live on AWS in Frankfurt with Amazon Nova Lite:
+**https://18-197-196-24.sslip.io** (click "Try the demo"; guests and messages have daily
+limits). See [docs/PLAN.md](docs/PLAN.md).
 
 All drivers are **simulated**. No real personal data is used.
 

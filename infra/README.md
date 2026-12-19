@@ -91,6 +91,9 @@ server, which empties its database (the demo's guests start again).
 The containers reach Bedrock with the server's role (IMDSv2, hop limit 2). That role can also
 read the settings, so the boundary for the login secret is the server, not the container.
 
+The container logs, including the API's access log with visitors' IP addresses, go to the
+CloudWatch log group and are deleted after 14 days.
+
 Admin access without SSH, with the
 [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html):
 

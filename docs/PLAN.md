@@ -110,7 +110,7 @@ Amazon Bedrock, S3, EC2, IAM, Terraform, Docker, GitHub Actions, pytest.
   with several servers they must move to the database or a cache. The API refuses to start
   without a JWT secret.
 
-## Stage 6 plan: AWS (approved; steps 2, 3 and 4 done)
+## Stage 6 plan: AWS (approved; steps 2 to 5 done, the demo is live)
 
 Region: **eu-central-1 (Frankfurt)**, close to Munich; model calls stay in EU regions.
 
@@ -174,7 +174,7 @@ the demo is nearly ready):
    address and 100 in all per day), so visitors never see each other's chats. 300 messages per
    day for everyone together keep the worst case near $0.30 a day with gpt-4o-mini (about
    $0.001 for the most expensive message, a planned trip).
-5. **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
+5. ✅ **Terraform** (`infra/`): S3 state bucket (versioned, encrypted, lock file), network with
    one public subnet and no NAT, security group 80/443 only, EC2 with IMDSv2 and encrypted
    disk, ECR (scan on push, keep 5 images), CloudWatch log group (14 days), IAM:
    - server role: call only Nova Lite (its EU inference profile and the EU models behind it),
@@ -184,10 +184,11 @@ the demo is nearly ready):
      repository and restart that one server.
    Written in `infra/` (bootstrap, base, app; see [infra/README.md](../infra/README.md)):
    `terraform validate` passes for all three, and a read-only plan of `bootstrap` against the
-   account works with the `aws login` sign-in. Nothing applied yet. Also: unlimited CPU credits
-   switched off (no surprise charges), IMDSv2 with hop limit 2 so the containers get the
-   role's credentials, and the deploy is one fixed SSM command, so the GitHub role cannot run
-   anything else on the server.
+   account works with the `aws login` sign-in. Applied on 18 Dec 2026 with the owner's
+   approval (8 + 3 + 25 resources); the first boot checked out (Compose hash matched). Also:
+   unlimited CPU credits switched off (no surprise charges), IMDSv2 with hop limit 2 so the
+   containers get the role's credentials, and the deploy is one fixed SSM command, so the
+   GitHub role cannot run anything else on the server.
 6. **Deploy and measure.** Deploy script, seeded demo, smoke test over HTTPS; measured start
    time, request latency and memory; `terraform destroy` tested so everything can be removed.
    Prepared on the laptop: the planner gets the Bedrock settings; Docker Compose v5.8.1 is
@@ -200,7 +201,22 @@ the demo is nearly ready):
    refused. The ARM image (201 MB) builds on the laptop under emulation in 536 s and runs
    (app, planner, Argon2 and SQLite checked on aarch64); CI on an ARM runner should be faster.
    Found on the way: an empty `AWS_PROFILE` breaks the AWS SDK in a container, so
-   the app's setting is now `LLM_AWS_PROFILE`. Not done yet: anything on AWS.
+   the app's setting is now `LLM_AWS_PROFILE`.
+   Live since 19 Dec 2026 at https://18-197-196-24.sslip.io (commit 1039150). Found on the
+   way: the registry's login token (2,740 characters) does not fit the Windows credential store
+   (2,560 bytes), so the release keeps it in a temporary Docker settings folder. Measured:
+   - release from the laptop 607 s (build about 425 s under emulation, upload about 58 s); the
+     deploy command on the server 79 s, of which about 60 s is waiting for the first health
+     checks of planner and API (they run every 30 s);
+   - Let's Encrypt certificate, TLS 1.3, plain HTTP answered with a 308 redirect to HTTPS;
+   - from the laptop over a home connection in Germany: page and health check p50 27 to 29 ms
+     on a kept-open connection, 283 to 288 ms with a new connection each time (TLS included);
+     guest start 158 ms;
+   - one guest, four messages with Nova Lite: remember 0.7 s (2 model calls), question 1.1 s
+     (3), car action 1.6 s (3), trip through the planner 4.2 s (7); $0.0019 together;
+   - memory after that: API 191 MiB, planner 174 MiB, proxy 34 MiB; the server used 599 of
+     910 MiB with 223 MiB available and 31 MiB in swap, so t4g.micro is enough for the demo.
+   Still open: `terraform destroy`, tested when the demo is taken down.
 7. **CI** once the GitHub repository exists: checks on every push, deploy by hand.
 8. **Docs.** README live-demo section, architecture, real costs from the AWS bill after a few
    days (no estimates in result tables), "Learned in stage 6".
