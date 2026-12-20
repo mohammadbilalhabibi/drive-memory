@@ -82,6 +82,10 @@ in the first run below the laptop saw at most 0.1 s more.
   request, with a charging stop and a lunch break) 4.9 s (8 model calls, $0.0010; navigation
   with both stops, no car setting changed), "Set up the car the way I like it." 2.5 s (5
   calls, $0.0006);
+- on commit 7907cd5, with the stage 7 fixes, one try each: a Munich trip with a charging stop
+  and a lunch break 5.7 s (8 model calls, $0.0010; only navigation started; the diet and the
+  favourite cuisine sent, one sensor or calendar memory kept in the car), "What food do I
+  like?" 1.1 s (3 calls, $0.0003);
 - memory: 599 of 910 MiB in use with all three containers, after a planned trip;
 - a release from the laptop takes about 10 minutes (607 s in all, most of it building the ARM
   image under emulation; 79 s of it is the deploy on the server).

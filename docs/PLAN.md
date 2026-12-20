@@ -401,7 +401,8 @@ code (attacks, load), then freeze, then the paid final runs, then the write-up.
    memory was refused), so the final run shows how often the rule fires. The 160 recorded
    trip choices of the current tool format were replayed through the old and new code: the
    same memories are sent in all 160. Not done: the guest token after erasure needs no test,
-   because guests are erased only after their token has expired.
+   because guests are erased only after their token has expired. Deployed on 20 Dec 2026
+   (commit 7907cd5); a live trip and a question were checked (README, "Live demo").
 2. **Load test (free).** Locally with stand-in model parts, so it measures the app and not
    Bedrock: requests per second and p50/p95 for page, guest start and chat at 1, 5, 10 and 20
    users at once, and the server's memory (a small httpx script; httpx is installed).
