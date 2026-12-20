@@ -389,9 +389,29 @@ code (attacks, load), then freeze, then the paid final runs, then the write-up.
      erasure. Free.
    - *Deleted facts must never reappear*: the 30 "deleted" questions of the test run and the
      existing tests.
-2. **Load test (free).** Locally in Docker with a fake model, so it measures the app and not
+
+   *Free part done on 20 Dec 2026* (README, "Results: attacks and load"): 11 new tests, with
+   a stand-in model that does what the attacker asks. They found three gaps, now fixed in
+   `assistant.py`: a current memory named for a purpose its subject does not fit (the
+   partner's name as the route) was sent; the planner's text reached the model whole (about
+   20,000 characters in the test); and a planner that failed with an error passed its error text on
+   whole and left no record of the memories already sent. Planner replies of the wrong shape
+   (a token count as text) also broke the chat request; they now count as no plan. Refusals
+   by subject are counted in their own field (`refused_by_subject`, and whether a needed
+   memory was refused), so the final run shows how often the rule fires. The 160 recorded
+   trip choices of the current tool format were replayed through the old and new code: the
+   same memories are sent in all 160. Not done: the guest token after erasure needs no test,
+   because guests are erased only after their token has expired.
+2. **Load test (free).** Locally with stand-in model parts, so it measures the app and not
    Bedrock: requests per second and p50/p95 for page, guest start and chat at 1, 5, 10 and 20
-   users at once, and each container's memory (a small httpx script; httpx is installed).
+   users at once, and the server's memory (a small httpx script; httpx is installed).
+   *Done on 20 Dec 2026* (README, "Results: attacks and load"; `eval/run_load_test.py`), as a
+   normal process on the laptop, not in Docker: the local image predates a package added on
+   18 Dec, and rebuilding it would download every package again. A first run was disturbed
+   (the command came back after about 2 hours for 4 minutes of load) and was thrown away; a
+   review then found that it counted failed chat replies as successes, divided by the planned
+   15 s instead of the real time, barely wrote memories and left out trips, so it was fixed
+   and run again.
    The model limit is the real ceiling: 20 calls a minute for the account is, at the
    measured 3 calls per question and 8 per trip, about 6 questions or 2 trips a minute for
    all visitors; a fake model that answers "throttled" shows what visitors then see. On the
@@ -467,9 +487,13 @@ once.
   only repeated it or a question that mentioned it.
 - PostgreSQL keeps deleted rows on disk until VACUUM; needs a plan when moving off SQLite.
 - Topic names are free text, so two different names for one subject can still slip through.
-- Which chat memories may leave the car is decided by the model (sensor and calendar memories
-  never leave). A code allow-list by topic would need fixed topic names. The swap of an old
-  version for the current one already checks the subject label with one word per purpose.
+- Which chat memories may leave the car is decided by the model within code's checks (sensor
+  and calendar memories never leave; a chat memory goes only for a wanted purpose its subject
+  label fits). The label check is a substring match with one or a few words per purpose,
+  tuned on the development labels: a label the memory model writes differently (a diet saved
+  as "food allergy") is refused and the trip loses it, and a broad word can let a wrong
+  memory through ("navigation: home address" fits the route). The final run counts these
+  refusals (`refused_by_subject`).
 - A request that asks for a trip and a car setting gets all three comfort tools, so the
   assistant can still change a setting that was not asked for.
 - Trip tasks are simple (two wordings per split, six cities); harder multi-step tasks would

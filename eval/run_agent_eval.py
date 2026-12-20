@@ -134,6 +134,7 @@ def _row(task: Task, policy: str, run: AssistantRun, seconds: float, car: CarSta
         "refused_numbers": trip.refused if trip else None,
         "replaced_numbers": trip.replaced if trip else None,
         "blocked_numbers": trip.blocked if trip else None,
+        "refused_by_subject": [m.statement for m in trip.not_fitting] if trip else None,
         "planner_reply": trip.reply if trip else None,
         "scope": check.scope.model_dump() if check and check.scope else None,
         "scope_error": check.error if check else None,

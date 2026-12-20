@@ -3,23 +3,26 @@
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 
 import httpx
+import jwt
 import pytest
 from fakes import FakeScope, Scripted, call, tool_results
 from langchain_core.messages import AIMessage, BaseMessage
 from pydantic import SecretStr
 from sqlalchemy import select
 
+from drivemem.agents.scope import ScopeGate
 from drivemem.api.accounts import ERASED_GUESTS, UsageRow
 from drivemem.api.app import create_app
 from drivemem.api.auth import create_token
 from drivemem.api.services import Brains
-from drivemem.assistant.answer import Answer, Reply
-from drivemem.assistant.router import Routing
+from drivemem.assistant.answer import Answer, Assistant, Reply
+from drivemem.assistant.router import Router, Routing
 from drivemem.config import Settings
 from drivemem.llm import Usage
-from drivemem.memory.extractor import Extraction, Operation
+from drivemem.memory.extractor import Extraction, LLMExtractor, Operation
 from drivemem.schema import Event
 
 T0 = datetime(2026, 1, 5, 8)
@@ -416,6 +419,71 @@ async def test_an_erased_guest_still_counts_toward_the_daily_total(api):
         rows = (await conn.execute(select(UsageRow.driver_id, UsageRow.day))).all()
     assert all(d not in (early, other, late) for d, _ in rows)  # no count keeps a guest's id
     assert (ERASED_GUESTS, second) not in rows and ("drv-b", third) in rows
+
+
+@pytest.mark.filterwarnings("ignore::jwt.warnings.InsecureKeyLengthWarning")
+async def test_tokens_the_server_did_not_sign_its_way_are_refused(api):
+    client, services, _ = api
+    secret = services.settings.jwt_secret.get_secret_value()
+    now = datetime.now(UTC)
+    claims = {"sub": "drv-b", "iss": "drive-memory", "iat": now, "exp": now + timedelta(hours=1)}
+    tokens = {
+        "unsigned": jwt.encode(claims, None, algorithm="none"),
+        "other issuer": jwt.encode(claims | {"iss": "someone-else"}, secret, algorithm="HS256"),
+        "no expiry": jwt.encode({k: v for k, v in claims.items() if k != "exp"}, secret,
+                                algorithm="HS256"),
+        "other algorithm": jwt.encode(claims, secret, algorithm="HS512"),
+    }
+    for name, token in tokens.items():
+        response = await client.get("/api/car", headers={"Authorization": f"Bearer {token}"})
+        assert response.status_code == 401, name
+    signed = jwt.encode(claims, secret, algorithm="HS256")  # the same claims, signed right
+    response = await client.get("/api/car", headers={"Authorization": f"Bearer {signed}"})
+    assert response.status_code == 200
+
+
+async def test_a_guest_token_ends_no_later_than_the_guest(api):
+    client, services, _ = api
+    token = (await client.post("/api/guest")).json()["access_token"]
+    claims = jwt.decode(token, options={"verify_signature": False})
+    ends = await services.guests.expires_at(claims["sub"])
+    assert datetime.fromtimestamp(claims["exp"], UTC).replace(tzinfo=None) <= ends
+
+
+@asynccontextmanager
+async def app_with(db: Path, brains: Brains) -> AsyncIterator[httpx.AsyncClient]:
+    """The API with the given model parts and one account, alice."""
+    settings = Settings(_env_file=None, database_url=f"sqlite+aiosqlite:///{db.as_posix()}",
+                        jwt_secret="s" * 40)
+    app = create_app(settings, brains)
+    async with app.router.lifespan_context(app):
+        await app.state.services.accounts.add("alice", PASSWORD, "drv-a", T0)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
+                                     base_url="http://test") as client:
+            yield client
+
+
+async def test_when_the_model_account_is_throttled_visitors_get_a_polite_reply(tmp_path):
+    def throttled(messages: list[BaseMessage]) -> AIMessage:
+        raise RuntimeError("ThrottlingException: Too many requests, please wait before trying "
+                           "again.")
+
+    llm = Scripted(script=throttled)
+    real = Brains(Router(llm), LLMExtractor(llm), Assistant(llm), llm, llm, ScopeGate(llm))
+    acting = FakeRouter()
+    acting.intent = "action"  # the router got through, the agent did not
+    replies = []
+    for brains in (real, Brains(acting, FakeExtractor(), FakeAnswerer(), llm, llm,
+                                ScopeGate(llm))):
+        async with app_with(tmp_path / f"t{len(replies)}.db", brains) as client:
+            headers = await login(client, "alice")
+            response = await client.post("/api/chat", headers=headers,
+                                         json={"message": "I like the cabin at 21 degrees."})
+            assert response.status_code == 200
+            replies.append(response.json())
+    assert [r["route"] for r in replies] == ["question", "action"]  # failed router: no action
+    assert all(r["memory_changes"] == [] and "try again" in r["reply"] for r in replies)
+    assert replies[1]["car_actions"] == []
 
 
 async def test_planner_as_its_own_service(tmp_path):

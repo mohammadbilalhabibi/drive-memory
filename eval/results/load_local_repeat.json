@@ -1,0 +1,317 @@
+{
+  "name": "local_repeat",
+  "commit": "d6b5767 with uncommitted changes",
+  "model_seconds": 0.0,
+  "seconds_per_level": 15.0,
+  "machine": "Windows 11, 8 logical CPUs, Python 3.12.10; load and server on the same machine",
+  "server": "one uvicorn process per scenario on a new database, no HTTPS proxy; the trip planner runs inside it (A2A over HTTP without a network)",
+  "scenarios": {
+    "page": {
+      "rows": [
+        {
+          "scenario": "page",
+          "users": 1,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.42,
+          "done": 7485,
+          "errors": 0,
+          "per_second": 499.0,
+          "p50_ms": 1.9,
+          "p95_ms": 2.4,
+          "max_ms": 55.1
+        },
+        {
+          "scenario": "page",
+          "users": 5,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.54,
+          "done": 9563,
+          "errors": 0,
+          "per_second": 637.4,
+          "p50_ms": 7.7,
+          "p95_ms": 9.2,
+          "max_ms": 93.1
+        },
+        {
+          "scenario": "page",
+          "users": 10,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.54,
+          "done": 9191,
+          "errors": 0,
+          "per_second": 612.4,
+          "p50_ms": 15.5,
+          "p95_ms": 20.6,
+          "max_ms": 108.5
+        },
+        {
+          "scenario": "page",
+          "users": 20,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.59,
+          "done": 8716,
+          "errors": 0,
+          "per_second": 580.3,
+          "p50_ms": 32.4,
+          "p95_ms": 46.7,
+          "max_ms": 338.7
+        }
+      ],
+      "server_memory_mb": {
+        "after_warm_up": 187.3,
+        "end": 191.5,
+        "peak": 248.7
+      }
+    },
+    "guest": {
+      "rows": [
+        {
+          "scenario": "guest",
+          "users": 1,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.01,
+          "done": 402,
+          "errors": 0,
+          "per_second": 26.8,
+          "p50_ms": 31.4,
+          "p95_ms": 36.1,
+          "max_ms": 946.3
+        },
+        {
+          "scenario": "guest",
+          "users": 5,
+          "wall_s": 15.1,
+          "load_client_cpu": 0.02,
+          "done": 405,
+          "errors": 0,
+          "per_second": 26.8,
+          "p50_ms": 154.9,
+          "p95_ms": 235.3,
+          "max_ms": 2155.0
+        },
+        {
+          "scenario": "guest",
+          "users": 10,
+          "wall_s": 15.3,
+          "load_client_cpu": 0.02,
+          "done": 468,
+          "errors": 0,
+          "per_second": 30.6,
+          "p50_ms": 313.2,
+          "p95_ms": 402.2,
+          "max_ms": 515.8
+        },
+        {
+          "scenario": "guest",
+          "users": 20,
+          "wall_s": 15.6,
+          "load_client_cpu": 0.02,
+          "done": 418,
+          "errors": 0,
+          "per_second": 26.8,
+          "p50_ms": 632.2,
+          "p95_ms": 846.3,
+          "max_ms": 2490.6
+        }
+      ],
+      "server_memory_mb": {
+        "after_warm_up": 188.9,
+        "end": 192.0,
+        "peak": 248.7
+      }
+    },
+    "chat": {
+      "rows": [
+        {
+          "scenario": "chat",
+          "users": 1,
+          "wall_s": 15.0,
+          "load_client_cpu": 0.02,
+          "done": 407,
+          "errors": 0,
+          "per_second": 27.1,
+          "p50_ms": 32.6,
+          "p95_ms": 57.9,
+          "max_ms": 159.7,
+          "by_kind": {
+            "remember": {
+              "done": 102,
+              "errors": 0,
+              "per_second": 6.8,
+              "p50_ms": 30.3,
+              "p95_ms": 35.6,
+              "max_ms": 49.7
+            },
+            "question": {
+              "done": 102,
+              "errors": 0,
+              "per_second": 6.8,
+              "p50_ms": 23.2,
+              "p95_ms": 24.8,
+              "max_ms": 27.4
+            },
+            "car": {
+              "done": 102,
+              "errors": 0,
+              "per_second": 6.8,
+              "p50_ms": 33.9,
+              "p95_ms": 36.7,
+              "max_ms": 63.0
+            },
+            "trip": {
+              "done": 101,
+              "errors": 0,
+              "per_second": 6.7,
+              "p50_ms": 56.7,
+              "p95_ms": 60.9,
+              "max_ms": 159.7
+            }
+          }
+        },
+        {
+          "scenario": "chat",
+          "users": 5,
+          "wall_s": 15.2,
+          "load_client_cpu": 0.02,
+          "done": 362,
+          "errors": 0,
+          "per_second": 23.8,
+          "p50_ms": 172.2,
+          "p95_ms": 467.6,
+          "max_ms": 2555.0,
+          "by_kind": {
+            "remember": {
+              "done": 92,
+              "errors": 0,
+              "per_second": 6.1,
+              "p50_ms": 176.9,
+              "p95_ms": 646.3,
+              "max_ms": 2555.0
+            },
+            "question": {
+              "done": 91,
+              "errors": 0,
+              "per_second": 6.0,
+              "p50_ms": 101.1,
+              "p95_ms": 380.6,
+              "max_ms": 1008.8
+            },
+            "car": {
+              "done": 91,
+              "errors": 0,
+              "per_second": 6.0,
+              "p50_ms": 149.1,
+              "p95_ms": 548.1,
+              "max_ms": 1680.2
+            },
+            "trip": {
+              "done": 88,
+              "errors": 0,
+              "per_second": 5.8,
+              "p50_ms": 222.8,
+              "p95_ms": 385.4,
+              "max_ms": 1888.1
+            }
+          }
+        },
+        {
+          "scenario": "chat",
+          "users": 10,
+          "wall_s": 15.4,
+          "load_client_cpu": 0.03,
+          "done": 404,
+          "errors": 0,
+          "per_second": 26.2,
+          "p50_ms": 231.7,
+          "p95_ms": 1346.4,
+          "max_ms": 6391.9,
+          "by_kind": {
+            "remember": {
+              "done": 104,
+              "errors": 0,
+              "per_second": 6.8,
+              "p50_ms": 258.3,
+              "p95_ms": 1375.0,
+              "max_ms": 3251.5
+            },
+            "question": {
+              "done": 102,
+              "errors": 0,
+              "per_second": 6.6,
+              "p50_ms": 151.4,
+              "p95_ms": 511.7,
+              "max_ms": 1834.1
+            },
+            "car": {
+              "done": 100,
+              "errors": 0,
+              "per_second": 6.5,
+              "p50_ms": 219.8,
+              "p95_ms": 1269.5,
+              "max_ms": 2908.2
+            },
+            "trip": {
+              "done": 98,
+              "errors": 0,
+              "per_second": 6.4,
+              "p50_ms": 272.9,
+              "p95_ms": 2096.1,
+              "max_ms": 6391.9
+            }
+          }
+        },
+        {
+          "scenario": "chat",
+          "users": 20,
+          "wall_s": 15.5,
+          "load_client_cpu": 0.03,
+          "done": 403,
+          "errors": 0,
+          "per_second": 26.1,
+          "p50_ms": 409.5,
+          "p95_ms": 2960.9,
+          "max_ms": 6934.6,
+          "by_kind": {
+            "remember": {
+              "done": 111,
+              "errors": 0,
+              "per_second": 7.2,
+              "p50_ms": 522.6,
+              "p95_ms": 3478.2,
+              "max_ms": 6163.3
+            },
+            "question": {
+              "done": 101,
+              "errors": 0,
+              "per_second": 6.5,
+              "p50_ms": 409.3,
+              "p95_ms": 2134.4,
+              "max_ms": 6121.9
+            },
+            "car": {
+              "done": 98,
+              "errors": 0,
+              "per_second": 6.3,
+              "p50_ms": 347.8,
+              "p95_ms": 3049.4,
+              "max_ms": 3897.4
+            },
+            "trip": {
+              "done": 93,
+              "errors": 0,
+              "per_second": 6.0,
+              "p50_ms": 404.9,
+              "p95_ms": 3034.1,
+              "max_ms": 6934.6
+            }
+          }
+        }
+      ],
+      "server_memory_mb": {
+        "after_warm_up": 192.5,
+        "end": 210.1,
+        "peak": 248.6
+      }
+    }
+  }
+}

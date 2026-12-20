@@ -139,6 +139,7 @@ async def test_an_old_version_is_replaced_by_a_current_one_that_fits_and_still_c
     assert [m.id for m in trip.shared] == [1]  # the current diet, sent once
     assert trip.replaced == [6, 4] and trip.blocked == [6]  # a sensor memory stays in the car
     assert trip.refused == [5]  # an old partner's name named for charging: never swapped in
+    assert trip.not_fitting == []  # [1] named as the cuisine fits nothing, but went as the diet
     assert all("Lena" not in m.statement for m in trip.shared)
     assert trip.reply["plan"]["restaurant_id"] == "MUN-R21"  # the planner saw "vegan"
 

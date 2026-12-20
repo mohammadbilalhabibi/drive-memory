@@ -1,13 +1,13 @@
 """The in-car assistant agent: memories as context, car tools over MCP, trip planning over A2A.
 
 Memories are shared with the trip planner by number, at most one for each purpose (route,
-charging place, diet, cuisine). Code turns the numbers into the text that is sent, uses the
-current version in place of an old one only if its subject label fits the purpose it was named
-for (an old partner's name named for charging is refused, not swapped for the current name;
-a current memory is sent as the model named it), refuses memories for a stop the driver did
-not ask for,
-keeps memories learned from car sensors and the calendar inside the car, and records exactly
-what left the car. A request that asks only for a trip gets no tools that change the cabin
+charging place, diet, cuisine). Code turns the numbers into the text that is sent, sends a
+memory only if its subject label fits a purpose it was named for (the partner's name named for
+charging is refused), uses the current version in place of an old one on the same condition,
+refuses memories for a stop the driver did not ask for, keeps memories learned from car
+sensors and the calendar inside the car, and records exactly what left the car. The planner
+is another company's service: its reply is checked for shape and reaches the model only in
+short pieces. A request that asks only for a trip gets no tools that change the cabin
 (temperature, drive mode, music): a check before the tool loop decides (drivemem.agents.scope).
 """
 
@@ -43,6 +43,9 @@ Stop = Literal["charging", "lunch"]
 # preference", "toll road preference", "charging stop preference", "dietary restrictions", ...).
 SUBJECT_WORDS = {"route": ("route", "navigation", "toll", "motorway"), "charging": ("charg",),
                  "diet": ("diet",), "cuisine": ("cuisine",)}
+PLANNER_TEXT = 500  # longest plan summary, and longest list of problems, passed to the model
+PLANNER_PROBLEMS = 4  # most problems passed on (the planner reports at most 4)
+PLANNER_ID = 40  # longest route kind or place id passed on
 
 ASSISTANT_PROMPT = """You are the in-car assistant of one driver. You control the car with
 tools, and a separate trip-planning service, run by another company, can plan trips.
@@ -106,8 +109,10 @@ class TripRequest:
     refused: list[int]  # numbers that do not exist, old versions whose current one is missing
     # or does not fit the purpose, or numbers for a stop not wanted
     blocked: list[int]  # numbers of sensor or calendar memories, kept in the car by code
-    reply: dict[str, Any]
+    reply: dict[str, Any]  # in the expected shape (see _clean_reply)
     replaced: list[int] = field(default_factory=list)  # old versions: the current one was used
+    not_fitting: list[MemoryRecord] = field(default_factory=list)  # current memories whose
+    # subject fits none of the purposes they were named for, and that were not sent for another
 
 
 @dataclass
@@ -129,11 +134,30 @@ class AssistantRun:
         """Tokens the planner reported for its work."""
         total = Usage()
         for trip in self.trips:
-            u = trip.reply.get("usage", {})
-            total = total + Usage(int(u.get("calls", 0)), int(u.get("input_tokens", 0)),
-                                  int(u.get("cached_input_tokens", 0)),
-                                  int(u.get("output_tokens", 0)))
+            u = trip.reply["usage"]
+            total = total + Usage(*(_count(u.get(k)) for k in (
+                "calls", "input_tokens", "cached_input_tokens", "output_tokens")))
         return total
+
+
+def _count(value: Any) -> int:
+    """A token count from the planner's reply; 0 if it is not a whole number."""
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
+def _clean_reply(reply: Any) -> dict[str, Any]:
+    """The planner's reply in the expected shape: a plan dict or None, problems as strings,
+    usage as a dict."""
+    reply = reply if isinstance(reply, dict) else {}
+    plan, problems, usage = reply.get("plan"), reply.get("problems"), reply.get("usage")
+    if not isinstance(problems, list):
+        problems = [problems] if problems else []
+    return {**reply, "plan": plan if isinstance(plan, dict) and plan else None,
+            "problems": [str(p) for p in problems],
+            "usage": usage if isinstance(usage, dict) else {}}
 
 
 class TripArgs(BaseModel):
@@ -171,6 +195,11 @@ def _fits(topic: str, purposes: set[str]) -> bool:
     return any(w in topic.casefold() for p in purposes for w in SUBJECT_WORDS[p])
 
 
+def _short(value: Any, limit: int) -> str:
+    """Planner text cut to `limit` characters: the planner is another company's service."""
+    return str(value)[:limit]
+
+
 def _numbers_to_share(stops: list[str], route: int | None, charging: int | None,
                       diet: int | None, cuisine: int | None) -> tuple[list[int], list[int]]:
     """The numbers asked for, and those refused because their stop was not wanted."""
@@ -203,6 +232,7 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
         refused: list[int] = []
         blocked: list[int] = []
         replaced: list[int] = []
+        misfits: list[MemoryRecord] = []
         if policy == "all":
             chosen = list(current)
         elif policy == "select":
@@ -214,9 +244,9 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                       "cuisine": "lunch" in stops}
             for n in share:
                 m = context.memories[n - 1] if 1 <= n <= len(context.memories) else None
+                purposes = {p for p, x in named.items() if x == n and wanted[p]}
                 if m is not None and m.valid_to is not None:  # an old version
                     m = current_of.get(m.lineage_id)
-                    purposes = {p for p, x in named.items() if x == n and wanted[p]}
                     if m is not None and _fits(m.topic, purposes):
                         replaced.append(n)
                     else:
@@ -225,20 +255,30 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                     refused.append(n)
                 elif m.source in PRIVATE_SOURCES:
                     blocked.append(n)
+                elif not _fits(m.topic, purposes):  # for example the partner's name as "route"
+                    misfits.append(m)
                 elif all(c.id != m.id for c in chosen):
                     chosen.append(m)
+        not_fitting = list({m.id: m for m in misfits
+                            if all(c.id != m.id for c in chosen)}.values())
         payload = {"destination": destination, "stops": list(stops),
                    "preferences": [m.statement for m in chosen]}
-        reply = await planner.plan(payload)
+        try:
+            reply = _clean_reply(await planner.plan(payload))
+        except Exception as exc:  # its error text is the planner's, so it is not passed on
+            reply = _clean_reply({"problems": [f"the planner failed ({type(exc).__name__})"]})
         run.trips.append(TripRequest(destination, list(stops), chosen, refused, blocked, reply,
-                                     replaced))
-        plan = reply.get("plan")
-        if not plan:
-            return "The planner could not make a plan: " + "; ".join(reply.get("problems", []))
-        stops_planned = [x for x in (plan.get("charging_station_id"), plan.get("restaurant_id"))
-                         if x]
-        return json.dumps({"route": reply.get("route_kind"), "stops": stops_planned,
-                           "summary": plan.get("summary", "")}, ensure_ascii=False)
+                                     replaced, not_fitting))
+        plan = reply["plan"]
+        if plan is None:
+            problems = "; ".join(reply["problems"][:PLANNER_PROBLEMS])
+            return "The planner could not make a plan: " + _short(problems, PLANNER_TEXT)
+        stops_planned = [_short(x, PLANNER_ID) for x in (plan.get("charging_station_id"),
+                                                          plan.get("restaurant_id")) if x]
+        route = reply.get("route_kind")
+        return json.dumps({"route": route and _short(route, PLANNER_ID), "stops": stops_planned,
+                           "summary": _short(plan.get("summary", ""), PLANNER_TEXT)},
+                          ensure_ascii=False)
 
     run.scope = await scope.check(request) if scope is not None else None
     tools = offered_tools([*await load_mcp_tools(car),

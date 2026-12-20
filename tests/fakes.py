@@ -22,7 +22,7 @@ class Scripted(BaseChatModel):
         return "scripted"
 
     def bind_tools(self, tools: Any, **kwargs: Any) -> "Scripted":  # noqa: ARG002
-        self.bound = [t.name for t in tools]
+        self.bound = [getattr(t, "name", None) or t.__name__ for t in tools]  # a tool or a schema
         return self
 
     def _generate(self, messages: list[BaseMessage], stop: Any = None, run_manager: Any = None,
