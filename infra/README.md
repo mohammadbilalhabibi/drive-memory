@@ -117,5 +117,15 @@ aws ssm start-session --target (terraform -chdir=infra/app output -raw instance_
 
 ## Remove
 
-`terraform destroy` in `app`, then in `base`. To remove the state bucket as well, empty it
-(all versions) in the S3 console, then `terraform destroy` in `bootstrap`.
+`terraform destroy` in `app`, then in `base` (a read-only `terraform plan -destroy` lists 25
+and 3 resources; the registry is deleted with its images). The settings made by hand are not
+in Terraform, so delete them too: the login secret and, if you made your own login, its two
+parameters.
+
+```powershell
+aws ssm delete-parameter --name /drivemem/env/JWT_SECRET
+aws ssm delete-parameters --names /drivemem/env/OWNER_USERNAME /drivemem/env/OWNER_PASSWORD_HASH
+```
+
+To remove the state bucket as well, empty it (all versions) in the S3 console, then
+`terraform destroy` in `bootstrap`.
