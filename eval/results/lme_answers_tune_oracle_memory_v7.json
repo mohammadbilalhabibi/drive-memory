@@ -1,0 +1,191 @@
+{
+ "run": {
+  "name": "v7",
+  "set": "tune",
+  "haystack": "oracle",
+  "system": "memory",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "answer_prompt_version": "ce2d0cc4ee51",
+  "write_run": "v7",
+  "write_prompt_version": "8276b993b7d7",
+  "rpm": 4.0,
+  "wall_time_s": 286.0,
+  "date": "2026-12-20T11:21:09+00:00"
+ },
+ "llm": {
+  "calls": 20,
+  "input_tokens": 15897,
+  "output_tokens": 3444,
+  "cost_usd": 0.00231,
+  "latency_p50_s": 0.758,
+  "latency_p95_s": 1.287
+ },
+ "input_tokens_per_question": {
+  "p50": 707,
+  "max": 1510
+ },
+ "errors": 0,
+ "rows": [
+  {
+   "qid": "tune-01",
+   "answer": "Entries that matter:\n[1] 2023-05-22 Mike Trout's signed baseball: On 2023-05-15 the user added a signed Mike Trout baseball to their collection.\n[2] 2023-05-22 Autographed baseballs: The user has 15 autographed baseballs since they started collecting three months ago.\n[7] 2023-05-25 autographed baseballs: The user has 20 autographed baseballs in their collection.\n[8] 2023-05-25 autographed baseballs: The user is considering selling some of their autographed baseballs to make room for new additions to their collection.\n\nSteps:\n1. The user started collecting autographed baseballs three months ago.\n2. The user has 20 autographed baseballs now.\n3. The user had 15 autographed baseballs three months ago.\n\nCalculation:\n- Number of autographed baseballs added in three months = Current number of autographed baseballs - Number of autographed baseballs three months ago\n- Number of autographed baseballs added = 20 - 15 = 5\n\nAnswer:\nYou have added 5 autographed baseballs to your collection in the first three months of collection.",
+   "error": null,
+   "input_tokens": 612,
+   "output_tokens": 269,
+   "seconds": 1.29
+  },
+  {
+   "qid": "tune-02",
+   "answer": "Entries that matter:\n[7] 2023-05-20 beer: On 2023-05-20 the assistant recommended using a light or medium-bodied beer, such as a pilsner or lager, for the Seco de Cordero recipe.\n\nSteps:\n- The user asked for a specific type of beer to pair with the Seco de Cordero recipe.\n- The assistant recommended a light or medium-bodied beer, such as a pilsner or lager.\n\nAnswer:\nThe assistant recommended using a light or medium-bodied beer, such as a pilsner or lager, for the Seco de Cordero recipe.",
+   "error": null,
+   "input_tokens": 687,
+   "output_tokens": 140,
+   "seconds": 0.59
+  },
+  {
+   "qid": "tune-03",
+   "answer": "**Relevant Entries:**\n[2] 2023-05-20 trout fishing: On 2023-05-20 the user caught 12 largemouth bass at Lake Michigan.\n\n**Steps:**\n- The user caught 12 largemouth bass on 2023-05-20 at Lake Michigan.\n\n**Answer:**\nYou caught 12 largemouth bass on your fishing trip to Lake Michigan.",
+   "error": null,
+   "input_tokens": 555,
+   "output_tokens": 101,
+   "seconds": 0.62
+  },
+  {
+   "qid": "tune-04",
+   "answer": "Entries that matter:\n[1] 2023-05-28 sugar: The user has been experimenting with different types of sugar.\n[2] 2023-05-28 sugar: The user has found that turbinado sugar adds a richer flavor.\n[3] 2023-05-28 sugar: The user is interested in using turbinado sugar in cakes.\n[4] 2023-05-28 sugar: The user is particularly interested in using turbinado sugar in a carrot cake recipe.\n[5] 2023-05-28 sugar: The user is interested in using turbinado sugar in the cream cheese frosting.\n[6] 2023-05-28 sugar: The user is interested in using turbinado sugar in the cream cheese frosting to create a caramel flavor.\n[7] 2023-05-28 sugar: The user is interested in using muscovado sugar in the cream cheese frosting.\n[8] 2023-05-28 nuts: The user is interested in using nuts to complement the flavor of carrot cake.\n[9] 2023-05-28 nuts: The user is interested in using walnuts to complement the flavor of carrot cake.\n[10] 2023-05-28 nuts: The user is interested in using pecans to complement the flavor of carrot cake.\n[11] 2023-05-28 nuts: The user is interested in using hazelnuts to complement the flavor of carrot cake.\n[12] 2023-05-28 nuts: The user is interested in using almonds to complement the flavor of carrot cake.\n[13] 2023-05-28 nuts: The user is interested in using pistachios to complement the flavor of carrot cake.\n\nSteps:\n1. The user has experience experimenting with different types of sugar.\n2. The user found that turbinado sugar adds a richer flavor.\n\nAnswer:\nYou might try adding turbinado sugar to your chocolate chip cookies to give them a richer flavor.",
+   "error": null,
+   "input_tokens": 683,
+   "output_tokens": 464,
+   "seconds": 1.74
+  },
+  {
+   "qid": "tune-05",
+   "answer": "**Relevant Entries:**\n[1] 2023-05-20 tank: The user has a 5-gallon tank with a betta fish named Finley.\n[3] 2023-05-20 tank: The user has set up a new 20-gallon community tank.\n[11] 2023-05-20 tank: The user has set up a new 20-gallon community tank named Amazonia.\n[22] 2023-05-23 tank: The user has set up a 1-gallon tank for a friend's kid with guppies and plants.\n\n**Steps:**\n1. Count the tanks mentioned:\n   - 5-gallon tank with betta fish (Finley)\n   - 20-gallon community tank\n   - 20-gallon community tank named Amazonia\n   - 1-gallon tank for a friend's kid\n\n**Answer:**\nYou currently have 4 tanks, including the one you set up for your friend's kid.",
+   "error": null,
+   "input_tokens": 1006,
+   "output_tokens": 236,
+   "seconds": 0.81
+  },
+  {
+   "qid": "tune-06",
+   "answer": "Entries related to the user's plants:\n[1] 2023-05-20 tomatoes: On 2023-05-20 the user planted 5 tomato plants.\n\nThere is no information about chili pepper plants.\n\nAnswer:\n- Tomato plants: 5\n- Chili pepper plants: Not mentioned.",
+   "error": null,
+   "input_tokens": 834,
+   "output_tokens": 72,
+   "seconds": 0.48
+  },
+  {
+   "qid": "tune-07",
+   "answer": "Entries relevant to the user's projects:\n[8] 2023-05-24 feature engineering: The user is working on a solo project for their Data Mining class.\n[16] 2023-05-28 clustering analysis: The user is considering using clustering analysis for their project.\n[23] 2023-05-30 consumer behavior: The user presented a poster on the effects of social media influencers on consumer purchasing decisions.\n\nSteps:\n1. Identify the projects mentioned: \n   - Data Mining class project (feature engineering)\n   - Clustering analysis project\n   - Consumer behavior poster presentation\n\n2. Count the projects: \n   - 1 (Data Mining class project)\n   - 1 (Clustering analysis project)\n   - 1 (Consumer behavior poster presentation)\n\nAnswer:\nYou are currently leading or have led three projects.",
+   "error": null,
+   "input_tokens": 1510,
+   "output_tokens": 188,
+   "seconds": 0.89
+  },
+  {
+   "qid": "tune-08",
+   "answer": "Entries that matter:\n[4] 2023-05-22 work: On 2023-05-22 the user has a doctor's appointment on 2023-05-15.\n[5] 2023-05-22 work: On 2023-05-22 the user left home at 7 AM on 2023-05-15 for the doctor's appointment.\n\nSteps:\n1. The user left home at 7 AM on 2023-05-15.\n2. The user has a doctor's appointment on 2023-05-15.\n\nAnswer:\nThe user reached the clinic on Monday, 2023-05-15, at 7 AM.",
+   "error": null,
+   "input_tokens": 901,
+   "output_tokens": 185,
+   "seconds": 0.85
+  },
+  {
+   "qid": "tune-09",
+   "answer": "Entries that matter:\n- [19] 2023-07-21 cousin: The user has a cousin named Emma who recently graduated from preschool.\n\nSteps:\n1. Identify the relevant entry about graduation ceremonies.\n2. Determine if the event occurred within the past three months.\n\nThe user mentioned their cousin Emma's preschool graduation on 2023-07-21. Today is also 2023-07-21, which means the event occurred on the same day.\n\nAnswer:\nThe user has attended 1 graduation ceremony in the past three months.",
+   "error": null,
+   "input_tokens": 1387,
+   "output_tokens": 127,
+   "seconds": 0.68
+  },
+  {
+   "qid": "tune-10",
+   "answer": "Entries that matter:\n[4] 2023-05-20 Max's supplies: The user bought a dog bed for Max recently, costing $40, which is a one-time expense.\n[5] 2023-05-20 Max's supplies: The user bought a flea and tick collar for Max recently, costing $20, which is a one-time expense.\n[9] 2023-05-26 Max's toys: On 2023-05-26 the user bought a Kong Classic Dog Toy with Holes for Max.\n[11] 2023-05-26 Max's bed: On 2023-05-26 the user bought a new dog bed for Max from PetSmart, which is black and brown with a soft cushion.\n\nSteps:\n1. The question asks for the cost of a new food bowl, measuring cup, dental chews, and flea and tick collar.\n2. The entries do not mention a new food bowl or measuring cup.\n3. The cost of the flea and tick collar is $20.\n4. The entries do not provide the cost of dental chews.\n\nAnswer:\nI do not know the cost of the new food bowl, measuring cup, and dental chews. The cost of the flea and tick collar is $20.",
+   "error": null,
+   "input_tokens": 803,
+   "output_tokens": 300,
+   "seconds": 1.12
+  },
+  {
+   "qid": "tune-11",
+   "answer": "Entries that matter:\n[10] 2023-10-10 bikes: The user has four bikes: a road bike, a mountain bike, a commuter bike, and a new hybrid bike.\n\nSteps:\n- The user currently owns four bikes.\n\nAnswer:\nYou currently own four bikes.",
+   "error": null,
+   "input_tokens": 754,
+   "output_tokens": 65,
+   "seconds": 0.42
+  },
+  {
+   "qid": "tune-12",
+   "answer": "Entries that matter:\n[1] 2023-04-20 National Geographic: The user has finished issues 1-3 and is currently on issue 4.\n[6] 2023-07-15 National Geographic: The user has finished issues 1-5 and is currently on issue 6.\n\nSteps:\n1. The user has finished issues 1-3 (entry 1).\n2. The user has finished issues 1-5 (entry 6).\n\nCombining entries:\n- The user has finished issues 1-5.\n\nAnswer:\nYou have finished reading 5 issues of National Geographic.",
+   "error": null,
+   "input_tokens": 784,
+   "output_tokens": 137,
+   "seconds": 0.77
+  },
+  {
+   "qid": "tune-13",
+   "answer": "**Entries that matter:**\n1. [2] 2023-05-20 playlists: The user has 20 playlists on Spotify.\n\n**Steps:**\n- The user has 20 playlists on Spotify.\n\n**Answer:**\nYou have 20 playlists on Spotify.",
+   "error": null,
+   "input_tokens": 515,
+   "output_tokens": 65,
+   "seconds": 0.45
+  },
+  {
+   "qid": "tune-14",
+   "answer": "I do not know the name of the music streaming service you have been using lately. The information provided does not include details about music streaming services.",
+   "error": null,
+   "input_tokens": 423,
+   "output_tokens": 30,
+   "seconds": 0.32
+  },
+  {
+   "qid": "tune-15",
+   "answer": "Entries that matter:\n[1] 2023-05-22 powwow games: The assistant listed powwow games: Stick Game, Hand Games, Lacrosse, Hoop Dance, Drum and Dance Competitions, Indian Relay, Double Ball.\n\nSteps:\n1. Identify the traditional games listed in the powwow games entry.\n2. Determine which of these games are often performed by skilled dancers at powwows.\n\nAnswer:\nThe traditional games often performed by skilled dancers at powwows are:\n- Stick Game\n- Hand Games\n- Hoop Dance\n- Drum and Dance Competitions\n\nAnswer: Stick Game, Hand Games, Hoop Dance, Drum and Dance Competitions.",
+   "error": null,
+   "input_tokens": 465,
+   "output_tokens": 140,
+   "seconds": 0.82
+  },
+  {
+   "qid": "tune-16",
+   "answer": "Entries that matter:\n[9] 2023-03-01 contracts: The user is creating a contract for their freelance clients.\n[10] 2023-03-01 freelance clients: The user has signed a contract with their first client on 2023-03-01.\n\nSteps:\n1. The user signed a contract with their first client on 2023-03-01.\n2. Today is 2023-03-25.\n3. Calculate the number of days between 2023-03-01 and 2023-03-25.\n\nCalculation:\n2023-03-25 - 2023-03-01 = 24 days\n\nAnswer:\nYou signed a contract with your first client 24 days ago.",
+   "error": null,
+   "input_tokens": 760,
+   "output_tokens": 194,
+   "seconds": 0.76
+  },
+  {
+   "qid": "tune-17",
+   "answer": "Entries that matter:\n[2] 2023-05-30 morning routine: On 2023-05-30 the user started waking up 15 minutes earlier on Tuesdays and Thursdays to meditate and practice yoga.\n\nSteps:\n- The user wakes up 15 minutes earlier on Tuesdays and Thursdays.\n\nAnswer:\nYou wake up 15 minutes earlier on Tuesdays and Thursdays.",
+   "error": null,
+   "input_tokens": 707,
+   "output_tokens": 93,
+   "seconds": 0.61
+  },
+  {
+   "qid": "tune-18",
+   "answer": "Entries that matter, with their dates:\n- 2023-03-17: Received feedback about the car's suspension.\n- 2023-04-23: Planned to test the new suspension setup.\n\nSteps to compute the duration:\n1. Start date: 2023-03-17\n2. End date: 2023-04-23\n3. Duration: 2023-04-23 - 2023-03-17 = 37 days\n\nAnswer:\n37 days passed between the day you received feedback about your car's suspension and the day you tested your new suspension setup.",
+   "error": null,
+   "input_tokens": 1267,
+   "output_tokens": 154,
+   "seconds": 0.75
+  },
+  {
+   "qid": "tune-19",
+   "answer": "Entries that matter:\n[1] 2023-02-12 fantasy football draft party: On 2023-02-12 the user plans to have a fantasy football draft party.\n[5] 2023-02-12 sports shows: The user wants recommendations for sports shows and channels to show before the fantasy football draft party.\n\nSteps:\n1. The Super Bowl was on 2023-02-12 (from the fantasy football draft party plan).\n2. Today is 2023-03-01.\n3. Calculate the days between 2023-02-12 and 2023-03-01.\n\nCalculation:\n- From 2023-02-12 to 2023-02-28 is 17 days.\n- From 2023-02-28 to 2023-03-01 is 3 days.\n- Total: 17 + 3 = 20 days.\n\nAnswer:\nYou watched the Super Bowl 20 days ago.",
+   "error": null,
+   "input_tokens": 554,
+   "output_tokens": 249,
+   "seconds": 1.05
+  },
+  {
+   "qid": "tune-20",
+   "answer": "Entries that matter:\n[4] 2023-05-26 American goldfinches: On 2023-05-19 the user noticed American goldfinches returning to the area.\n[7] 2023-05-26 binoculars: The user got new binoculars three weeks ago, which have improved their birding experience.\n\nSteps:\n1. Determine the date when the user got the new binoculars: three weeks before 2023-05-26.\n2. Calculate the date: 2023-05-26 - 21 days = 2023-05-05.\n3. Determine the date when the user noticed the American goldfinches returning: 2023-05-19.\n4. Calculate the duration between 2023-05-05 and 2023-05-19: 14 days.\n\nAnswer:\nYou used your new binoculars for 14 days before you saw the American goldfinches returning to the area.",
+   "error": null,
+   "input_tokens": 690,
+   "output_tokens": 235,
+   "seconds": 0.98
+  }
+ ]
+}

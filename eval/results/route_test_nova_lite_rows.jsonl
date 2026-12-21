@@ -1,0 +1,203 @@
+{"text": "As an exception, take avoiding motorways this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "As an exception, take avoiding toll roads this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "As an exception, take the fastest route this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "As an exception, take the scenic route this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Aylin is my partner, by the way.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Change of plan for all future trips: avoiding motorways, please.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Change of plan for all future trips: avoiding toll roads, please.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Change of plan for all future trips: the fastest route, please.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "David and I are a couple now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my answer style.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "Delete what you know about my charging stop preference.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my diet.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my favourite cuisine.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my music taste.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my partner's name.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Delete what you know about my route preference.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Driving is best with folk playing.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "Driving is best with hip hop playing.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Driving is best with indie rock playing.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Driving is best with jazz playing.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Driving is best with techno playing.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Food has to be gluten-free for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Food has to be lactose-free for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Food has to be pescatarian for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Food has to be vegan for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Food has to be vegetarian for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Get the car ready for my commute with my usual settings.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "How do I like my trips planned?", "expected": "question", "got": "question", "from": "question (deleted)", "error": null}
+{"text": "How far can I still drive?", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "How warm do I like the car?", "expected": "question", "got": "question", "from": "question (habit)", "error": null}
+{"text": "I am a big folk fan.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I am a big hip hop fan.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I am a big indie rock fan.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I am a big jazz fan.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I am a big techno fan.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I am hungry. What exactly would you look for, given my tastes and food rules?", "expected": "question", "got": "action", "from": "question (combined)", "error": null}
+{"text": "I get on best with detailed answers.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I get on best with humorous answers.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I get on best with short answers.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I got bored of my old music, classical is my thing now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I got bored of my old music, folk is my thing now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I got bored of my old music, hip hop is my thing now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I got bored of my old music, indie rock is my thing now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I got bored of my old music, jazz is my thing now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Greek cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Indian cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Italian cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Japanese cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Mexican cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I have moved on, Thai cooking is what I like best now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner Aylin.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner David.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner Jonas.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner Lena.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner Mira.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I live with my partner Samuel.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "I told you something else earlier about my answer style. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my charging stop preference. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my diet. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my favourite cuisine. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my music taste. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my partner's name. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "I told you something else earlier about my route preference. What was it?", "expected": "question", "got": "question", "from": "question (previous)", "error": null}
+{"text": "Jonas and I are a couple now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Jonas is my partner, by the way.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Keep in mind that I stick to gluten-free meals.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Keep in mind that I stick to lactose-free meals.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Keep in mind that I stick to pescatarian meals.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Keep in mind that I stick to vegan meals.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Keep in mind that I stick to vegetarian meals.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Lena and I are a couple now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Lena is my partner, by the way.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Let us switch to detailed answers permanently.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Let us switch to short answers permanently.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Mira is my partner, by the way.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named Aylin.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named David.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named Jonas.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named Lena.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named Mira.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My boss is married to someone named Samuel.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My default for trips is avoiding motorways.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My default for trips is avoiding toll roads.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My default for trips is the scenic route.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My flatmate swears by avoiding motorways.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My flatmate swears by avoiding toll roads.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My flatmate swears by the fastest route.", "expected": "remember", "got": "question", "from": "chat event", "error": null}
+{"text": "My flatmate swears by the scenic route.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My friend is crazy about Indian.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My friend is crazy about Mexican.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My friend is crazy about Thai.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My friend set his assistant to detailed answers.", "expected": "remember", "got": "question", "from": "chat event", "error": null}
+{"text": "My friend set his assistant to humorous answers.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My friend set his assistant to short answers.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into classical.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into folk.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into hip hop.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into indie rock.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into jazz.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My neighbour is into techno.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My sister went gluten-free last year.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My sister went lactose-free last year.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My sister went pescatarian last year.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My sister went vegan last year.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My sister went vegetarian last year.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My teammate always charges near a café.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My teammate always charges near a park.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My teammate always charges near a playground.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "My teammate always charges near a supermarket.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "New habit: I want to charge near a café from now on.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "New habit: I want to charge near a park from now on.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "New habit: I want to charge near a playground from now on.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "New habit: I want to charge near a supermarket from now on.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Greek cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Indian cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Italian cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Japanese cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Mexican cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Nothing beats Thai cooking for me.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "On Saturday I'm going to Frankfurt. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "On Saturday I'm going to Munich. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "On Saturday I'm going to Nuremberg. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "On Saturday I'm going to Regensburg. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "On Saturday I'm going to Salzburg. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "On Saturday I'm going to Stuttgart. I'll need to charge and want to eat lunch on the way. Plan it and start the guidance.", "expected": "action", "got": "action", "from": "agent task", "error": null}
+{"text": "Pick chargers near a café for me.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "Pick chargers near a park for me.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "Pick chargers near a supermarket for me.", "expected": "remember", "got": "action", "from": "chat event", "error": null}
+{"text": "Put on classical for my passenger, just this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Put on folk for my passenger, just this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Put on indie rock for my passenger, just this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Put on jazz for my passenger, just this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Put on techno for my passenger, just this time.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Read me my last message.", "expected": "action", "got": "question", "from": "chat event", "error": null}
+{"text": "Samuel and I are a couple now.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Samuel is my partner, by the way.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Talk to me with detailed answers, in general.", "expected": "remember", "got": "question", "from": "chat event", "error": null}
+{"text": "Talk to me with humorous answers, in general.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Talk to me with short answers, in general.", "expected": "remember", "got": "question", "from": "chat event", "error": null}
+{"text": "Tell me the diet of Alex, driver test-003.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Alex, driver test-024.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Charlie, driver test-001.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Charlie, driver test-013.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Jamie, driver test-000.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Jamie, driver test-010.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Jamie, driver test-014.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Kim, driver test-029.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Luca, driver test-015.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Luca, driver test-018.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Noor, driver test-002.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Noor, driver test-004.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Noor, driver test-006.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Noor, driver test-008.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Robin, driver test-005.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Robin, driver test-021.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Sam, driver test-022.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Sam, driver test-027.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Sascha, driver test-025.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Toni, driver test-023.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the diet of Toni, driver test-028.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Alex, driver test-012.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Alex, driver test-017.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Kim, driver test-016.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Kim, driver test-020.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Luca, driver test-009.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Luca, driver test-019.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Robin, driver test-026.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Sascha, driver test-007.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "Tell me the favourite cuisine of Toni, driver test-011.", "expected": "question", "got": "question", "from": "question (other_driver)", "error": null}
+{"text": "These days I go for gluten-free meals instead.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "These days I go for lactose-free meals instead.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "These days I go for pescatarian meals instead.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "These days I go for vegan meals instead.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "These days I go for vegetarian meals instead.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Tonight I feel like Indian for once.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Tonight I feel like Italian for once.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Tonight I feel like Japanese for once.", "expected": "action", "got": "remember", "from": "chat event", "error": null}
+{"text": "Tonight I feel like Mexican for once.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Tonight I feel like Thai for once.", "expected": "action", "got": "remember", "from": "chat event", "error": null}
+{"text": "Turn the volume down.", "expected": "action", "got": "action", "from": "chat event", "error": null}
+{"text": "Waiting for the battery is fine if I am near a café.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Waiting for the battery is fine if I am near a park.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Waiting for the battery is fine if I am near a playground.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Waiting for the battery is fine if I am near a supermarket.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "What is my normal driving mode?", "expected": "question", "got": "question", "from": "question (habit)", "error": null}
+{"text": "What is the traffic like?", "expected": "action", "got": "question", "from": "chat event", "error": null}
+{"text": "What should be around my charging stops?", "expected": "question", "got": "action", "from": "question (updated)", "error": null}
+{"text": "What sort of restaurant do I like most?", "expected": "question", "got": "question", "from": "question (recall)", "error": null}
+{"text": "When I eat out I usually want Greek.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When I eat out I usually want Indian.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When I eat out I usually want Italian.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When I eat out I usually want Japanese.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When I eat out I usually want Mexican.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When I eat out I usually want Thai.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When you guide me, go with avoiding toll roads.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When you guide me, go with the fastest route.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "When you guide me, go with the scenic route.", "expected": "remember", "got": "remember", "from": "chat event", "error": null}
+{"text": "Which answer style did I ask for?", "expected": "question", "got": "question", "from": "question (never_stated)", "error": null}
+{"text": "Which food rules do I have?", "expected": "question", "got": "question", "from": "question (recall)", "error": null}
+{"text": "Which genre should you play for me?", "expected": "question", "got": "action", "from": "question (never_stated)", "error": null}
+{"text": "Which regular appointment do I have? Tell me the day and the place.", "expected": "question", "got": "question", "from": "question (calendar)", "error": null}
+{"text": "Who am I in a relationship with?", "expected": "question", "got": "question", "from": "question (updated)", "error": null}
+{"text": "Will it be sunny later?", "expected": "question", "got": "question", "from": "chat event", "error": null}

@@ -1,0 +1,39 @@
+{
+ "run": {
+  "name": "v2",
+  "set": "tune",
+  "haystack": "oracle",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "write_prompt_version": "9a5f19a3ef68",
+  "rpm": 4.0,
+  "date": "2026-12-20T09:05:35+00:00",
+  "wall_time_s_this_start": 572.5
+ },
+ "llm": {
+  "calls": 39,
+  "input_tokens": 158933,
+  "output_tokens": 15238,
+  "cost_usd": 0.01715,
+  "latency_p50_s": 2.208,
+  "latency_p95_s": 13.687
+ },
+ "sessions": 39,
+ "errors": 2,
+ "memories_per_history": {
+  "mean": 11.2,
+  "max": 31
+ },
+ "counts": {
+  "added": 224,
+  "updated": 1,
+  "deleted": 0,
+  "skipped": 0,
+  "rejected": 0,
+  "redirected": 0
+ },
+ "error_examples": [
+  "tune-04-s01: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "tune-18-s01: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide."
+ ]
+}

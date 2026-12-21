@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-20T11:26:39+00:00",
+ "url": "https://18-197-196-24.sslip.io",
+ "paths": [
+  "/",
+  "/api/health"
+ ],
+ "note": "measured from the author's laptop over the internet; times include the network",
+ "levels": [
+  {
+   "users": 1,
+   "seconds": 30.0,
+   "ok": 934,
+   "errors": {},
+   "requests_per_s": 31.13,
+   "by_path": {
+    "/": {
+     "n": 467,
+     "p50_ms": 31.5,
+     "p95_ms": 40.9,
+     "mean_ms": 32.9
+    },
+    "/api/health": {
+     "n": 467,
+     "p50_ms": 29.5,
+     "p95_ms": 40.8,
+     "mean_ms": 31.4
+    }
+   }
+  },
+  {
+   "users": 3,
+   "seconds": 30.0,
+   "ok": 2755,
+   "errors": {},
+   "requests_per_s": 91.75,
+   "by_path": {
+    "/": {
+     "n": 1377,
+     "p50_ms": 32.5,
+     "p95_ms": 42.5,
+     "mean_ms": 33.9
+    },
+    "/api/health": {
+     "n": 1378,
+     "p50_ms": 30.1,
+     "p95_ms": 39.1,
+     "mean_ms": 31.4
+    }
+   }
+  }
+ ]
+}

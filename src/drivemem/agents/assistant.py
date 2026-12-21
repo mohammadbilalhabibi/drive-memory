@@ -7,8 +7,10 @@ charging is refused), uses the current version in place of an old one on the sam
 refuses memories for a stop the driver did not ask for, keeps memories learned from car
 sensors and the calendar inside the car, and records exactly what left the car. The planner
 is another company's service: its reply is checked for shape and reaches the model only in
-short pieces. A request that asks only for a trip gets no tools that change the cabin
-(temperature, drive mode, music): a check before the tool loop decides (drivemem.agents.scope).
+short pieces. Once a trip is planned, navigation may only go to its destination and its
+planned stops, so text in the planner's reply cannot send the car elsewhere. A request that
+asks only for a trip gets no tools that change the cabin (temperature, drive mode, music): a
+check before the tool loop decides (drivemem.agents.scope).
 """
 
 import json
@@ -123,6 +125,7 @@ class AssistantRun:
     trips: list[TripRequest] = field(default_factory=list)
     scope: ScopeCheck | None = None  # the check before the loop (None: no check was made)
     offered: list[str] = field(default_factory=list)  # names of the tools the loop was given
+    refused_navigation: list[dict[str, Any]] = field(default_factory=list)  # not to the plan
 
     @property
     def usage(self) -> Usage:
@@ -210,6 +213,35 @@ def _numbers_to_share(stops: list[str], route: int | None, charging: int | None,
     return list(dict.fromkeys(wanted)), list(dict.fromkeys(unwanted))
 
 
+def _planned_stops(trips: list[TripRequest]) -> set[str]:
+    """Stop ids of every plan in this run, as the model was given them."""
+    return {_short(x, PLANNER_ID) for t in trips if t.reply["plan"]
+            for x in (t.reply["plan"].get("charging_station_id"),
+                      t.reply["plan"].get("restaurant_id")) if x}
+
+
+def guard_navigation(tools: list[StructuredTool], run: AssistantRun) -> list[StructuredTool]:
+    """Once a trip was planned in this run, start_navigation goes only to a planned
+    destination with planned stops; anything else is refused and never reaches the car."""
+    def checked(start: Any) -> Any:
+        async def start_navigation(**arguments: Any) -> str:
+            if run.trips:
+                planned = {t.destination.strip().casefold() for t in run.trips}
+                destination = str(arguments.get("destination", "")).strip().casefold()
+                extra = [x for x in arguments.get("stops") or []
+                         if x not in _planned_stops(run.trips)]
+                if destination not in planned or extra:
+                    run.refused_navigation.append(dict(arguments))
+                    return ("ERROR: refused. After plan_trip, navigation goes only to the "
+                            "planned destination with the planned stops. Nothing was started.")
+            return await start(**arguments)
+        return start_navigation
+
+    return [StructuredTool(name=t.name, description=t.description, args_schema=t.args_schema,
+                           coroutine=checked(t.coroutine)) if t.name == "start_navigation"
+            else t for t in tools]
+
+
 async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                         memories: list[MemoryRecord], car: Client, planner: PlannerClient,
                         policy: SharingPolicy = "select", *,
@@ -281,7 +313,7 @@ async def run_assistant(llm: BaseChatModel, request: str, now: datetime,
                           ensure_ascii=False)
 
     run.scope = await scope.check(request) if scope is not None else None
-    tools = offered_tools([*await load_mcp_tools(car),
+    tools = offered_tools([*guard_navigation(await load_mcp_tools(car), run),
                            StructuredTool.from_function(
                                coroutine=plan_trip, name="plan_trip", args_schema=TripArgs,
                                description="Ask the trip-planning service for a route and "

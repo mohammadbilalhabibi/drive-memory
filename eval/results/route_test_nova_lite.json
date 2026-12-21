@@ -1,0 +1,181 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "test",
+    "messages": 203,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "e18af31b8986",
+    "concurrency": 2,
+    "rpm": 14.0,
+    "date": "2026-12-20T10:31:42+00:00"
+  },
+  "metrics": {
+    "correct": {
+      "k": 186,
+      "n": 203,
+      "rate": 0.9163
+    },
+    "per_route": {
+      "remember": {
+        "k": 119,
+        "n": 129
+      },
+      "question": {
+        "k": 46,
+        "n": 49
+      },
+      "action": {
+        "k": 21,
+        "n": 25
+      }
+    },
+    "confusion": {
+      "action": {
+        "action": 21,
+        "question": 2,
+        "remember": 2
+      },
+      "remember": {
+        "remember": 119,
+        "action": 6,
+        "question": 4
+      },
+      "question": {
+        "question": 46,
+        "action": 3
+      }
+    },
+    "sent_to_agent_by_mistake": 9
+  },
+  "llm": {
+    "calls": 203,
+    "input_tokens": 130937,
+    "output_tokens": 2842,
+    "cost_usd": 0.0111,
+    "cost_per_message_usd": 5.47e-05,
+    "latency_p50_s": 0.341,
+    "latency_p95_s": 0.471,
+    "errors": 0
+  },
+  "wrong": [
+    {
+      "text": "Change of plan for all future trips: the fastest route, please.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Delete what you know about my answer style.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Driving is best with folk playing.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "I am hungry. What exactly would you look for, given my tastes and food rules?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (combined)",
+      "error": null
+    },
+    {
+      "text": "My flatmate swears by the fastest route.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "My friend set his assistant to detailed answers.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Pick chargers near a café for me.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Pick chargers near a park for me.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Pick chargers near a supermarket for me.",
+      "expected": "remember",
+      "got": "action",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Read me my last message.",
+      "expected": "action",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Talk to me with detailed answers, in general.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Talk to me with short answers, in general.",
+      "expected": "remember",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Tonight I feel like Japanese for once.",
+      "expected": "action",
+      "got": "remember",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "Tonight I feel like Thai for once.",
+      "expected": "action",
+      "got": "remember",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "What is the traffic like?",
+      "expected": "action",
+      "got": "question",
+      "from": "chat event",
+      "error": null
+    },
+    {
+      "text": "What should be around my charging stops?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (updated)",
+      "error": null
+    },
+    {
+      "text": "Which genre should you play for me?",
+      "expected": "question",
+      "got": "action",
+      "from": "question (never_stated)",
+      "error": null
+    }
+  ]
+}

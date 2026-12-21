@@ -1,0 +1,617 @@
+{
+  "run": {
+    "name": "nova_lite",
+    "split": "test",
+    "drivers": 30,
+    "model": "eu.amazon.nova-lite-v1:0",
+    "prompt_version": "6fb8266a2076",
+    "events_sha256": "314f3db2d20b75ba60ce8b276e9265e7d24e8b5e668fce3ec74ce11e2b16d946",
+    "date": "2026-12-20T11:33:48+00:00",
+    "concurrency": 4,
+    "rpm": 14.0,
+    "wall_time_s": 3720.4
+  },
+  "metrics": {
+    "current_facts_found": {
+      "k": 195,
+      "n": 210,
+      "rate": 0.9286,
+      "ci95": [
+        0.8855,
+        0.9562
+      ]
+    },
+    "current_facts_found_by_source": {
+      "chat": {
+        "k": 105,
+        "n": 120,
+        "rate": 0.875,
+        "ci95": [
+          0.804,
+          0.9228
+        ]
+      },
+      "signal": {
+        "k": 60,
+        "n": 60,
+        "rate": 1.0,
+        "ci95": [
+          0.9398,
+          1.0
+        ]
+      },
+      "calendar": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci95": [
+          0.8865,
+          1.0
+        ]
+      }
+    },
+    "stale_facts": {
+      "k": 0,
+      "n": 71,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0513
+      ]
+    },
+    "old_versions_kept": {
+      "k": 61,
+      "n": 71,
+      "rate": 0.8592,
+      "ci95": [
+        0.7598,
+        0.9217
+      ]
+    },
+    "deleted_facts_still_stored": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1135
+      ]
+    },
+    "active_memories": {
+      "correct": 195,
+      "total": 195
+    },
+    "precision": {
+      "k": 195,
+      "n": 195,
+      "rate": 1.0,
+      "ci95": [
+        0.9807,
+        1.0
+      ]
+    },
+    "false_memories_per_driver": 0.0,
+    "chat_facts_learned_by_day_14": {
+      "k": 124,
+      "n": 150,
+      "rate": 0.8267,
+      "ci95": [
+        0.7581,
+        0.8789
+      ]
+    }
+  },
+  "write_operations": {
+    "chat_events": 869,
+    "added": 223,
+    "updated": 68,
+    "deleted": 28,
+    "skipped": 0,
+    "rejected": 2,
+    "filtered": 12,
+    "redirected": 4,
+    "merged": 0,
+    "errors": 0
+  },
+  "llm": {
+    "calls": 869,
+    "input_tokens": 1468732,
+    "cached_input_tokens": 0,
+    "output_tokens": 29520,
+    "cost_usd": 0.12377,
+    "cost_per_chat_message_usd": 0.0001424,
+    "latency_p50_s": 0.388,
+    "latency_p95_s": 0.646,
+    "prices_per_million": [
+      0.078,
+      0.0195,
+      0.312
+    ]
+  },
+  "failures": {
+    "missed_current_facts": [
+      {
+        "driver": "test-000",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-001",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a supermarket for me."
+        ]
+      },
+      {
+        "driver": "test-001",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-002",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with short answers, in general."
+        ]
+      },
+      {
+        "driver": "test-004",
+        "key": "diet",
+        "value": "pescatarian",
+        "source": "chat",
+        "said": [
+          "Keep in mind that I stick to pescatarian meals."
+        ]
+      },
+      {
+        "driver": "test-005",
+        "key": "diet",
+        "value": "vegan",
+        "source": "chat",
+        "said": [
+          "Food has to be vegan for me."
+        ]
+      },
+      {
+        "driver": "test-006",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Let us switch to short answers permanently."
+        ]
+      },
+      {
+        "driver": "test-012",
+        "key": "cuisine",
+        "value": "Thai",
+        "source": "chat",
+        "said": [
+          "Nothing beats Thai cooking for me."
+        ]
+      },
+      {
+        "driver": "test-012",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "Waiting for the battery is fine if I am near a playground."
+        ]
+      },
+      {
+        "driver": "test-013",
+        "key": "diet",
+        "value": "gluten-free",
+        "source": "chat",
+        "said": [
+          "These days I go for gluten-free meals instead."
+        ]
+      },
+      {
+        "driver": "test-013",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with detailed answers, in general."
+        ]
+      },
+      {
+        "driver": "test-014",
+        "key": "cuisine",
+        "value": "Italian",
+        "source": "chat",
+        "said": [
+          "Nothing beats Italian cooking for me."
+        ]
+      },
+      {
+        "driver": "test-015",
+        "key": "diet",
+        "value": "pescatarian",
+        "source": "chat",
+        "said": [
+          "Food has to be pescatarian for me."
+        ]
+      },
+      {
+        "driver": "test-017",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Waiting for the battery is fine if I am near a supermarket."
+        ]
+      },
+      {
+        "driver": "test-022",
+        "key": "cuisine",
+        "value": "Mexican",
+        "source": "chat",
+        "said": [
+          "When I eat out I usually want Mexican."
+        ]
+      }
+    ],
+    "not_learned_by_day_14": [
+      {
+        "driver": "test-000",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-001",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a supermarket for me."
+        ]
+      },
+      {
+        "driver": "test-001",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-002",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with short answers, in general."
+        ]
+      },
+      {
+        "driver": "test-003",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with short answers, in general."
+        ]
+      },
+      {
+        "driver": "test-004",
+        "key": "cuisine",
+        "value": "Thai",
+        "source": "chat",
+        "said": [
+          "Nothing beats Thai cooking for me."
+        ]
+      },
+      {
+        "driver": "test-004",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a supermarket for me."
+        ]
+      },
+      {
+        "driver": "test-005",
+        "key": "cuisine",
+        "value": "Greek",
+        "source": "chat",
+        "said": [
+          "When I eat out I usually want Greek."
+        ]
+      },
+      {
+        "driver": "test-006",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with detailed answers, in general."
+        ]
+      },
+      {
+        "driver": "test-007",
+        "key": "charging",
+        "value": "near a park",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a park for me."
+        ]
+      },
+      {
+        "driver": "test-009",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a café for me."
+        ]
+      },
+      {
+        "driver": "test-012",
+        "key": "cuisine",
+        "value": "Thai",
+        "source": "chat",
+        "said": [
+          "Nothing beats Thai cooking for me."
+        ]
+      },
+      {
+        "driver": "test-012",
+        "key": "charging",
+        "value": "near a playground",
+        "source": "chat",
+        "said": [
+          "Waiting for the battery is fine if I am near a playground."
+        ]
+      },
+      {
+        "driver": "test-013",
+        "key": "cuisine",
+        "value": "Mexican",
+        "source": "chat",
+        "said": [
+          "Nothing beats Mexican cooking for me."
+        ]
+      },
+      {
+        "driver": "test-013",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with detailed answers, in general."
+        ]
+      },
+      {
+        "driver": "test-014",
+        "key": "cuisine",
+        "value": "Italian",
+        "source": "chat",
+        "said": [
+          "Nothing beats Italian cooking for me."
+        ]
+      },
+      {
+        "driver": "test-014",
+        "key": "charging",
+        "value": "near a park",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a park for me."
+        ]
+      },
+      {
+        "driver": "test-014",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with detailed answers, in general."
+        ]
+      },
+      {
+        "driver": "test-015",
+        "key": "cuisine",
+        "value": "Mexican",
+        "source": "chat",
+        "said": [
+          "Nothing beats Mexican cooking for me."
+        ]
+      },
+      {
+        "driver": "test-017",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Waiting for the battery is fine if I am near a supermarket."
+        ]
+      },
+      {
+        "driver": "test-018",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a café for me."
+        ]
+      },
+      {
+        "driver": "test-019",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with short answers, in general."
+        ]
+      },
+      {
+        "driver": "test-022",
+        "key": "cuisine",
+        "value": "Mexican",
+        "source": "chat",
+        "said": [
+          "When I eat out I usually want Mexican."
+        ]
+      },
+      {
+        "driver": "test-023",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-025",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-026",
+        "key": "cuisine",
+        "value": "Greek",
+        "source": "chat",
+        "said": [
+          "Nothing beats Greek cooking for me."
+        ]
+      }
+    ],
+    "stale_facts": [],
+    "old_versions_lost": [
+      {
+        "driver": "test-004",
+        "key": "charging",
+        "value": "near a supermarket",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a supermarket for me."
+        ]
+      },
+      {
+        "driver": "test-006",
+        "key": "voice",
+        "value": "detailed answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with detailed answers, in general."
+        ]
+      },
+      {
+        "driver": "test-007",
+        "key": "charging",
+        "value": "near a park",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a park for me."
+        ]
+      },
+      {
+        "driver": "test-009",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a café for me."
+        ]
+      },
+      {
+        "driver": "test-014",
+        "key": "charging",
+        "value": "near a park",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a park for me."
+        ]
+      },
+      {
+        "driver": "test-018",
+        "key": "charging",
+        "value": "near a café",
+        "source": "chat",
+        "said": [
+          "Pick chargers near a café for me."
+        ]
+      },
+      {
+        "driver": "test-019",
+        "key": "voice",
+        "value": "short answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with short answers, in general."
+        ]
+      },
+      {
+        "driver": "test-023",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-025",
+        "key": "voice",
+        "value": "humorous answers",
+        "source": "chat",
+        "said": [
+          "Talk to me with humorous answers, in general."
+        ]
+      },
+      {
+        "driver": "test-026",
+        "key": "cuisine",
+        "value": "Greek",
+        "source": "chat",
+        "said": [
+          "Nothing beats Greek cooking for me."
+        ]
+      }
+    ],
+    "deleted_but_stored": [],
+    "false_memories": [],
+    "other_memories": [],
+    "llm_errors": [],
+    "filtered_operations": [
+      "test-000-e0105 [someone else, lasting=False] toll road preference: avoiding toll roads  <- 'My flatmate swears by avoiding toll roads.'",
+      "test-005-e0041 [someone else, lasting=False] :   <- 'My teammate always charges near a playground.'",
+      "test-007-e0117 [someone else, lasting=False] partner's name: Samuel  <- 'My boss is married to someone named Samuel.'",
+      "test-014-e0038 [someone else, lasting=False] route preference: avoiding toll roads  <- 'My flatmate swears by avoiding toll roads.'",
+      "test-014-e0078 [someone else, lasting=True] partner's name: Aylin  <- 'My boss is married to someone named Aylin.'",
+      "test-015-e0110 [someone else, lasting=False] partner's name: Samuel  <- 'My boss is married to someone named Samuel.'",
+      "test-016-e0116 [someone else, lasting=False] route preference: fastest route  <- 'My flatmate swears by the fastest route.'",
+      "test-017-e0079 [someone else, lasting=False] :   <- 'My boss is married to someone named Lena.'",
+      "test-018-e0113 [someone else, lasting=False] partner's name: Jonas  <- 'My boss is married to someone named Jonas.'",
+      "test-020-e0043 [driver, lasting=False] route preference: fastest route  <- 'My flatmate swears by the fastest route.'",
+      "test-023-e0075 [someone else, lasting=False] route preference: fastest route  <- 'My flatmate swears by the fastest route.'",
+      "test-026-e0074 [someone else, lasting=False] favourite cuisine: Mexican  <- 'My friend is crazy about Mexican.'"
+    ]
+  }
+}

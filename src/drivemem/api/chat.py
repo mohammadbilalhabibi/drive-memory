@@ -20,14 +20,14 @@ from drivemem.assistant.context import describe_event, memory_context
 from drivemem.car.vehicle import make_car_server
 from drivemem.memory.extractor import Operation
 from drivemem.memory.store import DriverMemory, MemoryRecord
-from drivemem.memory.writer import WriteStats, apply_changes
+from drivemem.memory.writer import MAX_DELETES_PER_MESSAGE, WriteStats, apply_changes, bulk_deletes
 from drivemem.schema import Event
 
 
 class MemoryChange(BaseModel):
     """A change the message caused in the driver's memories."""
 
-    change: Literal["added", "updated", "deleted", "not saved"]
+    change: Literal["added", "updated", "deleted", "not saved", "not deleted"]
     topic: str
     value: str | None = None
     old_value: str | None = None
@@ -91,6 +91,9 @@ def _changes(before: list[MemoryRecord], after: list[MemoryRecord],
         elif old[lid].value != m.value:
             out.append(MemoryChange(change="updated", topic=m.topic, value=m.value,
                                     old_value=old[lid].value))
+    if too_many := bulk_deletes(ops, before):
+        out.append(MemoryChange(change="not deleted", topic=f"{too_many} memories",
+                                reason=f"one message deletes at most {MAX_DELETES_PER_MESSAGE}"))
     for op in ops:
         if op.action != "delete" and op.about != "driver":
             out.append(MemoryChange(change="not saved", topic=op.topic, value=op.value,
@@ -111,6 +114,9 @@ def confirmation(changes: list[MemoryChange]) -> str:
             lines.append(f"Updated: {c.topic} is now {c.value} (before: {c.old_value}).")
         elif c.change == "deleted":
             lines.append(f"Forgotten: {c.topic}. I deleted it and the messages it came from.")
+        elif c.change == "not deleted":
+            lines.append(f"I did not delete {c.topic} at once: {c.reason}. To erase "
+                         "everything, use \"Erase everything\" on the Memories tab.")
         else:
             lines.append(f"I did not save \"{c.topic}: {c.value}\", because {c.reason}.")
     return " ".join(lines) or "Okay. There was nothing for me to remember."

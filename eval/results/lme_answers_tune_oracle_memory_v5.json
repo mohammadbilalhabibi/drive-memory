@@ -1,0 +1,191 @@
+{
+ "run": {
+  "name": "v5",
+  "set": "tune",
+  "haystack": "oracle",
+  "system": "memory",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "answer_prompt_version": "ca6f32ab75b4",
+  "write_run": "v5",
+  "write_prompt_version": "ffc23b0c33dc",
+  "rpm": 4.0,
+  "wall_time_s": 285.4,
+  "date": "2026-12-20T10:47:48+00:00"
+ },
+ "llm": {
+  "calls": 20,
+  "input_tokens": 26316,
+  "output_tokens": 1144,
+  "cost_usd": 0.00241,
+  "latency_p50_s": 0.462,
+  "latency_p95_s": 0.688
+ },
+ "input_tokens_per_question": {
+  "p50": 1167,
+  "max": 2733
+ },
+ "errors": 0,
+ "rows": [
+  {
+   "qid": "tune-01",
+   "answer": "I do not know how many autographed footballs you have added to your collection in the first three months of collection. The information provided only mentions autographed baseballs. \n\nTotal autographed baseballs added in the first three months: 15 (from 2023-05-22) + 20 (from 2023-05-25) = 35.",
+   "error": null,
+   "input_tokens": 1222,
+   "output_tokens": 85,
+   "seconds": 0.97
+  },
+  {
+   "qid": "tune-02",
+   "answer": "You asked about the type of beer to use for Seco de Cordero on 2023-05-20. The assistant recommended using a light or medium-bodied beer for Seco de Cordero on the same date.\n\n- Date used: 2023-05-20\n- Recommendation: Light or medium-bodied beer",
+   "error": null,
+   "input_tokens": 562,
+   "output_tokens": 74,
+   "seconds": 0.46
+  },
+  {
+   "qid": "tune-03",
+   "answer": "You caught 12 largemouth bass on your fishing trip to Lake Michigan. This information is from your chat on 2023-05-20.",
+   "error": null,
+   "input_tokens": 914,
+   "output_tokens": 36,
+   "seconds": 0.34
+  },
+  {
+   "qid": "tune-04",
+   "answer": "I do not have any information about your chocolate chip cookies. However, I can suggest adding turbinado sugar for a richer flavor, as you previously expressed interest in experimenting with different types of sugar. \n\nDates used: 2023-05-28",
+   "error": null,
+   "input_tokens": 1829,
+   "output_tokens": 56,
+   "seconds": 0.66
+  },
+  {
+   "qid": "tune-05",
+   "answer": "You currently have two tanks, including the one you set up for your friend's kid. \n\nDates used: \n- 2023-05-20 (user's 5-gallon tank and 20-gallon community tank)\n- 2023-05-23 (user's interest in setting up a tank for a friend's kid)",
+   "error": null,
+   "input_tokens": 2069,
+   "output_tokens": 85,
+   "seconds": 0.69
+  },
+  {
+   "qid": "tune-06",
+   "answer": "I do not know how many plants you initially planted for tomatoes and chili peppers. The information provided only mentions your interest in tomatoes and cucumbers.",
+   "error": null,
+   "input_tokens": 1432,
+   "output_tokens": 29,
+   "seconds": 0.32
+  },
+  {
+   "qid": "tune-07",
+   "answer": "Based on the information provided, you have mentioned the following projects:\n\n1. Case competition project (2023-05-20)\n2. Research on social media influencers (2023-05-30)\n\nTotal projects: 2\n\nDates used: 2023-05-20, 2023-05-30",
+   "error": null,
+   "input_tokens": 2733,
+   "output_tokens": 83,
+   "seconds": 0.57
+  },
+  {
+   "qid": "tune-08",
+   "answer": "You left home at 7 AM on Monday for the doctor's appointment. I do not have information on the exact time you reached the clinic.",
+   "error": null,
+   "input_tokens": 1367,
+   "output_tokens": 31,
+   "seconds": 0.44
+  },
+  {
+   "qid": "tune-09",
+   "answer": "You have attended two graduation ceremonies in the past three months.\n\n- Little cousin Emma's preschool graduation (two months ago on 2023-05-21).\n- Friend Rachel's master's degree graduation ceremony (a couple of weeks ago on 2023-07-07).",
+   "error": null,
+   "input_tokens": 2720,
+   "output_tokens": 68,
+   "seconds": 0.51
+  },
+  {
+   "qid": "tune-10",
+   "answer": "I do not know about a new food bowl or measuring cup for Max. However, the total cost of the dental chews and flea and tick collar is $30 ($10 for dental chews + $20 for the flea and tick collar). \n\nDates used: \n- 2023-05-20 for the costs of dental chews and flea and tick collar.",
+   "error": null,
+   "input_tokens": 1110,
+   "output_tokens": 84,
+   "seconds": 0.54
+  },
+  {
+   "qid": "tune-11",
+   "answer": "You currently own four bikes. This information is based on the data from 2023-10-10.",
+   "error": null,
+   "input_tokens": 1167,
+   "output_tokens": 27,
+   "seconds": 0.49
+  },
+  {
+   "qid": "tune-12",
+   "answer": "You have finished reading issues 1-3 of National Geographic. \n\nTotal: 3 issues\n\nDates used: 2023-04-20",
+   "error": null,
+   "input_tokens": 1435,
+   "output_tokens": 36,
+   "seconds": 0.36
+  },
+  {
+   "qid": "tune-13",
+   "answer": "I do not know how many playlists you have on Spotify. The information provided does not include details about your Spotify playlists.",
+   "error": null,
+   "input_tokens": 710,
+   "output_tokens": 25,
+   "seconds": 0.38
+  },
+  {
+   "qid": "tune-14",
+   "answer": "I do not know the name of the music streaming service you have been using lately. The information provided does not include details about your music streaming service.",
+   "error": null,
+   "input_tokens": 765,
+   "output_tokens": 31,
+   "seconds": 0.45
+  },
+  {
+   "qid": "tune-15",
+   "answer": "The traditional game often performed by skilled dancers at powwows that was mentioned is the Hoop Dance. This was listed in the information from 2023-05-22.\n\nDates used: 2023-05-22.",
+   "error": null,
+   "input_tokens": 510,
+   "output_tokens": 56,
+   "seconds": 0.46
+  },
+  {
+   "qid": "tune-16",
+   "answer": "I do not know when you signed a contract with your first client, as this information is not available. However, you launched your website on 2023-02-10. As of today, Saturday, 2023-03-25, that is 23 days ago.",
+   "error": null,
+   "input_tokens": 1053,
+   "output_tokens": 67,
+   "seconds": 0.45
+  },
+  {
+   "qid": "tune-17",
+   "answer": "Based on the information, you wake up 15 minutes earlier on Tuesdays and Thursdays to meditate and practice yoga. However, the exact wake-up time is not specified. \n\nDates used: 2023-05-30\n\nI do not know the exact wake-up time.",
+   "error": null,
+   "input_tokens": 1388,
+   "output_tokens": 66,
+   "seconds": 0.51
+  },
+  {
+   "qid": "tune-18",
+   "answer": "The feedback about the car's suspension was received on 2023-03-17, and the planned track day to test the new suspension setup is on 2023-05-15.\n\nFrom 2023-03-17 to 2023-05-15 is 59 days.\n\nMatching dates used:\n- 2023-03-17 (feedback on car's suspension)\n- 2023-05-15 (planned track day)\n\nTotal days passed: 59 days.",
+   "error": null,
+   "input_tokens": 1239,
+   "output_tokens": 129,
+   "seconds": 0.61
+  },
+  {
+   "qid": "tune-19",
+   "answer": "I do not know when you watched the Super Bowl. The information provided does not include details about the Super Bowl.",
+   "error": null,
+   "input_tokens": 1156,
+   "output_tokens": 24,
+   "seconds": 0.43
+  },
+  {
+   "qid": "tune-20",
+   "answer": "You got your new binoculars on 2023-05-09 and noticed American goldfinches returning to the area on 2023-05-26. That's a duration of 17 days.",
+   "error": null,
+   "input_tokens": 935,
+   "output_tokens": 52,
+   "seconds": 0.39
+  }
+ ]
+}

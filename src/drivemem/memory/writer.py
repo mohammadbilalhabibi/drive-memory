@@ -14,6 +14,18 @@ from drivemem.memory.patterns import Observation, find_habits, find_routines
 from drivemem.memory.store import DriverMemory, MemoryNotFound, MemoryRecord
 from drivemem.schema import LEARNED_SOURCES, Event
 
+# One message may delete at most this many memories. A "forget" request names one subject
+# (one memory in every recorded dev run); erasing everything has its own form with a typed
+# confirmation, so text in a message cannot wipe the memory.
+MAX_DELETES_PER_MESSAGE = 3
+
+
+def bulk_deletes(operations: Iterable[Operation], shown: Sequence[MemoryRecord]) -> int:
+    """Memories a message would delete, if more than allowed (else 0)."""
+    targets = {op.memory_id for op in operations if op.action == "delete"
+               and op.memory_id is not None and 1 <= op.memory_id <= len(shown)}
+    return len(targets) if len(targets) > MAX_DELETES_PER_MESSAGE else 0
+
 
 @dataclass
 class WriteStats:
@@ -29,6 +41,7 @@ class WriteStats:
     redirected: int = 0  # "update" of a memory with another topic, stored as a new memory
     merged: int = 0  # "add" for a topic that already has a current memory, stored as update
     errors: int = 0  # LLM call failed or returned unreadable output
+    bulk_refused: int = 0  # deletes not done: one message asked for more than allowed
     usage: Usage = field(default_factory=Usage)
     latencies_s: list[float] = field(default_factory=list)
     error_messages: list[str] = field(default_factory=list)
@@ -37,7 +50,7 @@ class WriteStats:
     def merge(self, other: "WriteStats") -> None:
         """Add another driver's counts to these."""
         for name in ("chat_events", "added", "updated", "deleted", "skipped", "rejected",
-                     "filtered", "redirected", "merged", "errors"):
+                     "filtered", "redirected", "merged", "errors", "bulk_refused"):
             setattr(self, name, getattr(self, name) + getattr(other, name))
         self.usage = self.usage + other.usage
         self.latencies_s += other.latencies_s
@@ -77,10 +90,16 @@ async def apply_changes(memory: DriverMemory, operations: Iterable[Operation],
     """Apply the extractor's changes. `shown` is the numbered list the extractor saw.
 
     Rules enforced here, whatever the model says: nothing about other people or one-time
-    wishes is stored, an update must name the same topic as the memory it changes, and each
-    topic has at most one current memory.
+    wishes is stored, an update must name the same topic as the memory it changes, each
+    topic has at most one current memory, and one message deletes at most
+    MAX_DELETES_PER_MESSAGE memories (more: none).
     """
+    operations = list(operations)
+    too_many = bulk_deletes(operations, shown)
+    stats.bulk_refused += too_many
     for op in operations:
+        if op.action == "delete" and too_many:
+            continue
         if op.action != "delete" and (op.about != "driver" or not op.lasting):
             stats.filtered += 1
             stats.filtered_examples.append(

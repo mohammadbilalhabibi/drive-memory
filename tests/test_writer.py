@@ -128,3 +128,16 @@ async def test_a_second_memory_with_the_same_topic_replaces_the_first(store):
     assert (stats.added, stats.merged) == (1, 1)
     assert [m.value for m in await memory.active()] == ["no tolls"]
     assert [m.value for m in await memory.everything()] == ["scenic", "no tolls"]
+
+
+async def test_a_message_that_deletes_more_than_three_memories_deletes_none(store):
+    from drivemem.memory.writer import WriteStats, apply_changes
+    memory = store.driver("a")
+    for i in range(5):
+        await memory.add(topic=f"t{i}", value="v", statement="s", source="chat", at=T0,
+                         evidence=[])
+    shown, stats = await memory.active(), WriteStats()
+    ops = [_op("delete", memory_id=n) for n in (1, 2, 3, 4, 4)] + [_op("add", None, "x", "y")]
+    await apply_changes(memory, ops, shown, _chat(1, "erase"), stats)
+    assert len(await memory.active()) == 6  # nothing deleted; the add still happens
+    assert (stats.bulk_refused, stats.deleted, stats.added) == (4, 0, 1)

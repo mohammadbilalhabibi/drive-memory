@@ -1,0 +1,47 @@
+{
+ "run": {
+  "name": "final",
+  "set": "main",
+  "haystack": "s",
+  "questions": 100,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "write_prompt_version": "8276b993b7d7",
+  "rpm": 18.0,
+  "date": "2026-12-21T08:17:24+00:00",
+  "wall_time_s_this_start": 6951.8
+ },
+ "llm": {
+  "calls": 4817,
+  "input_tokens": 39149997,
+  "output_tokens": 1219144,
+  "cost_usd": 3.43407,
+  "latency_p50_s": 1.414,
+  "latency_p95_s": 3.021
+ },
+ "sessions": 4750,
+ "errors": 10,
+ "memories_per_history": {
+  "mean": 377.1,
+  "max": 484
+ },
+ "counts": {
+  "added": 37733,
+  "updated": 1,
+  "deleted": 19,
+  "skipped": 2349,
+  "rejected": 0,
+  "redirected": 0
+ },
+ "error_examples": [
+  "lme-016-s42: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-017-s40: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-026-s44: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-033-s17: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-039-s50: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-054-s03: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-077-s33: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-092-s04: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-095-s40: ModelErrorException: An error occurred (ModelErrorException) when calling the Converse operation: Model produced invalid sequence as part of ToolUse. Please refer to the model tool use troubleshooting guide.",
+  "lme-099-s05: parse: 2 validation errors for SessionFacts\nchanged.0.memory_id\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nchanged.0.fact\n  Field required [type=missing, input_value={}, input_type=dict]\n    For furthe"
+ ]
+}

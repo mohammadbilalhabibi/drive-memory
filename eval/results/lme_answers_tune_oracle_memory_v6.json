@@ -1,0 +1,191 @@
+{
+ "run": {
+  "name": "v6",
+  "set": "tune",
+  "haystack": "oracle",
+  "system": "memory",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "answer_prompt_version": "ce2d0cc4ee51",
+  "write_run": "v6",
+  "write_prompt_version": "65af02a30677",
+  "rpm": 4.0,
+  "wall_time_s": 285.8,
+  "date": "2026-12-20T11:03:33+00:00"
+ },
+ "llm": {
+  "calls": 20,
+  "input_tokens": 19720,
+  "output_tokens": 3147,
+  "cost_usd": 0.00252,
+  "latency_p50_s": 0.805,
+  "latency_p95_s": 1.251
+ },
+ "input_tokens_per_question": {
+  "p50": 879,
+  "max": 2063
+ },
+ "errors": 0,
+ "rows": [
+  {
+   "qid": "tune-01",
+   "answer": "Entries that matter:\n[2] 2023-05-22 autographed baseballs: The user has 15 autographed baseballs in their collection since starting three months ago.\n[10] 2023-05-25 autographed baseballs: The user has added 20 autographed baseballs to their collection in the past few months.\n\nSteps:\n1. The user started collecting autographed baseballs three months ago.\n2. The user has 15 autographed baseballs in their collection now.\n3. The user has added 20 autographed baseballs to their collection in the past few months.\n\nAnswer:\nThe user has added 20 autographed baseballs to their collection in the first three months.",
+   "error": null,
+   "input_tokens": 797,
+   "output_tokens": 153,
+   "seconds": 0.94
+  },
+  {
+   "qid": "tune-02",
+   "answer": "**Relevant Entries:**\n[1] 2023-05-20 dish: On 2023-05-20 the user asked for a recipe for Seco de Cordero from Ancash.\n[2] 2023-05-20 beer: The assistant recommended using a light or medium-bodied beer, such as a Pilsner, for the Seco de Cordero recipe.\n\n**Steps:**\n1. Identify the type of beer recommended for the Seco de Cordero recipe.\n2. Provide the specific type of beer mentioned.\n\n**Answer:**\nThe assistant recommended using a light or medium-bodied beer, such as a Pilsner, for the Seco de Cordero recipe.",
+   "error": null,
+   "input_tokens": 633,
+   "output_tokens": 154,
+   "seconds": 0.62
+  },
+  {
+   "qid": "tune-03",
+   "answer": "Entries that matter:\n[3] 2023-05-20 largemouth bass: On 2023-05-20 the user caught 12 largemouth bass on their last trip to Lake Michigan.\n\nSteps:\n- The user caught 12 largemouth bass on their last trip to Lake Michigan.\n\nAnswer:\nYou caught 12 largemouth bass on your fishing trip to Lake Michigan.",
+   "error": null,
+   "input_tokens": 651,
+   "output_tokens": 91,
+   "seconds": 0.53
+  },
+  {
+   "qid": "tune-04",
+   "answer": "Entries that matter:\n[1] 2023-05-28 sugar: The user has been experimenting with different types of sugar.\n[2] 2023-05-28 sugar: The user has found that turbinado sugar adds a richer flavor.\n[3] 2023-05-28 sugar: The user is interested in using turbinado sugar in cakes.\n[4] 2023-05-28 sugar: The user is particularly interested in using turbinado sugar in a carrot cake recipe.\n[5] 2023-05-28 sugar: The user is interested in using turbinado sugar in the cream cheese frosting.\n[6] 2023-05-28 sugar: The user is interested in using turbinado sugar to create a caramel flavor in the cream cheese frosting.\n[7] 2023-05-28 sugar: The user is interested in using muscovado sugar in the cream cheese frosting.\n[8] 2023-05-28 nuts: The user is interested in using nuts to complement the flavor of carrot cake.\n[9] 2023-05-28 nuts: The user is interested in using walnuts, pecans, hazelnuts, almonds, and pistachios in carrot cake.\n\nSteps:\n1. The user has experience experimenting with different types of sugar.\n2. Turbinado sugar has been found to add a richer flavor.\n3. The user has not mentioned any specific advice for chocolate chip cookies, but turbinado sugar could potentially add a richer flavor to them as well.\n\nAnswer:\nYou might try adding turbinado sugar to your chocolate chip cookies to give them a richer flavor, similar to how you've found it enhances your carrot cake.",
+   "error": null,
+   "input_tokens": 560,
+   "output_tokens": 385,
+   "seconds": 1.25
+  },
+  {
+   "qid": "tune-05",
+   "answer": "Entries that matter:\n[1] 2023-05-20 tank: The user has a 5-gallon tank with a betta fish named Finley.\n[3] 2023-05-20 tank: The user has set up a new 20-gallon community tank.\n[33] 2023-05-20 tank: The user has set up a new 20-gallon freshwater community tank named Amazonia.\n\nSteps:\n1. The user has a 5-gallon tank with a betta fish named Finley.\n2. The user has set up a new 20-gallon community tank.\n3. The user has set up a new 20-gallon freshwater community tank named Amazonia.\n\nThe user does not mention a tank set up for their friend's kid.\n\nAnswer:\nThe user currently has 3 tanks.",
+   "error": null,
+   "input_tokens": 1943,
+   "output_tokens": 191,
+   "seconds": 0.95
+  },
+  {
+   "qid": "tune-06",
+   "answer": "Entries that matter:\n[1] 2023-05-20 tomatoes: The user planted 5 tomato plants initially.\n[6] 2023-05-20 tomatoes: The user planted 5 tomato plants initially.\n\nSteps:\n- The user planted 5 tomato plants initially.\n\nThe user did not mention planting chili peppers in the provided information.\n\nAnswer:\n- The user initially planted 5 tomato plants.\n- The user did not mention planting chili peppers.",
+   "error": null,
+   "input_tokens": 1220,
+   "output_tokens": 103,
+   "seconds": 0.61
+  },
+  {
+   "qid": "tune-07",
+   "answer": "Entries that matter:\n[18] 2023-05-24 feature engineering: The user is working on a solo project for their Data Mining class.\n[30] 2023-05-28 marketing research experience: The user has experience with data analysis from their Marketing Research class project.\n[32] 2023-05-30 research: The user recently presented a poster on their research at an academic conference on consumer psychology.\n\nSteps:\n1. Identify the projects mentioned.\n   - Data Mining class project (ongoing)\n   - Marketing Research class project (completed)\n   - Research on consumer behavior and social media (ongoing)\n\n2. Count the projects.\n   - Total projects: 3\n\nAnswer:\nYou have led or are currently leading 3 projects.",
+   "error": null,
+   "input_tokens": 1647,
+   "output_tokens": 173,
+   "seconds": 0.81
+  },
+  {
+   "qid": "tune-08",
+   "answer": "Entries that matter:\n[4] 2023-05-22 work: On 2023-05-22 the user has a doctor's appointment on 2023-05-15.\n[5] 2023-05-22 work: On 2023-05-22 the user left home at 7 AM on 2023-05-15 for the doctor's appointment.\n\nSteps:\n1. The user left home at 7 AM on 2023-05-15.\n2. The user has a doctor's appointment on 2023-05-15.\n\nSince the user left home at 7 AM and has an appointment on the same day, it is reasonable to infer that the user reached the clinic around the time of the appointment.\n\nAnswer:\nThe user reached the clinic around 7 AM on Monday, 2023-05-15.",
+   "error": null,
+   "input_tokens": 975,
+   "output_tokens": 220,
+   "seconds": 1.03
+  },
+  {
+   "qid": "tune-09",
+   "answer": "Entries that matter:\n[37] 2023-07-21 nephew_graduation: On 2023-05-01 the user's nephew Jack attended his eighth grade graduation ceremony.\n[21] 2023-07-21 cousin_growth: The user's little cousin Emma recently attended her preschool graduation two months ago.\n\nSteps:\n1. Identify the relevant events within the past three months.\n2. Count the number of graduation ceremonies.\n\nAnswer:\nThe user has attended 2 graduation ceremonies in the past three months.",
+   "error": null,
+   "input_tokens": 2063,
+   "output_tokens": 125,
+   "seconds": 0.89
+  },
+  {
+   "qid": "tune-10",
+   "answer": "**Relevant entries:**\n[4] 2023-05-20 Max's supplies: The user bought a flea and tick collar for Max recently, costing $20, which is a one-time expense.\n[9] 2023-05-26 Max's toys: The user bought a Kong Classic Dog Toy with Holes for Max.\n[11] 2023-05-26 Max's toys: The user bought a dog bed for Max recently, costing $40, which is a one-time expense.\n[12] 2023-05-26 Max's toys: The user bought a measuring cup from the pet store down the street for $5, which has been working out great for his new grain-free kibble.\n[13] 2023-05-26 Max's toys: The user bought a stainless steel food bowl for Max recently, costing $15, which is a one-time expense.\n\n**Steps to compute the total cost:**\n1. Flea and tick collar: $20\n2. Measuring cup: $5\n3. Dental chews: Not mentioned in the question but noted in earlier chat as $10 per pack (assuming one pack was bought recently).\n4. Stainless steel food bowl: $15\n\n**Total cost:**\n$20 (flea and tick collar) + $5 (measuring cup) + $10 (dental chews) + $15 (food bowl) = $50\n\n**Answer:**\nThe total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar is $50.",
+   "error": null,
+   "input_tokens": 879,
+   "output_tokens": 371,
+   "seconds": 1.36
+  },
+  {
+   "qid": "tune-11",
+   "answer": "Entries that matter:\n[6] 2023-02-22 bikes: The user has three bikes: a road bike, a mountain bike, and a commuter bike.\n[14] 2023-10-10 road trip: The user will bring all their bikes, including a road bike, mountain bike, commuter bike, and a new hybrid bike.\n\nSteps:\n1. The user originally had three bikes: a road bike, a mountain bike, and a commuter bike.\n2. The user has since acquired a new hybrid bike.\n\nTotal bikes currently owned:\n- Road bike: 1\n- Mountain bike: 1\n- Commuter bike: 1\n- Hybrid bike: 1\n\nAnswer:\nYou currently own 4 bikes.",
+   "error": null,
+   "input_tokens": 900,
+   "output_tokens": 162,
+   "seconds": 0.78
+  },
+  {
+   "qid": "tune-12",
+   "answer": "Entries that matter:\n[1] 2023-04-20 National Geographic: The user has finished issues 1-3 and is currently on issue 4.\n\nSteps:\n1. The user has finished issues 1-3.\n\nAnswer:\nYou have finished reading 3 issues of National Geographic.",
+   "error": null,
+   "input_tokens": 724,
+   "output_tokens": 67,
+   "seconds": 0.44
+  },
+  {
+   "qid": "tune-13",
+   "answer": "Entries that matter:\n[1] 2023-05-20 playlists: The user has 20 playlists on Spotify.\n\nSteps:\n- The user has 20 playlists on Spotify.\n\nAnswer:\nYou have 20 playlists on Spotify.",
+   "error": null,
+   "input_tokens": 472,
+   "output_tokens": 56,
+   "seconds": 0.48
+  },
+  {
+   "qid": "tune-14",
+   "answer": "The user has been using Spotify lately.\n\nAnswer: Spotify",
+   "error": null,
+   "input_tokens": 1012,
+   "output_tokens": 12,
+   "seconds": 0.33
+  },
+  {
+   "qid": "tune-15",
+   "answer": "**Relevant Entries:**\n[4] 2023-05-22 traditional games: The user is interested in the traditional games played during powwows.\n[5] 2023-05-22 traditional games: The user wants to know which traditional game is the most exciting to watch.\n\n**Steps:**\n1. Identify the traditional games performed at powwows.\n2. Determine which game is often performed by skilled dancers.\n\n**Answer:**\nI do not have specific information about which traditional game is often performed by skilled dancers at powwows from our previous conversation. However, traditional games such as stick games, hoop and pole games, and grass dancing are commonly performed at powwows.",
+   "error": null,
+   "input_tokens": 531,
+   "output_tokens": 154,
+   "seconds": 0.65
+  },
+  {
+   "qid": "tune-16",
+   "answer": "Entries that matter:\n[11] 2023-03-01 contracts: The user signed a contract with their first client today.\n[1] 2023-02-10 content calendar: The user wants to create a content calendar for their social media channels.\n\nSteps:\n1. Identify the date when the user signed the contract with their first client: March 1, 2023.\n2. Determine the date when the user launched their website (not available in the provided information).\n\nSince the date of the website launch is not available, I do not know how many days ago the user launched their website when they signed a contract with their first client.",
+   "error": null,
+   "input_tokens": 1019,
+   "output_tokens": 146,
+   "seconds": 0.81
+  },
+  {
+   "qid": "tune-17",
+   "answer": "Entries that matter:\n[2] 2023-05-30 meditation: The user has started waking up 15 minutes earlier on Tuesdays and Thursdays to meditate and practice yoga.\n\nSteps:\n- The user wakes up 15 minutes earlier on Tuesdays and Thursdays.\n- The user's usual wake-up time is not specified, but we can infer it from the context.\n\nAnswer:\nThe user wakes up 15 minutes earlier than their usual time on Tuesdays and Thursdays.",
+   "error": null,
+   "input_tokens": 644,
+   "output_tokens": 109,
+   "seconds": 0.84
+  },
+  {
+   "qid": "tune-18",
+   "answer": "**Relevant Entries:**\n1. 2023-03-17: The user received feedback that their car's suspension was too soft, affecting their handling, especially in the fast corners.\n2. 2023-03-17: The user plans to test their car's new suspension setup during an open track day at VIR.\n\n**Steps:**\n1. Identify the date when feedback was received: 2023-03-17.\n2. Identify the date when the test was planned: 2023-03-17.\n3. Calculate the number of days between the feedback date and the test date.\n\n**Calculation:**\n- Feedback date: 2023-03-17\n- Test date: 2023-03-17\n- Number of days between: 0 days\n\n**Answer:**\n0 days passed between the day you received feedback about your car's suspension and the day you tested your new suspension setup.",
+   "error": null,
+   "input_tokens": 1150,
+   "output_tokens": 222,
+   "seconds": 0.86
+  },
+  {
+   "qid": "tune-19",
+   "answer": "The information does not contain the answer to when the user watched the Super Bowl. Therefore, I do not know how many days ago the user watched the Super Bowl.",
+   "error": null,
+   "input_tokens": 800,
+   "output_tokens": 34,
+   "seconds": 0.43
+  },
+  {
+   "qid": "tune-20",
+   "answer": "Entries that matter:\n[2] 2023-05-26 neighborhood birding: On 2023-05-19 the user observed robins and sparrows, and noticed American goldfinches returning to the area.\n[13] 2023-05-26 binoculars: The user got a new pair of binoculars three weeks ago.\n\nSteps:\n1. Determine the date when the user got the new binoculars: 2023-05-26 - 3 weeks = 2023-05-09.\n2. Determine the date when the user noticed American goldfinches returning: 2023-05-19.\n3. Calculate the duration between the two dates: 2023-05-19 - 2023-05-09 = 10 days.\n\nAnswer:\nYou used your new binoculars for 10 days before you saw the American goldfinches returning to the area.",
+   "error": null,
+   "input_tokens": 1100,
+   "output_tokens": 219,
+   "seconds": 0.83
+  }
+ ]
+}

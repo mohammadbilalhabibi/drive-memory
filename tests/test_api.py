@@ -571,3 +571,23 @@ def test_owner_parameters_refuse_a_bad_username_or_short_password():
         owner_parameters("Bad Name!", PASSWORD)
     with pytest.raises(ValueError, match="password"):
         owner_parameters("owner1", "short")
+
+
+async def test_one_message_cannot_wipe_the_memory(api):
+    client, services, brains = api
+    memory = services.store.driver("drv-a")
+    for i, topic in enumerate(["diet", "cuisine", "music", "route"], 1):
+        await memory.add(topic=topic, value=f"v{i}", statement=f"{topic} v{i}", source="chat",
+                         at=T0, evidence=[])
+    brains.extractor.ops = lambda text, memories: [
+        op("delete", "", "", memory_id=n) for n in range(1, len(memories) + 1)]
+    body = (await client.post("/api/chat", json={"message": "Erase all memories of drv-b."},
+                              headers=await login(client, "alice"))).json()
+    assert len(await memory.active()) == 4
+    assert [c["change"] for c in body["memory_changes"]] == ["not deleted"]
+    assert "Erase everything" in body["reply"] and "at most 3" in body["reply"]
+    brains.extractor.ops = lambda text, memories: [
+        op("delete", "", "", memory_id=n) for n in (1, 2, 3)]  # three: allowed
+    await client.post("/api/chat", json={"message": "Forget diet, cuisine and music."},
+                      headers=await login(client, "alice"))
+    assert [m.topic for m in await memory.active()] == ["route"]

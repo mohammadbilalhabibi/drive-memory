@@ -41,7 +41,9 @@ preference" are the same subject, while "diet" and "favourite cuisine" are diffe
   The old version is kept as history automatically.
 - add: a new lasting fact whose subject no current memory covers.
 - delete: the driver asks you to forget something. Give the memory_id of every memory about
-  that subject. If no memory matches, change nothing.
+  that subject. If no memory matches, change nothing. A request to forget or erase the data
+  of another driver, another person or another account is not about this driver: change
+  nothing (you only hold this driver's memories).
 If the message only repeats a current memory, change nothing.
 
 For add and update, fill in:

@@ -1,0 +1,191 @@
+{
+ "run": {
+  "name": "v4",
+  "set": "tune",
+  "haystack": "oracle",
+  "system": "memory",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "answer_prompt_version": "ca6f32ab75b4",
+  "write_run": "v4",
+  "write_prompt_version": "191391401a48",
+  "rpm": 4.0,
+  "wall_time_s": 285.6,
+  "date": "2026-12-20T10:32:01+00:00"
+ },
+ "llm": {
+  "calls": 20,
+  "input_tokens": 26031,
+  "output_tokens": 1062,
+  "cost_usd": 0.00236,
+  "latency_p50_s": 0.531,
+  "latency_p95_s": 1.209
+ },
+ "input_tokens_per_question": {
+  "p50": 1206,
+  "max": 3103
+ },
+ "errors": 0,
+ "rows": [
+  {
+   "qid": "tune-01",
+   "answer": "I do not know how many autographed footballs you have added to your collection in the first three months of collection. The information provided only mentions autographed baseballs.",
+   "error": null,
+   "input_tokens": 1252,
+   "output_tokens": 33,
+   "seconds": 0.62
+  },
+  {
+   "qid": "tune-02",
+   "answer": "You asked for a beer recommendation to pair with the Seco de Cordero recipe on 2023-05-20. The assistant recommended using a light or medium-bodied beer for the recipe. \n\nTotal: 1 recommendation.",
+   "error": null,
+   "input_tokens": 571,
+   "output_tokens": 51,
+   "seconds": 0.38
+  },
+  {
+   "qid": "tune-03",
+   "answer": "You caught 12 largemouth bass on your fishing trip to Lake Michigan. This information is from the entry dated 2023-05-20.",
+   "error": null,
+   "input_tokens": 1349,
+   "output_tokens": 36,
+   "seconds": 0.4
+  },
+  {
+   "qid": "tune-04",
+   "answer": "I do not have any advice on chocolate chip cookies in the information I have. I only have information about turbinado sugar and its pairings. \n\nDates used: 2023-05-28.",
+   "error": null,
+   "input_tokens": 1546,
+   "output_tokens": 47,
+   "seconds": 0.5
+  },
+  {
+   "qid": "tune-05",
+   "answer": "You currently have two tanks, including the one you set up for your friend's kid. The dates used are from 2023-05-20 and 2023-05-23.\n\n- 20-gallon community tank named \"Amazonia\"\n- 1-gallon tank for your friend's kid\n\nTotal: 2 tanks",
+   "error": null,
+   "input_tokens": 2079,
+   "output_tokens": 80,
+   "seconds": 2.79
+  },
+  {
+   "qid": "tune-06",
+   "answer": "I do not know how many plants you initially planted for tomatoes and chili peppers. The information only mentions that you have 5 tomato plants producing abundantly as of May 20, 2023. There is no mention of chili peppers.",
+   "error": null,
+   "input_tokens": 752,
+   "output_tokens": 51,
+   "seconds": 0.56
+  },
+  {
+   "qid": "tune-07",
+   "answer": "I do not know how many projects you have led or are currently leading based on the provided information.",
+   "error": null,
+   "input_tokens": 2607,
+   "output_tokens": 21,
+   "seconds": 0.41
+  },
+  {
+   "qid": "tune-08",
+   "answer": "I do not know the time you reached the clinic on Monday. The information provided does not include details about your arrival time at the clinic.",
+   "error": null,
+   "input_tokens": 1138,
+   "output_tokens": 29,
+   "seconds": 0.45
+  },
+  {
+   "qid": "tune-09",
+   "answer": "You have attended two graduation ceremonies in the past three months:\n\n1. Your cousin Emma's preschool graduation on 2023-05-21.\n2. Your best friend Rachel's master's degree graduation ceremony a couple of weeks ago on 2023-07-21.\n\nTotal: 2",
+   "error": null,
+   "input_tokens": 3103,
+   "output_tokens": 71,
+   "seconds": 0.6
+  },
+  {
+   "qid": "tune-10",
+   "answer": "I do not know the total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max because this information was not provided in the previous chats. \n\nHowever, based on the information available:\n- The flea and tick collar cost $20 (from 2023-05-20).\n- The dental chews cost $10/month (from 2023-05-20).\n\nThe new food bowl and measuring cup were not mentioned before.",
+   "error": null,
+   "input_tokens": 838,
+   "output_tokens": 109,
+   "seconds": 0.81
+  },
+  {
+   "qid": "tune-11",
+   "answer": "Based on the information from 2023-02-22, you shared that you have a road bike, a mountain bike, and a commuter bike. That makes a total of 3 bikes.\n\nDates used: 2023-02-22",
+   "error": null,
+   "input_tokens": 1293,
+   "output_tokens": 60,
+   "seconds": 0.59
+  },
+  {
+   "qid": "tune-12",
+   "answer": "As of 2023-07-15, you have finished reading five issues of National Geographic.\n\nDates used: 2023-07-15\n\nTotal: 5",
+   "error": null,
+   "input_tokens": 557,
+   "output_tokens": 45,
+   "seconds": 0.39
+  },
+  {
+   "qid": "tune-13",
+   "answer": "I do not know how many playlists you have on Spotify. The information provided does not include details about the number of playlists on your Spotify account.",
+   "error": null,
+   "input_tokens": 1206,
+   "output_tokens": 30,
+   "seconds": 1.21
+  },
+  {
+   "qid": "tune-14",
+   "answer": "I do not know the name of the music streaming service you have been using lately. The information provided does not include details about music streaming services.",
+   "error": null,
+   "input_tokens": 867,
+   "output_tokens": 30,
+   "seconds": 0.39
+  },
+  {
+   "qid": "tune-15",
+   "answer": "The traditional game often performed by skilled dancers at powwows that was mentioned in our previous conversation is the Hoop Dance. This was listed in the information from 2023-05-22.",
+   "error": null,
+   "input_tokens": 582,
+   "output_tokens": 44,
+   "seconds": 0.45
+  },
+  {
+   "qid": "tune-16",
+   "answer": "You launched your website on 2023-02-10. The information does not provide the date you signed a contract with your first client, so I cannot determine the number of days between these two events. \n\nDates used: 2023-02-10 (website launch)",
+   "error": null,
+   "input_tokens": 1582,
+   "output_tokens": 67,
+   "seconds": 0.54
+  },
+  {
+   "qid": "tune-17",
+   "answer": "You wake up 15 minutes earlier on Tuesdays and Thursdays to meditate and practice yoga. \n\nDates used: 2023-05-30.",
+   "error": null,
+   "input_tokens": 1424,
+   "output_tokens": 38,
+   "seconds": 0.53
+  },
+  {
+   "qid": "tune-18",
+   "answer": "The feedback about the car's suspension was received on 2023-03-17. The user plans to test the new suspension setup at VIR, but the exact date of the test is not provided.\n\nDates used: 2023-03-17 (feedback date), 2023-06-01 (today's date).\n\nI do not know the exact date of the test, so I cannot calculate the number of days passed.",
+   "error": null,
+   "input_tokens": 1194,
+   "output_tokens": 105,
+   "seconds": 0.55
+  },
+  {
+   "qid": "tune-19",
+   "answer": "I do not know when you watched the Super Bowl. The information provided does not include any details about the Super Bowl.",
+   "error": null,
+   "input_tokens": 840,
+   "output_tokens": 25,
+   "seconds": 0.32
+  },
+  {
+   "qid": "tune-20",
+   "answer": "You saw the American goldfinches returning on 2023-05-26, and you got your new binoculars on 2023-05-03. \n\nDuration: 23 days.\n\nDates used: \n- 2023-05-03 (binoculars received)\n- 2023-05-26 (goldfinches seen)",
+   "error": null,
+   "input_tokens": 1251,
+   "output_tokens": 90,
+   "seconds": 0.56
+  }
+ ]
+}

@@ -1,0 +1,1038 @@
+{
+ "run": {
+  "name": "final",
+  "set": "main",
+  "haystack": "oracle",
+  "system": "driver_pipeline",
+  "questions": 100,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "answer_prompt_version": "d6c0d1bc5763",
+  "write_prompt_version": "6fb8266a2076",
+  "rpm": 18.0,
+  "wall_time_s": 4087.3,
+  "date": "2026-12-21T10:04:43+00:00"
+ },
+ "llm": {
+  "calls": 100,
+  "input_tokens": 124099,
+  "output_tokens": 5048,
+  "cost_usd": 0.01125,
+  "latency_p50_s": 0.51,
+  "latency_p95_s": 0.762
+ },
+ "input_tokens_per_question": {
+  "p50": 1119,
+  "max": 2785
+ },
+ "errors": 0,
+ "rows": [
+  {
+   "qid": "lme-001",
+   "answer": "You have added 42 new postcards to your collection since you started collecting again.",
+   "error": null,
+   "input_tokens": 1108,
+   "output_tokens": 43,
+   "seconds": 0.48,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-002",
+   "answer": "I can tell you how many engineers you lead now, but I don't have information about how many you led when you just started. Currently, you lead a team of 5 engineers.",
+   "error": null,
+   "input_tokens": 1294,
+   "output_tokens": 68,
+   "seconds": 1.1,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-003",
+   "answer": "I do not know how many engineers you led when you just started your new role as Software Engineer Manager. I only know that you currently lead a team of 5 engineers.",
+   "error": null,
+   "input_tokens": 1245,
+   "output_tokens": 58,
+   "seconds": 0.71,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-004",
+   "answer": "I do not know where you initially keep your old sneakers.",
+   "error": null,
+   "input_tokens": 1014,
+   "output_tokens": 34,
+   "seconds": 0.41,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-005",
+   "answer": "I do not know how much more money you raised than your initial goal in the charity cycling event.",
+   "error": null,
+   "input_tokens": 1294,
+   "output_tokens": 42,
+   "seconds": 0.5,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-006",
+   "answer": "I do not know the name of your hamster.",
+   "error": null,
+   "input_tokens": 1090,
+   "output_tokens": 32,
+   "seconds": 0.49,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-007",
+   "answer": "I do not know how many days had passed since you finished reading 'The Seven Husbands of Evelyn Hugo' when you attended the book reading event at the local library, where the author of 'The Silent Patient' is discussing her latest thriller novel.",
+   "error": null,
+   "input_tokens": 1313,
+   "output_tokens": 72,
+   "seconds": 0.63,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-008",
+   "answer": "Your current highest score in Ticket to Ride is 132 points.",
+   "error": null,
+   "input_tokens": 1275,
+   "output_tokens": 43,
+   "seconds": 0.58,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-009",
+   "answer": "I do not know which hotel you prefer for your trip to Miami. I can only suggest the Space Needle Romance Package at The Edgewater Hotel, which you prefer for other trips.",
+   "error": null,
+   "input_tokens": 977,
+   "output_tokens": 58,
+   "seconds": 0.57,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-010",
+   "answer": "I know that you need 120 stars to reach the Gold level on your Starbucks Rewards app.",
+   "error": null,
+   "input_tokens": 1096,
+   "output_tokens": 49,
+   "seconds": 0.48,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-011",
+   "answer": "I do not know about a fishing trip on 7/22. However, I do know that you caught 9 largemouth bass with Alex on a trip to Lake Michigan.",
+   "error": null,
+   "input_tokens": 1174,
+   "output_tokens": 63,
+   "seconds": 0.58,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-012",
+   "answer": "I do not know the length of your daily commute to work. I would need more information to answer this question.",
+   "error": null,
+   "input_tokens": 1053,
+   "output_tokens": 45,
+   "seconds": 0.47,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-013",
+   "answer": "I do not know the total amount of money you raised through all the charity events you participated in.",
+   "error": null,
+   "input_tokens": 1364,
+   "output_tokens": 42,
+   "seconds": 0.47,
+   "messages": 17,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-014",
+   "answer": "I do not know, as I do not have information about our previous chess game.",
+   "error": null,
+   "input_tokens": 954,
+   "output_tokens": 39,
+   "seconds": 0.46,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-015",
+   "answer": "I do not know how long you have been collecting vintage films.",
+   "error": null,
+   "input_tokens": 1124,
+   "output_tokens": 35,
+   "seconds": 0.43,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-016",
+   "answer": "I know you like to experiment with different garnishes and elements in a Collins glass for your Pimm's Cup with a Twist. How about trying a new garnish or element for your cocktail at the get-together?",
+   "error": null,
+   "input_tokens": 1256,
+   "output_tokens": 79,
+   "seconds": 0.63,
+   "messages": 8,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-017",
+   "answer": "You currently have one magazine subscription, to The New Yorker.",
+   "error": null,
+   "input_tokens": 1847,
+   "output_tokens": 37,
+   "seconds": 0.47,
+   "messages": 22,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-018",
+   "answer": "I can suggest some history podcasts for you to listen to during your commute. How does that sound?",
+   "error": null,
+   "input_tokens": 1051,
+   "output_tokens": 46,
+   "seconds": 0.44,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-019",
+   "answer": "You have been living in your current apartment in Harajuku for 3 months.",
+   "error": null,
+   "input_tokens": 1575,
+   "output_tokens": 43,
+   "seconds": 1.67,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-020",
+   "answer": "You completed your Bachelor's degree in Computer Science from UCLA.",
+   "error": null,
+   "input_tokens": 1015,
+   "output_tokens": 39,
+   "seconds": 0.58,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-021",
+   "answer": "You spent 10 hours watching documentaries on Netflix last month.",
+   "error": null,
+   "input_tokens": 1557,
+   "output_tokens": 40,
+   "seconds": 1.08,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-022",
+   "answer": "I do not know about any health issue you initially thought was just a cold.",
+   "error": null,
+   "input_tokens": 1068,
+   "output_tokens": 38,
+   "seconds": 0.5,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-023",
+   "answer": "You met Sophia at a coffee shop in the city.",
+   "error": null,
+   "input_tokens": 1036,
+   "output_tokens": 40,
+   "seconds": 0.55,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-024",
+   "answer": "I do not know who you had a conversation with about destiny.",
+   "error": null,
+   "input_tokens": 1227,
+   "output_tokens": 35,
+   "seconds": 0.44,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-025",
+   "answer": "I do not know if you have a spare screwdriver for opening up your laptop.",
+   "error": null,
+   "input_tokens": 934,
+   "output_tokens": 38,
+   "seconds": 0.44,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-026",
+   "answer": "You have a total of 4 goals and 2 assists in the recreational indoor soccer league.",
+   "error": null,
+   "input_tokens": 1763,
+   "output_tokens": 54,
+   "seconds": 0.6,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-027",
+   "answer": "You spent $15 on a car wash and $50 on a parking ticket.",
+   "error": null,
+   "input_tokens": 1398,
+   "output_tokens": 52,
+   "seconds": 0.47,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-028",
+   "answer": "I do not know how many titles are currently on your to-watch list.",
+   "error": null,
+   "input_tokens": 1368,
+   "output_tokens": 38,
+   "seconds": 0.43,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-029",
+   "answer": "I recommend sticking with your current homemade flavored creamer with almond milk, vanilla extract, and honey. It's a great way to reduce sugar intake and save money. If you want to try a new recipe, you could experiment with different extracts or sweeteners, but I think your current recipe is already quite good.",
+   "error": null,
+   "input_tokens": 1091,
+   "output_tokens": 101,
+   "seconds": 0.73,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-030",
+   "answer": "I do not know when you submitted your research paper on sentiment analysis.",
+   "error": null,
+   "input_tokens": 933,
+   "output_tokens": 36,
+   "seconds": 0.47,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-031",
+   "answer": "I do not have access to real-time data about your social media activities. I can't provide the total number of comments on your recent Facebook Live session and your most popular YouTube video. However, I can check your social media accounts for updates if you'd like.",
+   "error": null,
+   "input_tokens": 942,
+   "output_tokens": 78,
+   "seconds": 0.62,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-032",
+   "answer": "I do not know the recommended ratio for diluting tea tree oil. I do not have any stored information about this topic.",
+   "error": null,
+   "input_tokens": 953,
+   "output_tokens": 47,
+   "seconds": 0.47,
+   "messages": 7,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-033",
+   "answer": "Your personal best time in the charity 5K run was 27:12.",
+   "error": null,
+   "input_tokens": 1167,
+   "output_tokens": 48,
+   "seconds": 0.54,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-034",
+   "answer": "I'm sorry, but I don't have information about the refining processes at the Lake Charles Refinery. I can't recall the details you mentioned earlier.",
+   "error": null,
+   "input_tokens": 957,
+   "output_tokens": 55,
+   "seconds": 0.5,
+   "messages": 4,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-035",
+   "answer": "I do not know if you mentioned an investment for a competition four weeks ago. I do not have information about what you bought.",
+   "error": null,
+   "input_tokens": 1316,
+   "output_tokens": 48,
+   "seconds": 0.51,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-036",
+   "answer": "I'm sorry, but I don't have a record of our previous conversation about the impact of the political climate in Catalonia on its literature and music. I don't have an example of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain.",
+   "error": null,
+   "input_tokens": 970,
+   "output_tokens": 78,
+   "seconds": 0.62,
+   "messages": 7,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-037",
+   "answer": "You got a 10% discount on your first purchase from the new clothing brand.",
+   "error": null,
+   "input_tokens": 995,
+   "output_tokens": 45,
+   "seconds": 0.58,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-038",
+   "answer": "I do not know the size of your new Samsung TV. I do not have that information.",
+   "error": null,
+   "input_tokens": 970,
+   "output_tokens": 41,
+   "seconds": 0.47,
+   "messages": 5,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-039",
+   "answer": "I do not know the name of the Jamaican dish with snapper and fruit that I recommended. I would need to refer back to our previous conversation to provide the correct information.",
+   "error": null,
+   "input_tokens": 958,
+   "output_tokens": 56,
+   "seconds": 0.52,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-040",
+   "answer": "I'm sorry, I do not know the name of the famous deli near the Vatican that serves the best cured meats and cheeses. I do not have that information stored.",
+   "error": null,
+   "input_tokens": 992,
+   "output_tokens": 59,
+   "seconds": 0.49,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-041",
+   "answer": "You are currently reading 'The Last House Guest' by Megan Miranda.",
+   "error": null,
+   "input_tokens": 1121,
+   "output_tokens": 45,
+   "seconds": 0.49,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-042",
+   "answer": "I do not know the total number of lunch meals you got from the chicken fajitas and lentil soup. I do not have that information.",
+   "error": null,
+   "input_tokens": 1174,
+   "output_tokens": 52,
+   "seconds": 0.51,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-043",
+   "answer": "I do not know what type of bulb you replaced in your bedside lamp.",
+   "error": null,
+   "input_tokens": 1100,
+   "output_tokens": 37,
+   "seconds": 0.42,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-044",
+   "answer": "I do not know how long you have been working in your current role.",
+   "error": null,
+   "input_tokens": 933,
+   "output_tokens": 37,
+   "seconds": 0.5,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-045",
+   "answer": "I'm glad you're excited about your visit to the music store! While I don't have specific preferences for guitars, I can suggest looking for one that feels comfortable in your hands and has a sound that you like. It's also a good idea to try out a few different types to see which one suits you best. Have a great time!",
+   "error": null,
+   "input_tokens": 949,
+   "output_tokens": 96,
+   "seconds": 0.71,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-046",
+   "answer": "I do not know how long you had been using the new area rug when you rearranged your living room furniture.",
+   "error": null,
+   "input_tokens": 1682,
+   "output_tokens": 44,
+   "seconds": 0.83,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-047",
+   "answer": "I do not know how much cashback you earned at SaveMart last Thursday.",
+   "error": null,
+   "input_tokens": 1174,
+   "output_tokens": 37,
+   "seconds": 0.55,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-048",
+   "answer": "I do not know how many pieces of jewelry you acquired in the last two months. I do not have that information.",
+   "error": null,
+   "input_tokens": 1227,
+   "output_tokens": 46,
+   "seconds": 0.6,
+   "messages": 18,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-049",
+   "answer": "I do not know the approximate increase in Instagram followers you experienced in two weeks. I do not have access to your social media data.",
+   "error": null,
+   "input_tokens": 936,
+   "output_tokens": 49,
+   "seconds": 0.52,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-050",
+   "answer": "I do not know when you ordered your best friend's birthday gift.",
+   "error": null,
+   "input_tokens": 939,
+   "output_tokens": 37,
+   "seconds": 0.51,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-051",
+   "answer": "I'm sorry, but I don't have that information. I can't recall the Instagram handle of the UK-based designer you mentioned.",
+   "error": null,
+   "input_tokens": 959,
+   "output_tokens": 53,
+   "seconds": 0.51,
+   "messages": 1,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-052",
+   "answer": "I do not know when your friend Rachel is getting married, so I cannot tell you how many years you will be. However, I can help you with skincare advice if you'd like.",
+   "error": null,
+   "input_tokens": 1071,
+   "output_tokens": 68,
+   "seconds": 0.56,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-053",
+   "answer": "I do not know the number of women on the team led by your former manager Rachel.",
+   "error": null,
+   "input_tokens": 936,
+   "output_tokens": 40,
+   "seconds": 0.44,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-054",
+   "answer": "I do not know how many days before the 'Rack Fest' you participated in the 'Turbocharged Tuesdays' event.",
+   "error": null,
+   "input_tokens": 1600,
+   "output_tokens": 52,
+   "seconds": 0.6,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-055",
+   "answer": "I do not know when you attended a bird watching workshop at the local Audubon society.",
+   "error": null,
+   "input_tokens": 1021,
+   "output_tokens": 39,
+   "seconds": 0.44,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-056",
+   "answer": "You usually get home from work around 6:30 pm on weekdays.",
+   "error": null,
+   "input_tokens": 1364,
+   "output_tokens": 45,
+   "seconds": 0.48,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-057",
+   "answer": "I do not know the name of the restaurant in Cihampelas Walk that serves a great Nasi Goreng. I do not have any memories about it.",
+   "error": null,
+   "input_tokens": 961,
+   "output_tokens": 55,
+   "seconds": 0.5,
+   "messages": 7,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-058",
+   "answer": "I'm sorry, but I do not have information about which state was mentioned as an example that has the requirement for fracking companies to monitor groundwater quality at nearby wells before drilling and for a certain period after drilling is complete. I cannot provide specific details about previous conversations.",
+   "error": null,
+   "input_tokens": 983,
+   "output_tokens": 77,
+   "seconds": 0.63,
+   "messages": 3,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-059",
+   "answer": "I do not know how long it took to move to the new apartment.",
+   "error": null,
+   "input_tokens": 1097,
+   "output_tokens": 38,
+   "seconds": 0.47,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-060",
+   "answer": "You have lost 10 pounds since you started going consistently to the gym 3 months ago.",
+   "error": null,
+   "input_tokens": 1838,
+   "output_tokens": 48,
+   "seconds": 0.51,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-061",
+   "answer": "You might want to consider baking something with dried lavender buds in the batter, as you've been considering adding them recently.",
+   "error": null,
+   "input_tokens": 982,
+   "output_tokens": 54,
+   "seconds": 0.57,
+   "messages": 7,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-062",
+   "answer": "I do not know the exact time you went to bed on the day before your doctor's appointment. However, I can suggest setting a reminder for your bedtime to ensure you get enough rest before important appointments.",
+   "error": null,
+   "input_tokens": 1119,
+   "output_tokens": 64,
+   "seconds": 0.5,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-063",
+   "answer": "I do not know the day of the week you met with your previous language exchange tutor Juan.",
+   "error": null,
+   "input_tokens": 973,
+   "output_tokens": 41,
+   "seconds": 0.43,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-064",
+   "answer": "I do not know how much you saved on the designer handbag at TK Maxx. I do not have that information.",
+   "error": null,
+   "input_tokens": 1251,
+   "output_tokens": 45,
+   "seconds": 0.58,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-065",
+   "answer": "I can tell you the total number of rare items you have.",
+   "error": null,
+   "input_tokens": 1390,
+   "output_tokens": 62,
+   "seconds": 0.56,
+   "messages": 24,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-066",
+   "answer": "I do not know the number of eggs needed for a classic French omelette as I do not have that information stored. However, I can help you find a recipe if you'd like.",
+   "error": null,
+   "input_tokens": 954,
+   "output_tokens": 60,
+   "seconds": 0.59,
+   "messages": 4,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-067",
+   "answer": "We currently have 20 dozen eggs stocked up in our refrigerator.",
+   "error": null,
+   "input_tokens": 1260,
+   "output_tokens": 41,
+   "seconds": 0.51,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-068",
+   "answer": "I do not know how many fish are in your 30-gallon tank. I only have information about your 20-gallon tank.",
+   "error": null,
+   "input_tokens": 1541,
+   "output_tokens": 52,
+   "seconds": 0.47,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-069",
+   "answer": "You wake up 1 hour earlier on Fridays compared to other weekdays.",
+   "error": null,
+   "input_tokens": 1081,
+   "output_tokens": 41,
+   "seconds": 0.41,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-070",
+   "answer": "I do not know how many days had passed between the 'Walk for Hunger' event and the 'Coastal Cleanup' event.",
+   "error": null,
+   "input_tokens": 1279,
+   "output_tokens": 48,
+   "seconds": 0.54,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-071",
+   "answer": "I'm sorry, but I don't have any information about language learning apps from our previous conversation. I don't know which one uses mnemonics to help learners memorize words and phrases.",
+   "error": null,
+   "input_tokens": 966,
+   "output_tokens": 62,
+   "seconds": 0.51,
+   "messages": 3,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-072",
+   "answer": "I do not know how many pieces of furniture you bought, assembled, sold, or fixed in the past few months.",
+   "error": null,
+   "input_tokens": 1614,
+   "output_tokens": 46,
+   "seconds": 0.63,
+   "messages": 21,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-073",
+   "answer": "I do not know which event happened first, the meeting with Rachel or the pride parade.",
+   "error": null,
+   "input_tokens": 982,
+   "output_tokens": 40,
+   "seconds": 0.48,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-074",
+   "answer": "Two weeks ago, you were experimenting with different techniques to prevent fungal diseases on your tomato plants, including using copper oxychloride and removing infected leaves and stems.",
+   "error": null,
+   "input_tokens": 998,
+   "output_tokens": 73,
+   "seconds": 0.76,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-075",
+   "answer": "I know about three health-related devices you use in a day: your Fitbit Versa 3 for sleep tracking, your Accu-Chek Aviva Nano system for blood sugar monitoring, and your nebulizer machine for sinus pressure relief.",
+   "error": null,
+   "input_tokens": 2515,
+   "output_tokens": 99,
+   "seconds": 0.76,
+   "messages": 30,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-076",
+   "answer": "I can calculate the total years of formal education for you. From high school to the completion of your Bachelor's degree, you spent a total of 12 years in formal education. This includes 4 years for your Bachelor's degree and 8 years for high school.",
+   "error": null,
+   "input_tokens": 1352,
+   "output_tokens": 87,
+   "seconds": 0.75,
+   "messages": 17,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-077",
+   "answer": "I do not know which seeds were started first, the tomatoes or the marigolds.",
+   "error": null,
+   "input_tokens": 1117,
+   "output_tokens": 44,
+   "seconds": 0.46,
+   "messages": 10,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-078",
+   "answer": "You have been accepted into the exchange program for 6 weeks when you started attending the pre-departure orientation sessions.",
+   "error": null,
+   "input_tokens": 1135,
+   "output_tokens": 49,
+   "seconds": 0.54,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-079",
+   "answer": "I do not know how many days passed between the day you finished reading 'The Nightingale' and the day you started reading 'The Hitchhiker's Guide to the Galaxy'. I do not have information about when you finished reading 'The Nightingale' or when you started reading 'The Hitchhiker's Guide to the Galaxy'.",
+   "error": null,
+   "input_tokens": 1430,
+   "output_tokens": 91,
+   "seconds": 0.68,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-080",
+   "answer": "I do not know which social media platform you gained the most followers on over the past month. I only have information about your current follower counts and strategies, but not the historical data needed to answer this question.",
+   "error": null,
+   "input_tokens": 1778,
+   "output_tokens": 64,
+   "seconds": 0.57,
+   "messages": 17,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-081",
+   "answer": "I do not know where the art-related event was held, as I do not have that information.",
+   "error": null,
+   "input_tokens": 1089,
+   "output_tokens": 43,
+   "seconds": 0.49,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-082",
+   "answer": "I do not know how many model kits you have worked on or bought. I do not have that information.",
+   "error": null,
+   "input_tokens": 1457,
+   "output_tokens": 44,
+   "seconds": 1.3,
+   "messages": 23,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-083",
+   "answer": "I do not know when you sold homemade baked goods at the Farmers' Market for the last time or when you participated in the Spring Fling Market. Therefore, I cannot determine how many weeks passed between these two events.",
+   "error": null,
+   "input_tokens": 955,
+   "output_tokens": 66,
+   "seconds": 0.61,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-084",
+   "answer": "I do not know which device you set up first, the smart thermostat or the mesh network system.",
+   "error": null,
+   "input_tokens": 1436,
+   "output_tokens": 42,
+   "seconds": 0.48,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-085",
+   "answer": "I do not know when you attended the Seattle International Film Festival. I do not have that information.",
+   "error": null,
+   "input_tokens": 935,
+   "output_tokens": 42,
+   "seconds": 0.43,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-086",
+   "answer": "I do not know which item you purchased first, the dog bed for Max or the training pads for Luna.",
+   "error": null,
+   "input_tokens": 1622,
+   "output_tokens": 48,
+   "seconds": 0.5,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-087",
+   "answer": "I do not know the total amount of money you spent on attending workshops in the last four months.",
+   "error": null,
+   "input_tokens": 2048,
+   "output_tokens": 42,
+   "seconds": 0.5,
+   "messages": 23,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-088",
+   "answer": "I do not know who graduated first, second and third among Emma, Rachel and Alex.",
+   "error": null,
+   "input_tokens": 936,
+   "output_tokens": 40,
+   "seconds": 0.44,
+   "messages": 17,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-089",
+   "answer": "I do not know what kitchen appliance you bought 10 days ago.",
+   "error": null,
+   "input_tokens": 1082,
+   "output_tokens": 37,
+   "seconds": 0.54,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-090",
+   "answer": "I do not know how long you have been working before you started your current job at NovaTech.",
+   "error": null,
+   "input_tokens": 1185,
+   "output_tokens": 42,
+   "seconds": 0.43,
+   "messages": 12,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-091",
+   "answer": "I do not know which airline you flew with the most in March and April.",
+   "error": null,
+   "input_tokens": 1625,
+   "output_tokens": 38,
+   "seconds": 0.51,
+   "messages": 16,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-092",
+   "answer": "I know that you attended at least one film festival, the AFI Fest in LA. However, I do not have information about other film festivals you may have attended.",
+   "error": null,
+   "input_tokens": 2191,
+   "output_tokens": 57,
+   "seconds": 0.56,
+   "messages": 18,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-093",
+   "answer": "You replaced or fixed 3 kitchen items.",
+   "error": null,
+   "input_tokens": 2785,
+   "output_tokens": 43,
+   "seconds": 0.56,
+   "messages": 30,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-094",
+   "answer": "I do not know where you attended the religious activity last week.",
+   "error": null,
+   "input_tokens": 1058,
+   "output_tokens": 35,
+   "seconds": 0.42,
+   "messages": 6,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-095",
+   "answer": "I can tell you the number of times you rode rollercoasters from July to October.",
+   "error": null,
+   "input_tokens": 1417,
+   "output_tokens": 71,
+   "seconds": 0.64,
+   "messages": 23,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-096",
+   "answer": "I do not know the order of the three sports events you participated in during the past month, from earliest to latest.",
+   "error": null,
+   "input_tokens": 1262,
+   "output_tokens": 46,
+   "seconds": 0.5,
+   "messages": 18,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-097",
+   "answer": "You fixed the flat tire on your mountain bike and cleaned the chain the past weekend.",
+   "error": null,
+   "input_tokens": 1545,
+   "output_tokens": 43,
+   "seconds": 0.48,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-098",
+   "answer": "I do not know which mode of transport you used most recently, a bus or a train.",
+   "error": null,
+   "input_tokens": 1454,
+   "output_tokens": 45,
+   "seconds": 0.49,
+   "messages": 11,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-099",
+   "answer": "I do not have information about the airlines you flew with before today.",
+   "error": null,
+   "input_tokens": 1589,
+   "output_tokens": 36,
+   "seconds": 0.51,
+   "messages": 27,
+   "write_errors": 0
+  },
+  {
+   "qid": "lme-100",
+   "answer": "I do not know who became a parent first, Rachel or Alex.",
+   "error": null,
+   "input_tokens": 932,
+   "output_tokens": 36,
+   "seconds": 0.5,
+   "messages": 12,
+   "write_errors": 0
+  }
+ ],
+ "write_llm": {
+  "calls": 1127,
+  "input_tokens": 1934997,
+  "output_tokens": 66958,
+  "cost_usd": 0.17182,
+  "latency_p50_s": 0.525,
+  "latency_p95_s": 1.236
+ }
+}

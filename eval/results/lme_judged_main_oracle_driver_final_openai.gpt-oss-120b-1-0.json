@@ -1,0 +1,817 @@
+{
+ "run": {
+  "answers": "lme_answers_main_oracle_driver_final",
+  "set": "main",
+  "haystack": "oracle",
+  "system": "driver_pipeline",
+  "model": "eu.amazon.nova-lite-v1:0",
+  "judge_provider": "bedrock",
+  "judge_model": "openai.gpt-oss-120b-1:0",
+  "date": "2026-12-21T10:15:18+00:00"
+ },
+ "accuracy": {
+  "k": 17,
+  "n": 100,
+  "rate": 0.17,
+  "ci95": [
+   0.1089,
+   0.2555
+  ]
+ },
+ "by_type": {
+  "abstention (all types)": {
+   "k": 4,
+   "n": 4,
+   "rate": 1.0,
+   "ci95": [
+    0.5101,
+    1.0
+   ]
+  },
+  "knowledge-update": {
+   "k": 6,
+   "n": 15,
+   "rate": 0.4,
+   "ci95": [
+    0.1982,
+    0.6425
+   ]
+  },
+  "multi-session": {
+   "k": 2,
+   "n": 27,
+   "rate": 0.0741,
+   "ci95": [
+    0.0206,
+    0.2337
+   ]
+  },
+  "single-session-assistant": {
+   "k": 0,
+   "n": 11,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.2588
+   ]
+  },
+  "single-session-preference": {
+   "k": 2,
+   "n": 6,
+   "rate": 0.3333,
+   "ci95": [
+    0.0968,
+    0.7
+   ]
+  },
+  "single-session-user": {
+   "k": 7,
+   "n": 14,
+   "rate": 0.5,
+   "ci95": [
+    0.268,
+    0.732
+   ]
+  },
+  "temporal-reasoning": {
+   "k": 0,
+   "n": 27,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.1246
+   ]
+  }
+ },
+ "judge_llm": {
+  "calls": 100,
+  "input_tokens": 23464,
+  "output_tokens": 3327,
+  "cost_usd": 0.00732
+ },
+ "answering": {
+  "llm": {
+   "calls": 100,
+   "input_tokens": 124099,
+   "output_tokens": 5048,
+   "cost_usd": 0.01125,
+   "latency_p50_s": 0.51,
+   "latency_p95_s": 0.762
+  },
+  "input_tokens_per_question": {
+   "p50": 1119,
+   "max": 2785
+  },
+  "errors": 0
+ },
+ "rows": [
+  {
+   "qid": "lme-001",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-002",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-003",
+   "question_type": "knowledge-update",
+   "abstention": true,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-004",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-005",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-006",
+   "question_type": "single-session-user",
+   "abstention": true,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-007",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-008",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-009",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-010",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-011",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-012",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-013",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-014",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-015",
+   "question_type": "single-session-user",
+   "abstention": true,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-016",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-017",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-018",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-019",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-020",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-021",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-022",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-023",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-024",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-025",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-026",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-027",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-028",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-029",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-030",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-031",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-032",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-033",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-034",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-035",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-036",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-037",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-038",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-039",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-040",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-041",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-042",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-043",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-044",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-045",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-046",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-047",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-048",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-049",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-050",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-051",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-052",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-053",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-054",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-055",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-056",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-057",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-058",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-059",
+   "question_type": "single-session-user",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-060",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-061",
+   "question_type": "single-session-preference",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-062",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-063",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-064",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-065",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-066",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-067",
+   "question_type": "knowledge-update",
+   "abstention": false,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-068",
+   "question_type": "multi-session",
+   "abstention": true,
+   "correct": true,
+   "judge_reply": "yes"
+  },
+  {
+   "qid": "lme-069",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-070",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-071",
+   "question_type": "single-session-assistant",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-072",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-073",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-074",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-075",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-076",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-077",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-078",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-079",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-080",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-081",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-082",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-083",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-084",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-085",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-086",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-087",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-088",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-089",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-090",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-091",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-092",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-093",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-094",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-095",
+   "question_type": "multi-session",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-096",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-097",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-098",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "no"
+  },
+  {
+   "qid": "lme-099",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  },
+  {
+   "qid": "lme-100",
+   "question_type": "temporal-reasoning",
+   "abstention": false,
+   "correct": false,
+   "judge_reply": "No"
+  }
+ ],
+ "writing": {
+  "calls": 1127,
+  "input_tokens": 1934997,
+  "output_tokens": 66958,
+  "cost_usd": 0.17182,
+  "latency_p50_s": 0.525,
+  "latency_p95_s": 1.236
+ }
+}

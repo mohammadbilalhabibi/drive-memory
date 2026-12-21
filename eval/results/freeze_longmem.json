@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-20T11:24:05+00:00",
+ "started_from": "5fe76cc",
+ "prompt_versions": {
+  "longmem_write": "8276b993b7d7",
+  "longmem_answer": "ce2d0cc4ee51"
+ },
+ "files": {
+  "eval/judge_longmem.py": "036e23eefde2139191d847dc70929b95763ec4a097f6303c1b0eea9baf772c78",
+  "eval/longmem_manifest.json": "d570f23ff547d2b96a91c13946c413ae98d68dc7892f5eaebeb476a5414050f4",
+  "eval/prepare_longmem.py": "ae4eb9330d1d26350cb7e813f84da2d02fc0ee77b21d26533eb2f506eacfca48",
+  "eval/run_longmem_eval.py": "eeccd213109cd26c480288412128e5279de1f33b8bdae5f84191bdab0876e681",
+  "src/drivemem/longmem/__init__.py": "73ed7c209220fa68a7f72391de505a48b6a14e3247e2831b305b0305bf23a0c3",
+  "src/drivemem/longmem/answer.py": "842f64d8b257baa5ecdd8df1b450b2c9213221106b3d07f22e7c0949c8c666e0",
+  "src/drivemem/longmem/data.py": "51b06624d10f02609d3a4be80424983adf7cb121e27f5614f8f4d2c6deefaeb1",
+  "src/drivemem/longmem/extract.py": "48cf881136ce0a534aa628bfbc11ef55cbd0f5f49f45cce156aa92d7cb8f63cb",
+  "src/drivemem/longmem/judge.py": "01dd621e15a7df6daeab090b4f32e1fb93193b13610548ced7a9a95306fe0bf8"
+ }
+}

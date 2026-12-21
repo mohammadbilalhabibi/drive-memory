@@ -1,0 +1,36 @@
+{
+ "run": {
+  "name": "v7",
+  "set": "tune",
+  "haystack": "oracle",
+  "questions": 20,
+  "model": "eu.amazon.nova-lite-v1:0",
+  "write_prompt_version": "8276b993b7d7",
+  "rpm": 4.0,
+  "date": "2026-12-20T11:16:19+00:00",
+  "wall_time_s_this_start": 587.0
+ },
+ "llm": {
+  "calls": 40,
+  "input_tokens": 129616,
+  "output_tokens": 9011,
+  "cost_usd": 0.01292,
+  "latency_p50_s": 1.217,
+  "latency_p95_s": 3.568
+ },
+ "sessions": 39,
+ "errors": 0,
+ "memories_per_history": {
+  "mean": 13.1,
+  "max": 30
+ },
+ "counts": {
+  "added": 262,
+  "updated": 0,
+  "deleted": 0,
+  "skipped": 56,
+  "rejected": 0,
+  "redirected": 0
+ },
+ "error_examples": []
+}

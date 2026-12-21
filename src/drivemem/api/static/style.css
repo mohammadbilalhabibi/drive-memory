@@ -92,7 +92,7 @@ button.start:disabled { opacity: .6; cursor: default; }
   font-size: .78rem; }
 .chip.added, .chip.updated { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-soft); }
 .chip.deleted { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-soft); }
-.chip.not-saved { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-soft); }
+.chip.not-saved, .chip.not-deleted { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-soft); }
 .explain ul { margin: 0; padding-left: 18px; }
 .meta { color: var(--muted); font-size: .75rem; }
 .examples { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 8px; }
