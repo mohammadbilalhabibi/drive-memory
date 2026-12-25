@@ -1,7 +1,9 @@
 # Demo video script (2 to 3 minutes)
 
-Recorded by the author on the live demo, **https://18-197-196-24.sslip.io**, with the screen
-and a voice-over. Everything shown is simulated; no real personal data.
+For the live demo, **https://18-197-196-24.sslip.io**. The video at the top of the README
+(recorded on 21 Dec 2026) follows these steps with captions instead of a voice-over; the lines
+below can be read as a voice-over for a new recording. Everything shown is simulated; no real
+personal data.
 
 **Before recording**
 
@@ -19,7 +21,7 @@ and a voice-over. Everything shown is simulated; no real personal data.
 | 0:18 | The demo page; click *Example driver* | "This is the live demo on AWS in Frankfurt, with Amazon Nova Lite. The example driver has eight weeks of simulated drives, chats and calendar entries behind it." |
 | 0:30 | Type "What do you know about me?" | "Every reply shows how the message was routed, how many model calls it took, what it cost and how long it took." Point at the route label, the calls and the cost. |
 | 0:45 | Click the suggested Munich trip | "For a trip, a second agent, the trip planner, gets only the memories it needs, here the diet and the favourite cuisine. Car and calendar habits never leave the car: code checks that, not the model." Point at "sent to the planner" and the started navigation. |
-| 1:05 | Type "From now on I prefer the scenic route for navigation." | "When a preference changes, the new one becomes current and the old one is kept as history." Open the memory in the side panel and show its old version. |
+| 1:05 | Type "From now on I prefer jazz in the car." | "When a preference changes, the new one becomes current and the old one is kept as history." Tick "Show old versions" in the side panel: folk and classical, with their dates. |
 | 1:20 | Type "My brother always plays techno." | "Something about another person is not saved as the driver's preference." Point at "not saved". |
 | 1:30 | Ask it to forget the favourite cuisine; open the deletion log | "Forgetting really deletes: the memory and the messages it was learned from. The log records when and how much was deleted, never what." |
 | 1:45 | The README, "Final results" | "The numbers come from 30 test drivers that were never used for tuning. Every memory it stored was true, and it answered 79 percent of the questions right, against 66 percent with the whole chat history in the prompt, at a quarter of the prompt size. No private detail left the car in 180 trips." |

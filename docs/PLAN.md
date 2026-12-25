@@ -144,8 +144,8 @@ Why this shape:
 - **The planner becomes its own container**, so the A2A call crosses a real network.
 - **A demo link that does not change.** The public address (Elastic IP) is kept outside the
   main Terraform stack, so redeploying never changes the link. The CV links to the GitHub
-  repository; the README links to the live demo (a demo video, in case the server is down,
-  is planned for stage 7).
+  repository; the README links to the live demo and, in case the server is down, plays the
+  demo video at its top.
 - **No "S3 event storage".** Since stage 5 raw events live in the database and are deleted with
   their memories; a second copy in S3 would be one more place to delete from. S3 holds only
   the Terraform state.
@@ -529,6 +529,11 @@ once.
   plus the first tries of histories that were cut off (not counted). The laptop slept for
   almost 12 hours in the middle and the AWS sign-in expired; the run went on from its last
   finished history.
+- **Deployed** on 21 Dec 2026 (commit 23503c5) with the two attack fixes; the erase attack, a
+  trip and a question were checked live (README, "Live demo").
+- **Demo video:** recorded on the live demo on 21 Dec 2026, 2:56 with captions instead of a
+  voice-over, following [demo_script.md](demo_script.md). It plays at the top of the README as
+  a GitHub upload (8.9 MB, under GitHub's 10 MB limit) instead of YouTube.
 
 ## Known gaps
 

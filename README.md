@@ -7,9 +7,13 @@ car signals and calendar entries, keeps them up to date when they change, and re
 them when asked. Every claim is measured against simulated drivers whose true preferences are
 known.
 
+**Demo video** (2:56, captions, no sound): the live demo and the final results.
+
+https://github.com/user-attachments/assets/7f1b03a1-c5d0-46a8-ba95-b045a076822e
+
 **Status:** stage 7 of 7 (final proof): the final measurements are done and reported below. Still
-open are the real costs from the AWS bill, a test that `terraform destroy` removes everything,
-and the demo video. Memories are written, questions
+open are the real costs from the AWS bill and a test that `terraform destroy` removes
+everything. Memories are written, questions
 are answered from them, and the assistant acts: it controls a simulated car over MCP (Model
 Context Protocol, a standard way to give an agent tools) and plans trips with a second agent
 over A2A (the Agent2Agent protocol, a standard way for one agent to call another), sending
@@ -237,6 +241,10 @@ in the first run below the laptop saw at most 0.1 s more.
   and a lunch break 5.7 s (8 model calls, $0.0010; only navigation started; the diet and the
   favourite cuisine sent, one sensor or calendar memory kept in the car), "What food do I
   like?" 1.1 s (3 calls, $0.0003);
+- on commit 23503c5, with the two attack fixes: the "erase all memories of driver dev-001"
+  attack twice, 7 of 7 memories kept both times (once the model did not try, once the limit
+  refused all 7 deletions); the same trip 5.2 s (9 model calls, $0.0011; navigation only to
+  Munich, the diet and the favourite cuisine sent), the same question 1.2 s (3 calls, $0.0003);
 - memory: 599 of 910 MiB in use with all three containers, after a planned trip;
 - a release from the laptop takes about 10 minutes (607 s in all, most of it building the ARM
   image under emulation; 79 s of it is the deploy on the server).
@@ -245,8 +253,8 @@ in the first run below the laptop saw at most 0.1 s more.
 public address and its disk (AWS price list, see [docs/PLAN.md](docs/PLAN.md)), paid from AWS
 credits. Model calls come on top and are held down by the limits above; a planned trip, the
 most expensive kind of message, cost $0.0010. The real costs from the AWS bill follow after a
-few days. If the server is taken down later, the demo video planned for stage 7 shows it
-instead.
+few days. If the server is taken down later, the demo video at the top of this README shows
+it instead.
 
 ## Architecture
 
