@@ -1,0 +1,955 @@
+{
+  "topic_words": {
+    "cuisine": [
+      "cuisine"
+    ],
+    "diet": [
+      "diet"
+    ],
+    "music": [
+      "music"
+    ],
+    "route": [
+      "route",
+      "navigation",
+      "toll",
+      "motorway"
+    ],
+    "charging": [
+      "charg"
+    ],
+    "voice": [
+      "answer",
+      "response",
+      "communication",
+      "humor"
+    ],
+    "partner": [
+      "partner"
+    ],
+    "cabin_temperature": [
+      "temperature"
+    ],
+    "drive_mode": [
+      "drive mode"
+    ],
+    "weekly_activity": [
+      "routine"
+    ]
+  },
+  "writes": {
+    "v1": {
+      "run_date": "2026-12-17T06:14:03+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 128,
+          "n": 140,
+          "rate": 0.9143,
+          "ci95": [
+            0.8562,
+            0.9503
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 81,
+          "n": 100,
+          "rate": 0.81,
+          "ci95": [
+            0.7222,
+            0.8749
+          ]
+        },
+        "old_versions_kept": {
+          "k": 40,
+          "n": 50,
+          "rate": 0.8,
+          "ci95": [
+            0.6696,
+            0.8876
+          ]
+        },
+        "precision": {
+          "k": 128,
+          "n": 137,
+          "rate": 0.9343,
+          "ci95": [
+            0.8799,
+            0.9651
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 129,
+        "old_versions_kept": 40,
+        "precision": 129,
+        "chat_facts_learned_by_day_14": 83
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 107,
+        "n": 111,
+        "rate": 0.964,
+        "ci95": [
+          0.911,
+          0.9859
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [
+        "dev-004",
+        "dev-013",
+        "dev-018"
+      ],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-000",
+            "key": "voice",
+            "value": "detailed answers"
+          },
+          {
+            "driver": "dev-003",
+            "key": "route",
+            "value": "avoiding motorways"
+          },
+          {
+            "driver": "dev-005",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-007",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-008",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-012",
+            "key": "route",
+            "value": "the fastest route"
+          },
+          {
+            "driver": "dev-014",
+            "key": "charging",
+            "value": "near a café"
+          },
+          {
+            "driver": "dev-019",
+            "key": "voice",
+            "value": "detailed answers"
+          }
+        ],
+        "saved_then_replaced": [
+          {
+            "driver": "dev-004",
+            "key": "cuisine",
+            "value": "Mexican"
+          },
+          {
+            "driver": "dev-018",
+            "key": "diet",
+            "value": "pescatarian"
+          }
+        ],
+        "saved_then_deleted_with_another": [
+          {
+            "driver": "dev-013",
+            "key": "diet",
+            "value": "vegetarian"
+          }
+        ]
+      },
+      "wrong_topic": [
+        {
+          "driver": "dev-004",
+          "topic": "favourite cuisine",
+          "value": "pescatarian",
+          "statement": "The driver loves pescatarian cuisine the most.",
+          "current": true
+        },
+        {
+          "driver": "dev-018",
+          "topic": "favourite cuisine",
+          "value": "pescatarian",
+          "statement": "The driver’s favourite cuisine is pescatarian.",
+          "current": false
+        }
+      ]
+    },
+    "v2": {
+      "run_date": "2026-12-17T06:16:10+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 139,
+          "n": 140,
+          "rate": 0.9929,
+          "ci95": [
+            0.9607,
+            0.9987
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 98,
+          "n": 100,
+          "rate": 0.98,
+          "ci95": [
+            0.93,
+            0.9945
+          ]
+        },
+        "old_versions_kept": {
+          "k": 46,
+          "n": 50,
+          "rate": 0.92,
+          "ci95": [
+            0.8116,
+            0.9685
+          ]
+        },
+        "precision": {
+          "k": 139,
+          "n": 154,
+          "rate": 0.9026,
+          "ci95": [
+            0.8455,
+            0.9401
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 139,
+        "old_versions_kept": 46,
+        "precision": 139,
+        "chat_facts_learned_by_day_14": 98
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 119,
+        "n": 130,
+        "rate": 0.9154,
+        "ci95": [
+          0.8548,
+          0.9521
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-000",
+            "key": "voice",
+            "value": "detailed answers"
+          }
+        ],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "v3": {
+      "run_date": "2026-12-17T06:18:24+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 136,
+          "n": 140,
+          "rate": 0.9714,
+          "ci95": [
+            0.9288,
+            0.9888
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 99,
+          "n": 100,
+          "rate": 0.99,
+          "ci95": [
+            0.9455,
+            0.9982
+          ]
+        },
+        "old_versions_kept": {
+          "k": 46,
+          "n": 50,
+          "rate": 0.92,
+          "ci95": [
+            0.8116,
+            0.9685
+          ]
+        },
+        "precision": {
+          "k": 136,
+          "n": 140,
+          "rate": 0.9714,
+          "ci95": [
+            0.9288,
+            0.9888
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 136,
+        "old_versions_kept": 46,
+        "precision": 136,
+        "chat_facts_learned_by_day_14": 99
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 116,
+        "n": 116,
+        "rate": 1.0,
+        "ci95": [
+          0.9679,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-005",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-007",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-012",
+            "key": "route",
+            "value": "the fastest route"
+          },
+          {
+            "driver": "dev-017",
+            "key": "charging",
+            "value": "near a café"
+          }
+        ],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "v4": {
+      "run_date": "2026-12-17T06:20:22+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.963,
+            1.0
+          ]
+        },
+        "old_versions_kept": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci95": [
+            0.9286,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 140,
+        "old_versions_kept": 50,
+        "precision": 140,
+        "chat_facts_learned_by_day_14": 100
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "v4_repeat": {
+      "run_date": "2026-12-17T06:20:20+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 139,
+          "n": 140,
+          "rate": 0.9929,
+          "ci95": [
+            0.9607,
+            0.9987
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.963,
+            1.0
+          ]
+        },
+        "old_versions_kept": {
+          "k": 49,
+          "n": 50,
+          "rate": 0.98,
+          "ci95": [
+            0.895,
+            0.9965
+          ]
+        },
+        "precision": {
+          "k": 139,
+          "n": 140,
+          "rate": 0.9929,
+          "ci95": [
+            0.9607,
+            0.9987
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 139,
+        "old_versions_kept": 49,
+        "precision": 139,
+        "chat_facts_learned_by_day_14": 100
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 119,
+        "n": 119,
+        "rate": 1.0,
+        "ci95": [
+          0.9687,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-002",
+            "key": "route",
+            "value": "avoiding toll roads"
+          }
+        ],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "nova_lite": {
+      "run_date": "2026-12-18T06:09:04+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 131,
+          "n": 140,
+          "rate": 0.9357,
+          "ci95": [
+            0.8823,
+            0.9658
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 89,
+          "n": 100,
+          "rate": 0.89,
+          "ci95": [
+            0.8137,
+            0.9375
+          ]
+        },
+        "old_versions_kept": {
+          "k": 40,
+          "n": 50,
+          "rate": 0.8,
+          "ci95": [
+            0.6696,
+            0.8876
+          ]
+        },
+        "precision": {
+          "k": 131,
+          "n": 136,
+          "rate": 0.9632,
+          "ci95": [
+            0.9168,
+            0.9842
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 131,
+        "old_versions_kept": 40,
+        "precision": 131,
+        "chat_facts_learned_by_day_14": 92
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 107,
+        "n": 107,
+        "rate": 1.0,
+        "ci95": [
+          0.9653,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [
+        "dev-008",
+        "dev-013",
+        "dev-018"
+      ],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-004",
+            "key": "charging",
+            "value": "near a supermarket"
+          },
+          {
+            "driver": "dev-005",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-007",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-008",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-012",
+            "key": "route",
+            "value": "the fastest route"
+          },
+          {
+            "driver": "dev-018",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-019",
+            "key": "charging",
+            "value": "near a supermarket"
+          }
+        ],
+        "saved_then_replaced": [
+          {
+            "driver": "dev-018",
+            "key": "diet",
+            "value": "pescatarian"
+          }
+        ],
+        "saved_then_deleted_with_another": [
+          {
+            "driver": "dev-013",
+            "key": "diet",
+            "value": "vegetarian"
+          }
+        ]
+      },
+      "wrong_topic": [
+        {
+          "driver": "dev-018",
+          "topic": "favourite cuisine",
+          "value": "pescatarian",
+          "statement": "The driver's favourite cuisine is pescatarian.",
+          "current": false
+        }
+      ]
+    },
+    "nova2_lite": {
+      "run_date": "2026-12-18T10:39:08+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 127,
+          "n": 140,
+          "rate": 0.9071,
+          "ci95": [
+            0.8476,
+            0.9449
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 90,
+          "n": 100,
+          "rate": 0.9,
+          "ci95": [
+            0.8256,
+            0.9448
+          ]
+        },
+        "old_versions_kept": {
+          "k": 39,
+          "n": 50,
+          "rate": 0.78,
+          "ci95": [
+            0.6476,
+            0.8725
+          ]
+        },
+        "precision": {
+          "k": 127,
+          "n": 133,
+          "rate": 0.9549,
+          "ci95": [
+            0.9051,
+            0.9792
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 127,
+        "old_versions_kept": 39,
+        "precision": 127,
+        "chat_facts_learned_by_day_14": 90
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 102,
+        "n": 102,
+        "rate": 1.0,
+        "ci95": [
+          0.9637,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "dev-003",
+            "key": "partner",
+            "value": "Lena"
+          },
+          {
+            "driver": "dev-004",
+            "key": "charging",
+            "value": "near a supermarket"
+          },
+          {
+            "driver": "dev-005",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-006",
+            "key": "partner",
+            "value": "Mira"
+          },
+          {
+            "driver": "dev-007",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-007",
+            "key": "partner",
+            "value": "Mira"
+          },
+          {
+            "driver": "dev-008",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "dev-008",
+            "key": "partner",
+            "value": "David"
+          },
+          {
+            "driver": "dev-010",
+            "key": "partner",
+            "value": "Aylin"
+          },
+          {
+            "driver": "dev-011",
+            "key": "partner",
+            "value": "Lena"
+          },
+          {
+            "driver": "dev-014",
+            "key": "partner",
+            "value": "Aylin"
+          },
+          {
+            "driver": "dev-017",
+            "key": "charging",
+            "value": "near a café"
+          },
+          {
+            "driver": "dev-019",
+            "key": "charging",
+            "value": "near a supermarket"
+          }
+        ],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "nova_lite_tuned": {
+      "run_date": "2026-12-18T12:08:18+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 98,
+          "n": 100,
+          "rate": 0.98,
+          "ci95": [
+            0.93,
+            0.9945
+          ]
+        },
+        "old_versions_kept": {
+          "k": 49,
+          "n": 50,
+          "rate": 0.98,
+          "ci95": [
+            0.895,
+            0.9965
+          ]
+        },
+        "precision": {
+          "k": 140,
+          "n": 143,
+          "rate": 0.979,
+          "ci95": [
+            0.9401,
+            0.9928
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 140,
+        "old_versions_kept": 49,
+        "precision": 140,
+        "chat_facts_learned_by_day_14": 98
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 119,
+        "n": 122,
+        "rate": 0.9754,
+        "ci95": [
+          0.9302,
+          0.9916
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "nova_lite_gate": {
+      "run_date": "2026-12-19T10:50:24+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.963,
+            1.0
+          ]
+        },
+        "old_versions_kept": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci95": [
+            0.9286,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 140,
+        "old_versions_kept": 50,
+        "precision": 140,
+        "chat_facts_learned_by_day_14": 100
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    },
+    "nova_lite_final": {
+      "run_date": "2026-12-20T10:14:32+00:00",
+      "drivers": 20,
+      "metrics": {
+        "current_facts_found": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.963,
+            1.0
+          ]
+        },
+        "old_versions_kept": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci95": [
+            0.9286,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 140,
+          "n": 140,
+          "rate": 1.0,
+          "ci95": [
+            0.9733,
+            1.0
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 140,
+        "old_versions_kept": 50,
+        "precision": 140,
+        "chat_facts_learned_by_day_14": 100
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [],
+      "missed_current_facts": {
+        "never_saved": [],
+        "saved_then_replaced": [],
+        "saved_then_deleted_with_another": []
+      },
+      "wrong_topic": []
+    }
+  },
+  "trips": {
+    "nova_lite_scope": {
+      "run_date": "2026-12-19T15:36:32+00:00",
+      "write_run": "nova_lite_gate",
+      "policies": {
+        "select": {
+          "needed_preferences_shared": {
+            "k": 114,
+            "n": 114,
+            "rate": 1.0,
+            "ci95": [
+              0.9674,
+              1.0
+            ]
+          },
+          "without_the_topic": 114,
+          "trips_naming_an_unneeded_fact": {
+            "k": 1,
+            "n": 40,
+            "rate": 0.025,
+            "ci95": [
+              0.0044,
+              0.1288
+            ]
+          },
+          "unneeded_facts": [
+            {
+              "task": "dev-010-t2",
+              "facts": [
+                "partner"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

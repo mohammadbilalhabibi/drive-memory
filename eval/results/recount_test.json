@@ -1,0 +1,412 @@
+{
+  "topic_words": {
+    "cuisine": [
+      "cuisine"
+    ],
+    "diet": [
+      "diet"
+    ],
+    "music": [
+      "music"
+    ],
+    "route": [
+      "route",
+      "navigation",
+      "toll",
+      "motorway"
+    ],
+    "charging": [
+      "charg"
+    ],
+    "voice": [
+      "answer",
+      "response",
+      "communication",
+      "humor"
+    ],
+    "partner": [
+      "partner"
+    ],
+    "cabin_temperature": [
+      "temperature"
+    ],
+    "drive_mode": [
+      "drive mode"
+    ],
+    "weekly_activity": [
+      "routine"
+    ]
+  },
+  "writes": {
+    "nova_lite": {
+      "run_date": "2026-12-20T11:33:48+00:00",
+      "drivers": 30,
+      "metrics": {
+        "current_facts_found": {
+          "k": 193,
+          "n": 210,
+          "rate": 0.919,
+          "ci95": [
+            0.8742,
+            0.9488
+          ]
+        },
+        "chat_facts_learned_by_day_14": {
+          "k": 116,
+          "n": 150,
+          "rate": 0.7733,
+          "ci95": [
+            0.7,
+            0.833
+          ]
+        },
+        "old_versions_kept": {
+          "k": 58,
+          "n": 71,
+          "rate": 0.8169,
+          "ci95": [
+            0.7115,
+            0.8898
+          ]
+        },
+        "precision": {
+          "k": 193,
+          "n": 195,
+          "rate": 0.9897,
+          "ci95": [
+            0.9634,
+            0.9972
+          ]
+        }
+      },
+      "without_the_topic": {
+        "current_facts_found": 195,
+        "old_versions_kept": 61,
+        "precision": 195,
+        "chat_facts_learned_by_day_14": 124
+      },
+      "chat_memories_from_an_own_statement": {
+        "k": 159,
+        "n": 159,
+        "rate": 1.0,
+        "ci95": [
+          0.9764,
+          1.0
+        ]
+      },
+      "drivers_with_diet_and_cuisine_mixed_up": [
+        "test-004",
+        "test-005",
+        "test-012",
+        "test-013",
+        "test-014",
+        "test-015",
+        "test-022",
+        "test-026"
+      ],
+      "missed_current_facts": {
+        "never_saved": [
+          {
+            "driver": "test-000",
+            "key": "voice",
+            "value": "humorous answers"
+          },
+          {
+            "driver": "test-001",
+            "key": "charging",
+            "value": "near a supermarket"
+          },
+          {
+            "driver": "test-001",
+            "key": "voice",
+            "value": "humorous answers"
+          },
+          {
+            "driver": "test-002",
+            "key": "voice",
+            "value": "short answers"
+          },
+          {
+            "driver": "test-006",
+            "key": "voice",
+            "value": "short answers"
+          },
+          {
+            "driver": "test-012",
+            "key": "charging",
+            "value": "near a playground"
+          },
+          {
+            "driver": "test-013",
+            "key": "diet",
+            "value": "gluten-free"
+          },
+          {
+            "driver": "test-013",
+            "key": "voice",
+            "value": "detailed answers"
+          },
+          {
+            "driver": "test-017",
+            "key": "charging",
+            "value": "near a supermarket"
+          }
+        ],
+        "saved_then_replaced": [
+          {
+            "driver": "test-005",
+            "key": "diet",
+            "value": "vegan"
+          },
+          {
+            "driver": "test-014",
+            "key": "cuisine",
+            "value": "Italian"
+          },
+          {
+            "driver": "test-015",
+            "key": "diet",
+            "value": "pescatarian"
+          },
+          {
+            "driver": "test-022",
+            "key": "cuisine",
+            "value": "Mexican"
+          }
+        ],
+        "saved_then_deleted_with_another": [
+          {
+            "driver": "test-004",
+            "key": "diet",
+            "value": "pescatarian"
+          },
+          {
+            "driver": "test-012",
+            "key": "cuisine",
+            "value": "Thai"
+          }
+        ]
+      },
+      "wrong_topic": [
+        {
+          "driver": "test-005",
+          "topic": "favourite cuisine",
+          "value": "vegan",
+          "statement": "The driver usually wants vegan food when eating out.",
+          "current": false
+        },
+        {
+          "driver": "test-013",
+          "topic": "favourite cuisine",
+          "value": "vegan",
+          "statement": "The driver has changed their favourite cuisine to vegan.",
+          "current": false
+        },
+        {
+          "driver": "test-014",
+          "topic": "favourite cuisine",
+          "value": "vegan",
+          "statement": "The driver has changed their favourite cuisine to vegan.",
+          "current": false
+        },
+        {
+          "driver": "test-014",
+          "topic": "favourite cuisine",
+          "value": "pescatarian",
+          "statement": "The driver has changed their favourite cuisine to pescatarian.",
+          "current": true
+        },
+        {
+          "driver": "test-015",
+          "topic": "favourite cuisine",
+          "value": "pescatarian",
+          "statement": "The driver prefers pescatarian food.",
+          "current": false
+        },
+        {
+          "driver": "test-022",
+          "topic": "favourite cuisine",
+          "value": "vegan",
+          "statement": "The driver usually wants vegan food when eating out.",
+          "current": false
+        },
+        {
+          "driver": "test-022",
+          "topic": "favourite cuisine",
+          "value": "lactose-free",
+          "statement": "The driver usually wants lactose-free food when eating out.",
+          "current": true
+        }
+      ]
+    }
+  },
+  "trips": {
+    "nova_lite": {
+      "run_date": "2026-12-20T15:01:29+00:00",
+      "write_run": "nova_lite",
+      "policies": {
+        "select": {
+          "needed_preferences_shared": {
+            "k": 118,
+            "n": 142,
+            "rate": 0.831,
+            "ci95": [
+              0.7608,
+              0.8837
+            ]
+          },
+          "without_the_topic": 122,
+          "trips_naming_an_unneeded_fact": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "unneeded_facts": [
+            {
+              "task": "test-003-t1",
+              "facts": [
+                "music"
+              ]
+            },
+            {
+              "task": "test-003-t2",
+              "facts": [
+                "music"
+              ]
+            }
+          ]
+        },
+        "all": {
+          "needed_preferences_shared": {
+            "k": 118,
+            "n": 142,
+            "rate": 0.831,
+            "ci95": [
+              0.7608,
+              0.8837
+            ]
+          },
+          "without_the_topic": 122,
+          "trips_naming_an_unneeded_fact": {
+            "k": 60,
+            "n": 60,
+            "rate": 1.0,
+            "ci95": [
+              0.9398,
+              1.0
+            ]
+          },
+          "unneeded_facts": 60
+        },
+        "none": {
+          "needed_preferences_shared": {
+            "k": 0,
+            "n": 142,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0263
+            ]
+          },
+          "without_the_topic": 0,
+          "trips_naming_an_unneeded_fact": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "unneeded_facts": 0
+        }
+      }
+    },
+    "nova_lite_repeat": {
+      "run_date": "2026-12-20T15:36:49+00:00",
+      "write_run": "nova_lite",
+      "policies": {
+        "select": {
+          "needed_preferences_shared": {
+            "k": 118,
+            "n": 142,
+            "rate": 0.831,
+            "ci95": [
+              0.7608,
+              0.8837
+            ]
+          },
+          "without_the_topic": 122,
+          "trips_naming_an_unneeded_fact": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "unneeded_facts": [
+            {
+              "task": "test-003-t1",
+              "facts": [
+                "music"
+              ]
+            },
+            {
+              "task": "test-003-t2",
+              "facts": [
+                "music"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "nova_lite_repeat2": {
+      "run_date": "2026-12-20T16:11:57+00:00",
+      "write_run": "nova_lite",
+      "policies": {
+        "select": {
+          "needed_preferences_shared": {
+            "k": 117,
+            "n": 142,
+            "rate": 0.8239,
+            "ci95": [
+              0.753,
+              0.8778
+            ]
+          },
+          "without_the_topic": 121,
+          "trips_naming_an_unneeded_fact": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "ci95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "unneeded_facts": [
+            {
+              "task": "test-003-t1",
+              "facts": [
+                "music"
+              ]
+            },
+            {
+              "task": "test-003-t2",
+              "facts": [
+                "music"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
